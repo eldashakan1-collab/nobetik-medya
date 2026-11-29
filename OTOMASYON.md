@@ -1,6 +1,6 @@
 # Nöbetik — Onay takvimi akışı (29 Kasım 2026'dan itibaren)
 
-Kullanıcı kararı: Hazırlanan içerik önce **bizim onay takvimimizde** durur, Metricool'a gitmez. Kullanıcı takvimde görür, onaylar ya da revize ister. **Onaylandığı anda** sayfa içeriği Metricool'a gönderir (zamanlanmış, otomatik yayın). Her içerik yayından **7 gün önce** takvime gelir.
+Kullanıcı kararı: Hazırlanan içerik önce **bizim onay takvimimizde** durur, Metricool'a gitmez. Kullanıcı takvimde görür, onaylar ya da revize ister. **Onaylandığı anda** sayfa içeriği Metricool'a gönderir (zamanlanmış, otomatik yayın). İçerikler önceden, en fazla **30 gün ilerisine** kadar üretilir ve takvimde onay bekler.
 
 ## Onay takvimi
 - Sayfa: https://claude.ai/artifact/6aVjrvGnLgUtYimYbizT59
@@ -23,18 +23,30 @@ Kullanıcı kararı: Hazırlanan içerik önce **bizim onay takvimimizde** durur
 | Cuma | Gönderi (Salı'dakinden farklı tür) | 10:00 |
 | Cumartesi | Reels, 30 sn çizim animasyon, seslendirmeli | 10:00 |
 
-## Her gün 05:00'te
-1. Repo: add_repo (eldashakan1-collab/nobetik-medya, push) ya da zaten klonluysa `git pull`. STRATEJI.md, reels/BOLUMLER.md ve bu dosyayı oku.
-2. Takvimi oku: `icerik` koleksiyonunun tamamı (Artifact veri aracı: ArtifactData ya da db_query/db_list, slug yukarıda).
-3. **REVİZELER**: `durum == "revize"` olan her belge için `not`u uygula: görseli/videoyu/metni düzelt, yeni dosyaları repoya yükle (yeni dosya adı, ör. -r2), takvime asset olarak yükle, belgeyi güncelle: yeni `medya` (yeni id + raw), `aciklama`, `durum:"bekliyor"`, `not:""`, `gecmis`e {t, olay:"revize uygulandı", not:<eski not>} ekle. `metricool` alanına dokunma.
-4. **YENİ İÇERİK**: HEDEF = bugün + 7 gün. Hedef gün ritim tablosunda yoksa üretme. Takvimde hedef gün ve saatte belge varsa üretme. Yoksa:
-   - Gündem ve trend: web aramasıyla Türkiye hemşirelik gündemi, hedef haftanın özel günleri, ay sonu/ay başı liste dönemi; güncel Instagram Reels trend listeleri (ör. later.com/blog/instagram-reels-trends). Uygun akımı hemşirelik diline uyarla; telifli müzik yok; siyaset/alay/hasta mahremiyeti/şiddet yok.
+## Çalışma pencereleri (kullanıcı kararı, 29 Kasım)
+Claude içerik işini YALNIZCA şu saatlerde yapar (Europe/Istanbul):
+- Cuma 04:00–05:00
+- Cumartesi 02:00–06:00
+- Pazar 02:00–07:00
+
+Bir pencerede şu sırayla çalışılır ve şu durumlardan biri olunca DURULUR:
+- Pencere bitti (saat Cuma 05:00 / Cumartesi 06:00 / Pazar 07:00'ı geçti) ya da gün bu üç günden biri değil.
+- 1 aylık içerik hazır: bugünden itibaren 30 gün içindeki her ritim slotu (Salı, Perşembe, Cuma, Cumartesi) takvimde dolu ve bekleyen revize yok.
+- Kullanım kotası doldu (o zaman oturum kendiliğinden kesilir; yarım iş kalmaması için her içerik bitince hemen kaydedilir).
+Her yeni içeriğe başlamadan önce saati `TZ=Europe/Istanbul date` ile kontrol et. Kalan süre gönderi/Story için 20 dakikadan, Reels için 45 dakikadan azsa yeni işe başlama, dur.
+
+## Pencere içindeki adımlar
+1. Repo: add_repo (eldashakan1-collab/nobetik-medya, push) ya da zaten klonluysa `git pull`. STRATEJI.md, reels/BOLUMLER.md ve bu dosyayı oku. Saati ve pencere bitişini not et.
+2. Takvimi oku: `icerik` koleksiyonunun tamamı (ArtifactData ya da db_query/db_list, slug yukarıda).
+3. **YAYIN DURUMU**: `durum == "onaylandi"` ve tarihi geçmiş belgeler için Metricool getScheduledPosts (brandId "8333739", timezone Europe/Istanbul) ile uuid'leri kontrol et; PUBLISHED ise `durum:"yayinlandi"` ve `link` yaz.
+4. **REVİZELER (önce)**: `durum == "revize"` olan her belge, tarih sırasıyla: `not`u uygula; görseli/videoyu/metni düzelt; yeni dosyaları repoya yükle (yeni ad, ör. -r2), takvime asset olarak yükle; belgeyi güncelle: yeni `medya` (yeni id + raw), `aciklama`, `durum:"bekliyor"`, `not:""`, `gecmis`e {t, olay:"revize uygulandı", not:<eski not>}. `metricool` alanına dokunma. Her biri bitince commit+push ve takvime yaz.
+5. **YENİ İÇERİK (sonra)**: bugünden +30 güne kadar ritim slotlarını tarih sırasıyla dolaş; takvimde belgesi olmayan ilk boş slottan başlayarak birer birer üret. Her biri:
+   - Gündem ve trend: web aramasıyla Türkiye hemşirelik gündemi, o haftanın özel günleri, ay sonu/ay başı liste dönemi; güncel Instagram Reels trend listeleri (ör. later.com/blog/instagram-reels-trends). Uygun akımı hemşirelik diline uyarla; telifli müzik yok; siyaset/alay/hasta mahremiyeti/şiddet yok. (Aynı pencerede bir kez arama yeterli.)
    - Gönderi/Story: HTML/SVG + Playwright (/usr/bin/google-chrome) + Fontsource (Inter, Fraunces, Caveat; /home/claude/fonts altında `npm i @fontsource/inter @fontsource/fraunces @fontsource/caveat`). Gönderi 1080×1350 (karusel 5–8), Story 1080×1920 (üst 200 px, alt 260 px güvenli alan, ÇIKARTMA YOK). Logo küçük (açık zeminde ~32 px; koyu zeminde yarı saydam beyaz küçük kartta ~24 px). Örnek: tasarim/onay/2026-12-03-story-*.html. Her PNG'yi Read ile aç; taşma, kesilme, Türkçe karakter, yazım, kontrast kontrolü.
-   - Reels: BOLUMLER.md seri planı ve istisnaları; şablon reels/gece-0317-bolum-2.html; tools/reel_build.py ile önizleme ve video; tools/sfx.py ile efekt sesi. Seslendirme sırası: (a) ElevenLabs (eleven_v4; Can = Duygu "Rnbz9MZgX4nkmTzXgezp", Defne = Esin "vevaMEPHZ5tHlFtS3YPm", anlatıcı = Nergis "hALSUJsnqdqp1bY0quM2"; aynı çağrıyı tekrar etme; full_res_url'yi curl ile indir) → indirilemez/meşgulse (b) Speko audio_synthesize (tr, cartesia; Can = Aykut "91e91d74-8eb4-43cd-97d3-7466c21db00d", Defne = Azra "0f95596c-09c4-4418-99fe-5c107e0713c0", anlatıcı = Aylin "bb2347fe-69e9-4810-873f-ffd759fe8420"; WAV araç sonucundaki yerel yoldan) → (c) yalnızca efekt sesi. Bölüm içinde tek sağlayıcı. Miks: loudnorm I=-17, adelay, sidechaincompress, alimiter 0.95.
+   - Reels: BOLUMLER.md seri planı (döngü, yeni "Sorumlunun Masası" serisi dahil) ve istisnaları; şablon reels/gece-0317-bolum-2.html; tools/reel_build.py ile önizleme ve video; tools/sfx.py ile efekt sesi. Seslendirme sırası: (a) ElevenLabs (eleven_v4; Can = Duygu "Rnbz9MZgX4nkmTzXgezp", Defne = Esin "vevaMEPHZ5tHlFtS3YPm", anlatıcı = Nergis "hALSUJsnqdqp1bY0quM2"; Selin için Türkçe kadın sesi listeden seç ve BOLUMLER.md'ye yaz; aynı çağrıyı tekrar etme; full_res_url'yi curl ile indir) → indirilemez/meşgulse (b) Speko audio_synthesize (tr, cartesia; Can = Aykut "91e91d74-8eb4-43cd-97d3-7466c21db00d", Defne = Azra "0f95596c-09c4-4418-99fe-5c107e0713c0", anlatıcı = Aylin "bb2347fe-69e9-4810-873f-ffd759fe8420"; Selin için voices_search ile Türkçe kadın sesi; WAV araç sonucundaki yerel yoldan) → (c) yalnızca efekt sesi. Bölüm içinde tek sağlayıcı. Miks: loudnorm I=-17, adelay, sidechaincompress, alimiter 0.95. BOLUMLER.md "Yayınlanan bölümler" tablosuna ekle.
    - Yalnızca doğrulanmış ürün özellikleri; "NöbetiX" asla; en fazla 5 hashtag.
    - Dosyaları repoya benzersiz adlarla koy (gorseller/, reels/), commit (sonunda "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"), push; her raw URL için curl 200.
-   - Dosyaları takvime asset olarak yükle (Artifact aracı / upload_asset, slug yukarıda) ve `icerik/<YYYY-MM-DD-HHMM>` belgesini `durum:"bekliyor"` ile yaz (db_write / ArtifactData, op "set").
+   - Takvime asset olarak yükle (Artifact / upload_asset) ve `icerik/<YYYY-MM-DD-HHMM>` belgesini `durum:"bekliyor"` ile yaz (ArtifactData / db_write, op "set").
    - **Metricool'a hiçbir şey gönderme**; onayda sayfa gönderir.
-5. **YAYIN DURUMU**: `durum == "onaylandi"` ve tarihi geçmiş belgeler için Metricool getScheduledPosts (brandId "8333739", timezone Europe/Istanbul) ile uuid'leri kontrol et; PUBLISHED ise `durum:"yayinlandi"` ve `link` yaz.
-6. **MESAJ**: Yeni ya da revize edilmiş içerik varsa kullanıcıya SendUserFile ile görsel(ler)/video, ardından SendUserMessage: "📅 Onay: <gün tarih saat> · <TÜR>", kısa konsept ve "Onay takviminden onayla ya da revize iste: https://claude.ai/artifact/6aVjrvGnLgUtYimYbizT59". Hâlâ bekleyenleri tarihleriyle listele. Yeni/revize yoksa mesaj gönderme.
+6. **MESAJ (pencere sonunda bir kez)**: Bu pencerede yeni ya da revize edilmiş içerik olduysa tek kısa mesaj: kaç içerik eklendi/revize edildi (tarih · TÜR · başlık listesi), takvimin kaç gün ilerisine kadar dolu olduğu ve "Onay takviminden onayla ya da revize iste: https://claude.ai/artifact/6aVjrvGnLgUtYimYbizT59". Görsel göndermeye gerek yok (takvimde görünüyor). Hiçbir şey olmadıysa mesaj gönderme. Yayın ("paylaşıldı") bildirimi gönderme.
 7. Takvime yazılamazsa (araç yok/hata): dosyaları yine repoya koy, kullanıcıya görselleri ve açıklamayı mesajla gönder, sorunu kısaca bildir. Asla onaysız içeriği Metricool'a gönderme.
