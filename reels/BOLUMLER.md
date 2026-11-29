@@ -2,11 +2,12 @@
 
 ## Seri planı (kullanıcı kararı, 24 Kasım)
 - **Bölüm 1–4 (28 Kas – 19 Ara 2026): yalnızca "Gece 03:17".** Takip alışkanlığı kurmak için.
-- **26 Aralık 2026'dan itibaren dönüşümlü:** her cumartesi sıradaki seri, şu döngüyle:
+- **26 Aralık 2026'dan itibaren dönüşümlü:** her cumartesi sıradaki seri, şu döngüyle (sıra: 1 → 5 → 2 → 3 → 4 → başa dön; yani Gece 03:17'den sonra Sorumlunun Masası gelir):
   1. "Gece 03:17" (gece nöbeti hikâyesi — aşağıdaki rehber)
   2. "Hemşire Sözlüğü" — sadece hemşirelerin bildiği bir cümle/kelime ("Bir bakıverir misin?", "Sakin geçsin", "Devirde bir şey yok"): büyük kinetik tipografi ile sözlük maddesi (kelime · okunuş · "gerçek anlamı") + aynı karakterlerle 2–3 saniyelik mini sahne. Mizahi, etiketlemeye uygun.
   3. "Gündüz 08:00" — aynı karakterler, gün içi bir an: nöbet devri, vizit, ilaç saati, hasta yakını, servis koşturması. Mekân aynı istasyon, gündüz ışığı (açık gökyüzü, tint yok).
   4. "POV" — üstte "POV:" ile başlayan tek cümle ("POV: Nöbet devrinde 'bir şey yok' dendi") + kısa, hızlı kurgulu sahne; trend formatın meslek versiyonu (trend ses yok).
+  5. "Sorumlunun Masası" (kullanıcı isteği, 29 Kasım) — sorumlu hemşirenin yaşadığı sorunlar, mizahi kısa hikâye. Ana karakter: **Selin**, sorumlu hemşire (omuz hizası kahverengi saç, gri ceket, beyaz gömlek, boynunda okuma gözlüğü ipi; vektör stilde, Defne/Can ile aynı çizim dili). Mekân: küçük sorumlu odası — duvarda ay takvimi/nöbet çizelgesi, masada kalem kutusu, çay, yığılmış istek kâğıtları, telefon. Açılış kartı: "SORUMLUNUN MASASI · NO N" + kısa alt başlık. Ton: sevecen mizah, sorumluya empati; kimseyi küçümseme, kurum/yönetim eleştirisi yok. Kapanış sorusu sorumlulara ve ekibe ("Senin listende en zor gün hangisi?"). Tanıtım yok; Nöbetik yalnızca son karede küçük soluk logo (ürün adı hikâyede geçmez).
 - **Özel gün önceliği:** o hafta bir özel gün varsa (26 Ara haftası Yılbaşı, Hemşireler Haftası 12–18 Mayıs, bayramlar) döngü yerine o güne özel bölüm yapılır; seri adı döngüdeki sıradaki seri olur.
 - Her seri ayrı numaralanır (ör. "HEMŞİRE SÖZLÜĞÜ · NO 1"); açılış kartı ve kapanış sorusu her seride var; karakterler (Defne, Can) ve çizim stili her seride aynı.
 - Performans: dört haftada bir Metricool Reels verilerine (izlenme, izlenme süresi, paylaşım, kaydetme) bak; en zayıf seriyi döngüden çıkarıp yerine yeni bir seri fikri dene ve bu dosyaya not düş.
@@ -46,6 +47,16 @@ KURAL: Bu tabloda tarihi o haftanın cumartesisine denk gelen bir bölüm varsa 
 - Yılbaşı gecesi 00:00 — serviste bir dilim pasta, bir dakikalık kutlama (31 Aralık haftası)
 - Stajyer ilk kez damar yolunu tek seferde açar — tüm istasyon alkışlar
 - Hasta yakınından gelen küçük bir teşekkür notu
+
+## "Sorumlunun Masası" fikir havuzu
+- Liste yayınlanır, 3 dakika sonra ilk mesaj: "Abla ben o gün düğündeyim"
+- Ay sonu: 14 kişiden 14 farklı "sadece bir isteğim var"
+- Pazar sabahı 06:10: "Hocam ben bugün gelemeyeceğim" — telefon titrer, takvim yeniden kurulur
+- Yılbaşı gecesi nöbeti için gönüllü aranır; oda bir anda boşalır
+- Eş durumu yapbozu: iki listeyi aynı anda tutturmaya çalışan Selin, sonunda kendini hafta sonuna yazar
+- Takas zinciri: A, B ile; B, C ile; C, A ile değişmek ister — çizelge düğüm olur
+- "Bu ay herkes adil buldu" — Selin buna inanamaz, gözlerini ovuşturur
+- Bayram nöbeti kurası: kâğıtlar katlanır, herkes nefesini tutar
 
 ## Kullanıcının verdiği gerçekçi karakter görselleri (24 Kasım)
 - reels/karakterler/defne-istasyon-gece.png — DEFNE (yeni görünüş): dalgalı kızıl saç, yeşil gözler, çiller, kraliyet mavisi forma, steteskop; gece hemşire istasyonu, laptop, dosyalar. İngilizce yazılar Türkçeye çevrildi (orijinal: _orijinal-...).
