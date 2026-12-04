@@ -37,9 +37,9 @@ KURAL: Bu tabloda tarihi o haftanın cumartesisine denk gelen bir bölüm varsa 
 | --- | --- | --- | --- | --- | --- |
 | 1 | 28 Kas 2026 | Sakin bir gece | Stajyer "Ne sakin bir gece" der, tüm ziller çalar | Senin servisinde yasaklı kelime ne? | reels/gece-0317-bolum-1-v2.mp4 |
 | 2 | 5 Ara 2026 (kullanıcıya önceden gönderildi; Metricool'a KONMADI, kullanıcı kendisi paylaşacak; iki sürüm: çizim "Gece yemeği" ve görselli "Aynı gece, iki masa" — reels/gece-0317-bolum-2-iki-masa.mp4) | Gece yemeği | 03:17'de yemek molası; her ilk lokmada bir zil; 06:52'de soğuk sarma, sıcak muhabbet | Senin serviste gece yemeği saat kaçta? | reels/gece-0317-bolum-2-v2.mp4 |
+| 3 | 12 Ara 2026 | Gece 03:17 · 16:00 → 08:00 | Zaman damgalı bir gece nöbeti: devirde "bir şey yok", 23:00 "bir bakıverir misin", 04:40 üç zil, 07:55 yeni yatış; 08:00'de Defne de "Serviste bir şey yok" der | Senin nöbetinde en uzun saat hangisi? | reels/gece-0317-bolum-3.mp4 (Speko seslendirme; ElevenLabs üretti ama CDN indirilemedi) |
 
 ## Fikir havuzu (kullanıldıkça listeden düş)
-- Nöbet devri: "Bir şey yok" denen servis
 - "Bir bakıverir misin?" — bir dakikalık iş, kırk dakika
 - 12 saat sonra ayakkabıyı çıkarma anı
 - Sabaha karşı 05:00 sessizliği ve ilk kuş sesi
@@ -67,10 +67,10 @@ KURAL: Bu tabloda tarihi o haftanın cumartesisine denk gelen bir bölüm varsa 
 
 ## Seslendirme (24 Kas 2026)
 - Sıra: 1) ElevenLabs (Can = Duygu, Defne = Esin, anlatıcı = Nergis) → 2) Speko/Cartesia (Can = Aykut, Defne = Azra, anlatıcı = Aylin) → 3) yalnızca efekt sesi.
-- Bir bölümde tek sağlayıcı. Bölüm 1 (28 Kas): Speko. Bölüm 2 (5 Ara, kullanıcıda): ElevenLabs.
+- Bir bölümde tek sağlayıcı. Bölüm 1 (28 Kas): Speko. Bölüm 2 (5 Ara, kullanıcıda): ElevenLabs. Bölüm 3 (12 Ara): Speko (ElevenLabs CDN bu ortamdan indirilemiyor, curl 000).
 
 ## Trend fikirleri (24 Kas 2026)
-- Zaman damgaları: "Bir gece nöbeti, 19:00 → 08:00" (Gece 03:17 Bölüm 3 adayı).
+- ~~Zaman damgaları~~ (Bölüm 3'te kullanıldı).
 - "Dear Santa": yılbaşı nöbeti dileği (Yılbaşı haftası özel bölümü).
 - "5 evre": "Nöbet listesi açıklanınca 5 evre".
 - "Not all angels are in heaven": "…bazıları 3. katta gece nöbetinde".
