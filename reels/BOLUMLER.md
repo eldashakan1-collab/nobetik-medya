@@ -38,6 +38,7 @@ KURAL: Bu tabloda tarihi o haftanın cumartesisine denk gelen bir bölüm varsa 
 | 1 | 28 Kas 2026 | Sakin bir gece | Stajyer "Ne sakin bir gece" der, tüm ziller çalar | Senin servisinde yasaklı kelime ne? | reels/gece-0317-bolum-1-v2.mp4 |
 | 2 | 5 Ara 2026 (kullanıcıya önceden gönderildi; Metricool'a KONMADI, kullanıcı kendisi paylaşacak; iki sürüm: çizim "Gece yemeği" ve görselli "Aynı gece, iki masa" — reels/gece-0317-bolum-2-iki-masa.mp4) | Gece yemeği | 03:17'de yemek molası; her ilk lokmada bir zil; 06:52'de soğuk sarma, sıcak muhabbet | Senin serviste gece yemeği saat kaçta? | reels/gece-0317-bolum-2-v2.mp4 |
 | 3 | 12 Ara 2026 | Gece 03:17 · 16:00 → 08:00 | Zaman damgalı bir gece nöbeti: devirde "bir şey yok", 23:00 "bir bakıverir misin", 04:40 üç zil, 07:55 yeni yatış; 08:00'de Defne de "Serviste bir şey yok" der | Senin nöbetinde en uzun saat hangisi? | reels/gece-0317-bolum-3.mp4 (Speko seslendirme; ElevenLabs üretti ama CDN indirilemedi) |
+| 4 | 19 Ara 2026 | Gece 03:17 · Tek seferde | Stajyer Can ilk kez damar yolunu tek seferde açar; çağrı paneli alkış gibi yeşil yanar, hikâye sabaha kadar anlatılır | Senin ilk "tek seferde" anın hangi nöbetteydi? | reels/gece-0317-bolum-4.mp4 (Speko) |
 
 ## Fikir havuzu (kullanıldıkça listeden düş)
 - "Bir bakıverir misin?" — bir dakikalık iş, kırk dakika
@@ -45,7 +46,6 @@ KURAL: Bu tabloda tarihi o haftanın cumartesisine denk gelen bir bölüm varsa 
 - Sabaha karşı 05:00 sessizliği ve ilk kuş sesi
 - Yeni yatış saat 07:55'te gelir
 - Yılbaşı gecesi 00:00 — serviste bir dilim pasta, bir dakikalık kutlama (31 Aralık haftası)
-- Stajyer ilk kez damar yolunu tek seferde açar — tüm istasyon alkışlar
 - Hasta yakınından gelen küçük bir teşekkür notu
 
 ## "Sorumlunun Masası" fikir havuzu
