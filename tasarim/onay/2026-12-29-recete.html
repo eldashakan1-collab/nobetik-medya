@@ -1,0 +1,65 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-ext-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-ext-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-ext-600-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-ext-700-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:800;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:800;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-ext-800-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:900;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-900-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:900;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-ext-900-normal.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-ext-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-400-italic.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-ext-400-italic.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-ext-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:500;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-500-italic.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:500;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-ext-500-italic.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:600;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:600;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-ext-600-normal.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:600;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-600-italic.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:600;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-ext-600-italic.woff2') format('woff2');}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:500;src:url('file:///home/claude/fonts/node_modules/@fontsource/caveat/files/caveat-latin-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:500;src:url('file:///home/claude/fonts/node_modules/@fontsource/caveat/files/caveat-latin-ext-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:700;src:url('file:///home/claude/fonts/node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2') format('woff2');}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:700;src:url('file:///home/claude/fonts/node_modules/@fontsource/caveat/files/caveat-latin-ext-700-normal.woff2') format('woff2');}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:#10B981;font-family:Inter,sans-serif;color:#1F2937;position:relative}
+.bg{position:absolute;inset:0;background:radial-gradient(90% 70% at 30% 20%,#34D399 0%,#059669 70%,#047857 100%)}
+.paper{position:absolute;left:120px;top:110px;width:840px;height:1130px;background:#FFFFFF;border-radius:10px;transform:rotate(-2.2deg);box-shadow:0 30px 60px rgba(4,47,46,.35);padding:70px 70px 0}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #1F2937;padding-bottom:26px}
+.rx{font-family:Fraunces;font-style:italic;font-weight:600;font-size:120px;line-height:.8;color:#1D4ED8}
+.meta{text-align:right;font-size:24px;line-height:1.5;color:#475569;font-weight:600}
+.meta b{color:#1F2937}
+h1{margin-top:30px;font-weight:900;font-size:62px;line-height:1.02;letter-spacing:-2px}
+h1 span{color:#059669}
+ol{list-style:none;margin-top:30px}
+li{display:flex;gap:22px;align-items:baseline;padding:16px 0;border-bottom:2px dashed #E2E8F0}
+li i{font-style:normal;font-weight:900;font-size:30px;color:#fff;background:#1D4ED8;border-radius:10px;min-width:48px;height:48px;line-height:48px;text-align:center;transform:translateY(8px)}
+li div{font-family:Caveat;font-weight:700;font-size:50px;line-height:1.05}
+li small{display:block;font-family:Inter;font-weight:600;font-size:22px;color:#64748B;margin-top:4px}
+.sig{position:absolute;right:70px;bottom:46px;text-align:right}
+.sig .n{font-family:Caveat;font-weight:700;font-size:58px;color:#1D4ED8;transform:rotate(-4deg)}
+.sig .l{font-size:20px;font-weight:700;letter-spacing:3px;color:#94A3B8;border-top:2px solid #CBD5E1;padding-top:6px;margin-top:2px}
+.logo{position:absolute;left:70px;bottom:62px;height:32px;opacity:.9}
+.pill{position:absolute;right:70px;top:46px;width:110px;height:44px;border-radius:22px;background:linear-gradient(90deg,#F59E0B 50%,#FFFFFF 50%);border:3px solid #1F2937;transform:rotate(18deg)}
+</style></head><body><div class="bg"></div>
+<div class="paper">
+ <div class="hd"><div class="rx">Rx</div><div class="meta">Hasta: <b>Nöbetçi hemşire</b><br>Tarih: <b>01.01.2027</b><br>Tanı: <b>Yıl sonu yorgunluğu</b></div></div>
+ <h1 data-chk>2027 için <span>nöbet reçetesi</span></h1>
+ <ol>
+  <li><i>1</i><div>Her nöbete bir şişe su.<small>Günde en az bir kez, gerçekten içilecek.</small></div></li>
+  <li><i>2</i><div>Mola: ertelemeden, sıcakken.<small>Sarma soğumadan.</small></div></li>
+  <li><i>3</i><div>Takas: yazılı ve herkes görsün.<small>Unutulan takas yok.</small></div></li>
+  <li><i>4</i><div>İstekler: son güne kalmadan.<small>Ay ortası, hatırlatmayla.</small></div></li>
+  <li><i>5</i><div>Kendine de “sakin geçsin” de.<small>Ama yüksek sesle değil. 🤫</small></div></li>
+ </ol>
+ <img class="logo" src="file:///home/claude/brand/logo.png">
+ <div class="sig"><div class="n">Meslektaşın</div><div class="l">İMZA</div></div>
+</div>
+</body></html>
