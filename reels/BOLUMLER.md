@@ -39,6 +39,7 @@ KURAL: Bu tabloda tarihi o haftanın cumartesisine denk gelen bir bölüm varsa 
 | 2 | 5 Ara 2026 (kullanıcıya önceden gönderildi; Metricool'a KONMADI, kullanıcı kendisi paylaşacak; iki sürüm: çizim "Gece yemeği" ve görselli "Aynı gece, iki masa" — reels/gece-0317-bolum-2-iki-masa.mp4) | Gece yemeği | 03:17'de yemek molası; her ilk lokmada bir zil; 06:52'de soğuk sarma, sıcak muhabbet | Senin serviste gece yemeği saat kaçta? | reels/gece-0317-bolum-2-v2.mp4 |
 | 3 | 12 Ara 2026 | Gece 03:17 · 16:00 → 08:00 | Zaman damgalı bir gece nöbeti: devirde "bir şey yok", 23:00 "bir bakıverir misin", 04:40 üç zil, 07:55 yeni yatış; 08:00'de Defne de "Serviste bir şey yok" der | Senin nöbetinde en uzun saat hangisi? | reels/gece-0317-bolum-3.mp4 (Speko seslendirme; ElevenLabs üretti ama CDN indirilemedi) |
 | 4 | 19 Ara 2026 | Gece 03:17 · Tek seferde | Stajyer Can ilk kez damar yolunu tek seferde açar; çağrı paneli alkış gibi yeşil yanar, hikâye sabaha kadar anlatılır | Senin ilk "tek seferde" anın hangi nöbetteydi? | reels/gece-0317-bolum-4.mp4 (Speko) |
+| SM-1 | 26 Ara 2026 | Sorumlunun Masası · No 1 · Yılbaşı gönüllüsü (Yılbaşı haftası özel) | Selin 31 Aralık gecesi için gönüllü sorar, oda 3 saniyede boşalır; "Plan B: kura" derken Can ve Defne geri gelir: üç kişi, bir pasta | Senin serviste yılbaşı nöbeti nasıl belirleniyor? | reels/sorumlunun-masasi-no-1.mp4 (Speko) |
 
 ## Fikir havuzu (kullanıldıkça listeden düş)
 - "Bir bakıverir misin?" — bir dakikalık iş, kırk dakika
@@ -52,7 +53,6 @@ KURAL: Bu tabloda tarihi o haftanın cumartesisine denk gelen bir bölüm varsa 
 - Liste yayınlanır, 3 dakika sonra ilk mesaj: "Abla ben o gün düğündeyim"
 - Ay sonu: 14 kişiden 14 farklı "sadece bir isteğim var"
 - Pazar sabahı 06:10: "Hocam ben bugün gelemeyeceğim" — telefon titrer, takvim yeniden kurulur
-- Yılbaşı gecesi nöbeti için gönüllü aranır; oda bir anda boşalır
 - Eş durumu yapbozu: iki listeyi aynı anda tutturmaya çalışan Selin, sonunda kendini hafta sonuna yazar
 - Takas zinciri: A, B ile; B, C ile; C, A ile değişmek ister — çizelge düğüm olur
 - "Bu ay herkes adil buldu" — Selin buna inanamaz, gözlerini ovuşturur
@@ -67,7 +67,7 @@ KURAL: Bu tabloda tarihi o haftanın cumartesisine denk gelen bir bölüm varsa 
 
 ## Seslendirme (24 Kas 2026)
 - Sıra: 1) ElevenLabs (Can = Duygu, Defne = Esin, anlatıcı = Nergis) → 2) Speko/Cartesia (Can = Aykut, Defne = Azra, anlatıcı = Aylin) → 3) yalnızca efekt sesi.
-- Bir bölümde tek sağlayıcı. Bölüm 1 (28 Kas): Speko. Bölüm 2 (5 Ara, kullanıcıda): ElevenLabs. Bölüm 3 (12 Ara): Speko (ElevenLabs CDN bu ortamdan indirilemiyor, curl 000).
+- Bir bölümde tek sağlayıcı. Bölüm 1 (28 Kas): Speko. Bölüm 2 (5 Ara, kullanıcıda): ElevenLabs. Bölüm 3 (12 Ara): Speko. Selin sesi: Speko/Cartesia Aylin "bb2347fe-69e9-4810-873f-ffd759fe8420" (Cartesia'da Türkçe kadın ses yalnızca Azra ve Aylin; Sorumlunun Masası'nda anlatıcı kullanılmaz). ElevenLabs'te Selin için ses seçilmedi (CDN indirilemiyor). Sıradaki seri sırası: 2 Oca Hemşire Sözlüğü No 1, 9 Oca Gündüz 08:00 No 1, 16 Oca POV No 1, 23 Oca Gece 03:17 Bölüm 5, 30 Oca Sorumlunun Masası No 2. Bölüm 3 (ElevenLabs CDN bu ortamdan indirilemiyor, curl 000).
 
 ## Trend fikirleri (24 Kas 2026)
 - ~~Zaman damgaları~~ (Bölüm 3'te kullanıldı).
