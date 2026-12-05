@@ -1,0 +1,73 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-ext-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-ext-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-ext-600-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-ext-700-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:800;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:800;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-ext-800-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:900;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-900-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:900;src:url('file:///home/claude/fonts/node_modules/@fontsource/inter/files/inter-latin-ext-900-normal.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-ext-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-400-italic.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-ext-400-italic.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-ext-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:500;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-500-italic.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:500;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-ext-500-italic.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:600;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:600;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-ext-600-normal.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:600;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-600-italic.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:600;src:url('file:///home/claude/fonts/node_modules/@fontsource/fraunces/files/fraunces-latin-ext-600-italic.woff2') format('woff2');}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:500;src:url('file:///home/claude/fonts/node_modules/@fontsource/caveat/files/caveat-latin-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:500;src:url('file:///home/claude/fonts/node_modules/@fontsource/caveat/files/caveat-latin-ext-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:700;src:url('file:///home/claude/fonts/node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2') format('woff2');}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:700;src:url('file:///home/claude/fonts/node_modules/@fontsource/caveat/files/caveat-latin-ext-700-normal.woff2') format('woff2');}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:#10B981;font-family:Inter,sans-serif;color:#1F2937;position:relative}
+.bg{position:absolute;inset:0;background:radial-gradient(90% 70% at 30% 20%,#34D399 0%,#059669 70%,#047857 100%)}
+.paper{position:absolute;left:120px;top:110px;width:840px;height:1130px;background:#FFFFFF;border-radius:10px;transform:rotate(-2.2deg);box-shadow:0 30px 60px rgba(4,47,46,.35);padding:70px 70px 0}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #1F2937;padding-bottom:26px}
+.rx{font-family:Fraunces;font-style:italic;font-weight:600;font-size:120px;line-height:.8;color:#1D4ED8}
+.meta{text-align:right;font-size:24px;line-height:1.5;color:#475569;font-weight:600}
+.meta b{color:#1F2937}
+h1{margin-top:30px;font-weight:900;font-size:62px;line-height:1.02;letter-spacing:-2px}
+h1 span{color:#059669}
+ol{list-style:none;margin-top:30px}
+li{display:flex;gap:22px;align-items:baseline;padding:16px 0;border-bottom:2px dashed #E2E8F0}
+li i{font-style:normal;font-weight:900;font-size:30px;color:#fff;background:#1D4ED8;border-radius:10px;min-width:48px;height:48px;line-height:48px;text-align:center;transform:translateY(8px)}
+li div{font-family:Caveat;font-weight:700;font-size:50px;line-height:1.05}
+li small{display:block;font-family:Inter;font-weight:600;font-size:22px;color:#64748B;margin-top:4px}
+.sig{position:absolute;right:70px;bottom:46px;text-align:right}
+.sig .n{font-family:Caveat;font-weight:700;font-size:58px;color:#1D4ED8;transform:rotate(-4deg)}
+.sig .l{font-size:20px;font-weight:700;letter-spacing:3px;color:#94A3B8;border-top:2px solid #CBD5E1;padding-top:6px;margin-top:2px}
+.logo{position:absolute;left:70px;bottom:62px;height:32px;opacity:.9}
+.pill{position:absolute;right:70px;top:46px;width:110px;height:44px;border-radius:22px;background:linear-gradient(90deg,#F59E0B 50%,#FFFFFF 50%);border:3px solid #1F2937;transform:rotate(18deg)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{font-family:Inter;background:#1D4ED8;color:#fff;position:relative}
+.top{position:absolute;left:80px;top:70px;font-size:24px;font-weight:800;letter-spacing:5px;color:#BFDBFE}
+.lg{position:absolute;right:72px;top:58px;background:rgba(255,255,255,.9);border-radius:10px;padding:8px 12px;line-height:0}
+.lg img{height:24px}
+h1{position:absolute;left:80px;right:80px;top:140px;font-weight:900;font-size:92px;line-height:1.0;letter-spacing:-3px}
+h1 em{font-family:Fraunces;font-style:italic;font-weight:500;color:#FDE68A;letter-spacing:-1px}
+svg{position:absolute;left:0;top:0}
+.floor{position:absolute;left:80px;right:80px;top:862px;height:4px;background:#93C5FD;opacity:.5;border-radius:2px}
+.d{position:absolute;left:80px;right:80px;top:930px;font-size:38px;line-height:1.38;color:#E0E7FF}
+.d b{color:#fff}
+.url{position:absolute;left:80px;bottom:80px;font-weight:800;font-size:38px}
+.url span{font-weight:500;color:#BFDBFE}
+</style></head><body>
+<div class="top">OCAK'IN İLK HAFTASI</div>
+<div class="lg"><img src="file:///home/claude/brand/logo.png"></div>
+<h1 data-chk>Bir rapor, bütün<br>ayı <em>devirmesin.</em></h1>
+<svg width="1080" height="1350"><g transform="rotate(18.5 170 860)"><rect x="100" y="560" width="70" height="300" rx="12" fill="#FBBF24"/><line x1="112" y1="710" x2="158" y2="710" stroke="#92400E" stroke-width="4"/><text x="135" y="635" text-anchor="middle" font-family="Inter" font-weight="900" font-size="22" fill="#78350F" transform="rotate(-90 135 635)" dominant-baseline="middle">RAPOR</text><text x="135" y="790" text-anchor="middle" font-family="Inter" font-weight="900" font-size="36" fill="#78350F">5</text><text x="135" y="826" text-anchor="middle" font-family="Inter" font-weight="800" font-size="16" fill="#92400E">PZT</text></g><rect x="252" y="600" width="24" height="260" rx="8" fill="#10B981"/><path d="M264 534 L264 600" stroke="#10B981" stroke-width="6"/><rect x="142" y="470" width="250" height="64" rx="32" fill="#10B981"/><text x="267" y="512" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="#fff">Liste revize</text><rect x="300" y="560" width="70" height="300" rx="12" fill="#FFFFFF"/><line x1="312" y1="710" x2="358" y2="710" stroke="#CBD5E1" stroke-width="4"/><circle cx="335" cy="635" r="7" fill="#1D4ED8"/><circle cx="335" cy="665" r="7" fill="#1D4ED8"/><text x="335" y="790" text-anchor="middle" font-family="Inter" font-weight="900" font-size="36" fill="#1E3A8A">6</text><text x="335" y="826" text-anchor="middle" font-family="Inter" font-weight="800" font-size="16" fill="#64748B">SAL</text><rect x="410" y="560" width="70" height="300" rx="12" fill="#FFFFFF"/><line x1="422" y1="710" x2="468" y2="710" stroke="#CBD5E1" stroke-width="4"/><circle cx="445" cy="635" r="7" fill="#1D4ED8"/><circle cx="445" cy="665" r="7" fill="#1D4ED8"/><text x="445" y="790" text-anchor="middle" font-family="Inter" font-weight="900" font-size="36" fill="#1E3A8A">7</text><text x="445" y="826" text-anchor="middle" font-family="Inter" font-weight="800" font-size="16" fill="#64748B">ÇAR</text><rect x="520" y="560" width="70" height="300" rx="12" fill="#FFFFFF"/><line x1="532" y1="710" x2="578" y2="710" stroke="#CBD5E1" stroke-width="4"/><circle cx="555" cy="635" r="7" fill="#1D4ED8"/><circle cx="555" cy="665" r="7" fill="#1D4ED8"/><text x="555" y="790" text-anchor="middle" font-family="Inter" font-weight="900" font-size="36" fill="#1E3A8A">8</text><text x="555" y="826" text-anchor="middle" font-family="Inter" font-weight="800" font-size="16" fill="#64748B">PER</text><rect x="630" y="560" width="70" height="300" rx="12" fill="#FFFFFF"/><line x1="642" y1="710" x2="688" y2="710" stroke="#CBD5E1" stroke-width="4"/><circle cx="665" cy="635" r="7" fill="#1D4ED8"/><circle cx="665" cy="665" r="7" fill="#1D4ED8"/><text x="665" y="790" text-anchor="middle" font-family="Inter" font-weight="900" font-size="36" fill="#1E3A8A">9</text><text x="665" y="826" text-anchor="middle" font-family="Inter" font-weight="800" font-size="16" fill="#64748B">CUM</text><rect x="740" y="560" width="70" height="300" rx="12" fill="#FFFFFF"/><line x1="752" y1="710" x2="798" y2="710" stroke="#CBD5E1" stroke-width="4"/><circle cx="775" cy="635" r="7" fill="#1D4ED8"/><circle cx="775" cy="665" r="7" fill="#1D4ED8"/><text x="775" y="790" text-anchor="middle" font-family="Inter" font-weight="900" font-size="36" fill="#1E3A8A">10</text><text x="775" y="826" text-anchor="middle" font-family="Inter" font-weight="800" font-size="16" fill="#64748B">CMT</text><rect x="850" y="560" width="70" height="300" rx="12" fill="#FFFFFF"/><line x1="862" y1="710" x2="908" y2="710" stroke="#CBD5E1" stroke-width="4"/><circle cx="885" cy="635" r="7" fill="#1D4ED8"/><circle cx="885" cy="665" r="7" fill="#1D4ED8"/><text x="885" y="790" text-anchor="middle" font-family="Inter" font-weight="900" font-size="36" fill="#1E3A8A">11</text><text x="885" y="826" text-anchor="middle" font-family="Inter" font-weight="800" font-size="16" fill="#64748B">PAZ</text></svg>
+<div class="floor"></div>
+<div class="d" data-chk>İlk rapor geldi; Pazartesi boş kaldı. Bütün haftayı baştan yazma. <b>Nöbetik'te izin, rapor ve boş gün istekleri tek yerde; liste revize edilir, nöbet değişimi ve boşa çıkar da var.</b></div>
+<div class="url">nobetik.com <span>(link profilde)</span></div>
+</body></html>
