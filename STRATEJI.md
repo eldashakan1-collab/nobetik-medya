@@ -15,12 +15,12 @@ https://claude.ai/artifact/NqAaBupVgsZD4CkNzSgzvi
 ## Marka
 - Ad yalnızca **Nöbetik**. "NöbetiX" asla kullanılmaz.
 - Logo: `tasarim/nobetik-logo.png` (şeffaf). Küçük ve geri planda: açık zeminde yükseklik ~32 px, opaklık 0.9; mavi/koyu zeminde yarı saydam beyaz küçük kart içinde ~24 px. Logo bozulmaz, renkleri değiştirilmez.
-- Renkler: ana mavi #1D4ED8 (#2563EB); zemin beyaz / #EFF6FF; metin #1F2937; vurgu yeşil #10B981 (otomatik planlayıcı), kehribar #F59E0B (gündüz, kontrollü çizelge), mor #7C3AED (dijital kura); gece temaları #0B1430–#1E3A8A.
+- Renkler: ana mavi #1D4ED8 (#2563EB); zemin beyaz / #EFF6FF; metin #1F2937; vurgu yeşil #10B981 (otomatik planlayıcı), kehribar #F59E0B (kontrollü çizelge), mor #7C3AED (dijital kura); gece temaları #0B1430–#1E3A8A.
 - Yazı: başlık Inter 800–900, gövde Inter; editorial ikinci ses Fraunces (italik). El yazısı gerekirse Caveat.
 - Ses tonu: "Meslektaşın gibi konuşur, çözüm gibi davranır." Empati evet; öfke, korku, suçluluk, küçümseme, rakip kötüleme, siyaset/sendika/şiddet gündemi hayır.
 
 ## Doğrulanmış ürün iddiaları (yalnızca bunlar)
-Ücretsiz · kayıtlı bilgilerle liste ~30 saniyede (kayıtlı kullanıcılar) · en az 50 liste dener, 40'tan fazla kurala göre puanlar, en iyi 3 listeyi sunar · Otomatik Planlayıcı ve Kontrollü Çizelge · gündüz/gece dengesi, mesai adaleti · eş durumu (uyum %90 altına düşerse uyarı) · dijital kura · nöbet çıkışı · izin/rapor/boş gün istekleri · istek toplama (telefondan, hatırlatma) · nöbet değişimi ve boşa çıkar · liste revize · analiz (1/3/6/12 ay) · yayınla + çalışan paneli, Excel/WhatsApp · bir hemşirenin kurduğu hikâye ("Nöbet listesi sadece bir plan değildir. Bir servisin huzurudur."). Başka rakam, özellik, yorum, hastane adı uydurulmaz.
+Ücretsiz · kayıtlı bilgilerle liste ~30 saniyede (kayıtlı kullanıcılar) · en az 50 liste dener, 40'tan fazla kurala göre puanlar, en iyi 3 listeyi sunar · Otomatik Planlayıcı ve Kontrollü Çizelge · mesai adaleti (gündüz/gece ayrımı YOK, bkz. OGRENILENLER.md) · eş durumu (uyum %90 altına düşerse uyarı) · dijital kura · nöbet çıkışı · izin/rapor/boş gün istekleri · istek toplama (telefondan, hatırlatma) · nöbet değişimi ve boşa çıkar · liste revize · analiz (1/3/6/12 ay) · yayınla + çalışan paneli, Excel/WhatsApp · bir hemşirenin kurduğu hikâye ("Nöbet listesi sadece bir plan değildir. Bir servisin huzurudur."). Başka rakam, özellik, yorum, hastane adı uydurulmaz.
 
 ## Yaratıcı kurallar
 - Her görsel bir reklam fikri taşır; metafor mesajın kendisidir.
