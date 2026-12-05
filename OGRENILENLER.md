@@ -12,6 +12,7 @@ Nasıl çalışır:
 ### 1. "Gündüz/gece dengesi" diye bir özellik YOK
 - Tarih: 5 Aralık 2026 · İçerikler: 15 Aralık gönderisi (kum saati), 18 Aralık karuseli (karne)
 - Kullanıcının notları: "Gece gündüz eşit değil sistemde böyle bir şey yok başka bir içerik yap" · "Geceler diye bir şey yok böyle bir ayrım yapmıyor sistem bunun yerine başka bir şey ekle"
+- Uygulama: 6 Aralık, 15 Aralık gönderisi yeni konseptle değiştirildi ("Listenin tek bir son hâli olsun": yayınla + çalışan paneli, Excel/WhatsApp).
 - Kural: Nöbetik nöbetleri gece/gündüz diye ayırmaz. "Gündüz/gece dengesi", "geceler kime düştü", "gece nöbetlerini eşit dağıtır" gibi hiçbir iddia ya da çıkarım kullanma. Adalet anlatılacaksa yalnızca "mesai adaleti" ve doğrulanmış diğer özellikler kullanılır. "Gece nöbeti" kelimesi yalnızca hikâye/mizah bağlamında (Gece 03:17 serisi, hashtag) geçebilir, ürün özelliği olarak değil.
 
 ### 2. Reels'te zaman ilerledikçe karakterler yorulur
