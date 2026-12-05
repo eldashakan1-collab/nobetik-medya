@@ -17,4 +17,5 @@ Nasıl çalışır:
 ### 2. Reels'te zaman ilerledikçe karakterler yorulur
 - Tarih: 5 Aralık 2026 · İçerik: 12 Aralık Reels (Gece 03:17 · Bölüm 3: 16:00 → 08:00)
 - Kullanıcının notu: "Saatler ilerledikçe karakterler daha yorgun olur ve saçı, görünüşü, makyajı vs biraz daha dağılır"
+- Uygulama: 6 Aralık, reels/gece-0317-bolum-3-r2.mp4 (16:00 → 23:00 → 03:17 → 05:30 dört aşama: tutamlar, göz altı, ağırlaşan göz kapağı, solgunluk, solan allık/ruj, kırışan forma ve kalkan yaka, öne düşen baş).
 - Kural: Zamanın aktığı her Reels'te karakterlerin görünümü saatle birlikte değişir: saç dağılır/tutamlar çıkar, göz altları belirginleşir, duruş çöker, yaka/forma kırışır, makyaj solar. Değişim kademeli ve aşama aşama olmalı (ör. 4 aşama); ilk sahneyle son sahne yan yana konunca fark açıkça görülmeli. Kontrol için ilk ve son kareyi Read ile karşılaştır.
