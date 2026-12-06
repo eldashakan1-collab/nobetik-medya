@@ -74,3 +74,5 @@ KURAL: Bu tabloda tarihi o haftanın cumartesisine denk gelen bir bölüm varsa 
 - "Dear Santa": yılbaşı nöbeti dileği (Yılbaşı haftası özel bölümü).
 - "5 evre": "Nöbet listesi açıklanınca 5 evre".
 - "Not all angels are in heaven": "…bazıları 3. katta gece nöbetinde".
+
+- Çizim tarzı: FLAT (düz). Gradyan, gölge ve parıltı yok. Reels render öncesi tools/flatten.py zorunlu (bkz. OGRENILENLER.md kural 3).

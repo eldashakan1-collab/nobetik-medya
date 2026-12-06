@@ -43,6 +43,6 @@ https://claude.ai/artifact/NqAaBupVgsZD4CkNzSgzvi
 
 ## Reels üretim akışı (tam otomatik — kullanıcı kararı, 24 Kasım)
 - Trend ses yok. Ses: `tools/sfx.py` ile sentez efektler (oda sesi, bip, zil, tik, akor, whoosh). Doğal Türkçe seslendirme bu ortamda üretilemediği için konuşmalar altyazı ve konuşma balonlarıyla verilir.
-- Görsel: düz vektör çizim animasyon, şablon `reels/gece-0317-bolum-1.html` (aynı karakterler, aynı mekân, aynı açılış/kapanış). Her bölüm yeni hikâye; sahneler, hareketler ve yeni küçük nesneler eklenebilir.
+- Görsel: FLAT (düz) vektör çizim animasyon (gradyan/gölge/parıltı yok; render öncesi tools/flatten.py zorunlu, bkz. OGRENILENLER.md kural 3), şablon `reels/gece-0317-bolum-1.html` (aynı karakterler, aynı mekân, aynı açılış/kapanış). Her bölüm yeni hikâye; sahneler, hareketler ve yeni küçük nesneler eklenebilir.
 - Üretim: HTML + setT(t) → `tools/reel_build.py <html> video <çıktı.mp4>` (30 fps, 30 sn, 1080×1920) → cue.json + `tools/sfx.py` → ffmpeg ile birleştir (volume=1.9, alimiter). Önizleme kareleriyle kontrol et.
 - Kullanıcı ileride gerçekçi görsel ve ses dosyası gönderirse o bölüm bunlarla yeniden kurgulanır.
