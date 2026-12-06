@@ -21,3 +21,13 @@ Nasıl çalışır:
 - Kullanıcının notu: "Saatler ilerledikçe karakterler daha yorgun olur ve saçı, görünüşü, makyajı vs biraz daha dağılır"
 - Uygulama: 6 Aralık, reels/gece-0317-bolum-3-r2.mp4 (16:00 → 23:00 → 03:17 → 05:30 dört aşama: tutamlar, göz altı, ağırlaşan göz kapağı, solgunluk, solan allık/ruj, kırışan forma ve kalkan yaka, öne düşen baş).
 - Kural: Zamanın aktığı her Reels'te karakterlerin görünümü saatle birlikte değişir: saç dağılır/tutamlar çıkar, göz altları belirginleşir, duruş çöker, yaka/forma kırışır, makyaj solar. Değişim kademeli ve aşama aşama olmalı (ör. 4 aşama); ilk sahneyle son sahne yan yana konunca fark açıkça görülmeli. Kontrol için ilk ve son kareyi Read ile karşılaştır.
+
+### 3. Bütün içerikler FLAT (düz) çizim tarzında
+- Tarih: 6 Aralık 2026 · Kullanıcı kararı: "İçerikler flat tarzında olsun; şu anki Reels'leri flat tarza göre güncelle"
+- Kural (Reels, gönderi, Story, karusel hepsi):
+  - Düz, tek renk dolgular. Gradyan yok (CSS ya da SVG fark etmez).
+  - Işık hüzmesi, parıltı, iç gölge, yer gölgesi, kumaş kıvrımı ve yarı saydam gölgelendirme yok.
+  - Gözlerde parlama noktası yok. Sade geometrik şekiller, net siluetler, sınırlı canlı palet.
+  - Yanak allığı düz pembe daire olarak kalabilir.
+- Reels'te: bölüm HTML'i hazır olunca render ETMEDEN ÖNCE `python3 tools/flatten.py reels/<bolum>.html reels/<bolum>-flat.html` çalıştır ve videoyu -flat.html'den üret. Animasyonlu öğeler (id, class, data- taşıyanlar) korunur; yorgunluk aşamaları gibi saydamlıkla açılan öğeler bozulmaz. Render sonrası ilk ve son kareyi Read ile kontrol et.
+- Görsellerde (gönderi, Story, karusel): arka planlar düz renk, illüstrasyonlar düz vektör. `radial-gradient` / `linear-gradient` kullanma.
