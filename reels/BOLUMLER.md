@@ -41,6 +41,7 @@ KURAL: Bu tabloda tarihi o haftanın cumartesisine denk gelen bir bölüm varsa 
 | 4 | 19 Ara 2026 | Gece 03:17 · Tek seferde | Stajyer Can ilk kez damar yolunu tek seferde açar; çağrı paneli alkış gibi yeşil yanar, hikâye sabaha kadar anlatılır | Senin ilk "tek seferde" anın hangi nöbetteydi? | reels/gece-0317-bolum-4.mp4 (Speko) |
 | SM-1 | 26 Ara 2026 | Sorumlunun Masası · No 1 · Yılbaşı gönüllüsü (Yılbaşı haftası özel) | Selin 31 Aralık gecesi için gönüllü sorar, oda 3 saniyede boşalır; "Plan B: kura" derken Can ve Defne geri gelir: üç kişi, bir pasta | Senin serviste yılbaşı nöbeti nasıl belirleniyor? | reels/sorumlunun-masasi-no-1.mp4 (Speko) |
 | HS-1 | 2 Oca 2027 | Hemşire Sözlüğü · No 1 · Bakıvermek | Sözlük maddesi: "bakıvermek" (sözlükte kısa bir göz atmak, serviste en az 40 dakika süren iş) + Can/Defne mini sahne 03:17→03:57 | Sizin serviste en uzun "bakıverme" kaç dakika? | reels/hemsire-sozlugu-no-1.mp4 (Speko; anlatıcı Aylin) |
+| GD-1 | 9 Oca 2027 | Gündüz 08:00 · No 1 · Vizit yürüyüşü | 08:00 devir biter, Defne "Çayını iç, vizit 08:30'da" der; vizit 4 dakikada 12 hastayı bitirir, Can daha ilk dosyayı açmıştır; 08:35'te çay soğumuştur: "Normal." | Senin serviste vizit kaç dakika sürüyor? | reels/gunduz-0800-no-1.mp4 (Speko; Defne Azra, Can Aykut) |
 
 ## Fikir havuzu (kullanıldıkça listeden düş)
 - 12 saat sonra ayakkabıyı çıkarma anı
@@ -67,7 +68,7 @@ KURAL: Bu tabloda tarihi o haftanın cumartesisine denk gelen bir bölüm varsa 
 
 ## Seslendirme (24 Kas 2026)
 - Sıra: 1) ElevenLabs (Can = Duygu, Defne = Esin, anlatıcı = Nergis) → 2) Speko/Cartesia (Can = Aykut, Defne = Azra, anlatıcı = Aylin) → 3) yalnızca efekt sesi.
-- Bir bölümde tek sağlayıcı. Bölüm 1 (28 Kas): Speko. Bölüm 2 (5 Ara, kullanıcıda): ElevenLabs. Bölüm 3 (12 Ara): Speko. Selin sesi: Speko/Cartesia Aylin "bb2347fe-69e9-4810-873f-ffd759fe8420" (Cartesia'da Türkçe kadın ses yalnızca Azra ve Aylin; Sorumlunun Masası'nda anlatıcı kullanılmaz). ElevenLabs'te Selin için ses seçilmedi (CDN indirilemiyor). Sıradaki seri sırası: 2 Oca Hemşire Sözlüğü No 1, 9 Oca Gündüz 08:00 No 1, 16 Oca POV No 1, 23 Oca Gece 03:17 Bölüm 5, 30 Oca Sorumlunun Masası No 2. Not: ElevenLabs CDN bu ortamdan indirilemiyor (curl 000), bu yüzden Bölüm 3'ten itibaren Speko kullanıldı.
+- Bir bölümde tek sağlayıcı. Bölüm 1 (28 Kas): Speko. Bölüm 2 (5 Ara, kullanıcıda): ElevenLabs. Bölüm 3 (12 Ara): Speko. Selin sesi: Speko/Cartesia Aylin "bb2347fe-69e9-4810-873f-ffd759fe8420" (Cartesia'da Türkçe kadın ses yalnızca Azra ve Aylin; Sorumlunun Masası'nda anlatıcı kullanılmaz). ElevenLabs'te Selin için ses seçilmedi (CDN indirilemiyor). Sıradaki seri sırası: 2 Oca Hemşire Sözlüğü No 1, 9 Oca Gündüz 08:00 No 1 (yapıldı), 16 Oca POV No 1 (ritimde POV kapalı: "0"), 23 Oca Gece 03:17 Bölüm 5, 30 Oca Sorumlunun Masası No 2. Not: ElevenLabs CDN bu ortamdan indirilemiyor (curl 000), bu yüzden Bölüm 3'ten itibaren Speko kullanıldı.
 
 ## Trend fikirleri (24 Kas 2026)
 - ~~Zaman damgaları~~ (Bölüm 3'te kullanıldı).
