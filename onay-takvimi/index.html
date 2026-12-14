@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nöbetik Onay Takvimi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work tool, calm and clear, in the brand's own blue
+   IDEA a ward's printed shift roster: one row per day, big hanging dates, a coloured stamp for each piece
+   PICTURE the roster itself: each piece shown as it will look on the phone, type stamp on top
+   COLOUR white ground, Nöbetik blue #1D4ED8; type stamps: Story violet, Reels rose, Gönderi blue; amber waiting, green queued
+   TYPE Inter 900 for dates and stamps, Inter for text
+   LAYOUT one column roster; inside a card the media strip sits left of text on laptops, above it on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1530);--ink:light-dark(#0f172a,#e8eefc);--mute:light-dark(#5b6478,#9fb0d4);--line:light-dark(#e3e8f2,#22325e);--card:light-dark(#f6f8fc,#111f44);--blue:light-dark(#1D4ED8,#7aa2ff);--amber:#F59E0B;--green:#10B981;--red:#e5484d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+header{background:#1D4ED8;color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+h1{margin:0;font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
+header p{margin:8px 0 0;max-width:54ch;opacity:.92}
+.counts{display:flex;gap:10px;flex-wrap:wrap}
+.count{background:rgba(255,255,255,.15);border-radius:14px;padding:10px 16px;min-width:100px}
+.count b{display:block;font-size:28px;line-height:1;font-weight:800}
+.count span{font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fresh{font-size:13px;color:var(--mute)}
+.day{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.date{white-space:nowrap}
+.date b{display:block;font-size:40px;line-height:1;font-weight:900;letter-spacing:-.02em}
+.date span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.date .today{color:var(--blue);font-weight:700}
+.posts{display:grid;gap:16px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.post.t-STORY{border-left:8px solid #7C3AED}.post.t-REEL{border-left:8px solid #E11D48}.post.t-POST{border-left:8px solid #1D4ED8}.post.t-CAROUSEL{border-left:8px solid #0E7490}
+.golink{font-weight:700;color:var(--blue)}
+.head{display:flex;flex-wrap:wrap;align-items:stretch}
+.kind{font-weight:900;font-size:clamp(24px,3vw,30px);letter-spacing:.01em;text-transform:uppercase;color:#fff;padding:14px 24px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.k-STORY{background:#7C3AED}.k-REEL{background:#E11D48}.k-POST{background:#1D4ED8}.k-CAROUSEL{background:#0E7490}
+.kind small{font-size:15px;font-weight:700;opacity:.92;letter-spacing:0;text-transform:none}
+.meta{display:flex;flex:1;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px}
+.time{font-weight:900;font-size:22px;white-space:nowrap}
+.title{font-weight:600;color:var(--mute);font-size:15px}
+.stamp{margin-left:auto;font-size:14px;font-weight:800;border-radius:999px;padding:7px 14px;white-space:nowrap}
+.s-bekliyor{background:color-mix(in srgb,var(--amber) 20%,transparent);color:light-dark(#92400e,#fcd34d)}
+.s-revize{background:color-mix(in srgb,var(--red) 16%,transparent);color:light-dark(#b42318,#ffb4b4)}
+.s-onaylandi{background:color-mix(in srgb,var(--green) 20%,transparent);color:light-dark(#065f46,#6ee7b7)}
+.s-yayinlandi{background:color-mix(in srgb,var(--blue) 15%,transparent);color:var(--blue)}
+.body{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;padding:18px 20px 20px}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.strip>*{flex:0 0 auto;scroll-snap-align:start;border-radius:14px;background:#0b1530;display:block}
+.strip img,.strip video{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
+.f-v{width:min(100%,280px);aspect-ratio:9/16}
+.f-p{width:min(100%,280px);aspect-ratio:4/5}
+.strip.multi .f-v,.strip.multi .f-p{width:min(78%,240px)}
+.text{display:grid;gap:12px;align-content:start}
+.cap{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;max-height:11em;overflow:hidden}
+.cap.open{max-height:none}
+.more{background:none;border:0;color:var(--blue);font:700 14px Inter,sans-serif;padding:0;cursor:pointer;justify-self:start;min-height:32px}
+.note{background:color-mix(in srgb,var(--red) 10%,transparent);border-radius:12px;padding:10px 14px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.hist{font-size:13px;color:var(--mute)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:700 15px Inter,sans-serif;border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer;border:1px solid transparent}
+.ok{background:var(--green);color:#fff}
+.rev{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.revbox{display:none;gap:10px}
+.revbox.on{display:grid}
+textarea{font:16px/1.4 Inter,sans-serif;width:100%;min-height:96px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px}
+.msg{font-size:14px;color:var(--mute)}
+.empty{padding:40px 0;color:var(--mute);border-top:1px solid var(--line)}
+.howto{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:18px;margin-top:10px}
+.cfg{display:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:0 0 18px}
+.cfg.on{display:block}
+.cfg h2{margin:0 0 4px;font-size:22px;font-weight:800}
+.cfg p.sub{margin:0 0 14px;color:var(--mute);font-size:14px}
+.cfg h3{margin:16px 0 8px;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.srow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 0;border-top:1px solid var(--line)}
+.srow .nm{font-weight:700}.srow .nm small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.srow .dot{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px}
+select{font:600 15px Inter,sans-serif;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;min-height:44px}
+.tot{margin-top:14px;font-weight:700}
+@media(max-width:760px){.body{grid-template-columns:1fr}}
+@media(max-width:600px){.day{grid-template-columns:1fr;gap:10px}.date b{font-size:30px;display:inline}.date span{display:inline;margin-left:10px}.stamp{margin-left:0}.kind{font-size:22px;width:100%}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div>
+    <h1>Nöbetik onay takvimi</h1>
+    
+  </div>
+  <div class="counts" aria-live="polite">
+    <div class="count"><b id="cWait">–</b><span>onay bekliyor</span></div>
+    <div class="count"><b id="cOk">–</b><span>sırada</span></div>
+    <div class="count"><b id="cPub">–</b><span>yayınlandı</span></div>
+  </div>
+</div></header>
+<main class="band"><div class="wrap">
+  <div class="bar">
+    <div class="filters" role="group" aria-label="Filtre">
+      <button class="chip" id="fNext" aria-pressed="true">Yaklaşanlar</button>
+      <button class="chip" id="fWait" aria-pressed="false">Onay bekleyenler</button>
+      <button class="chip" id="fAll" aria-pressed="false">Hepsi</button>
+      <button class="chip" id="fCfg" aria-pressed="false">⚙ Seriler ve sıklık</button>
+    </div>
+    <span class="fresh" id="fresh">Yükleniyor…</span>
+  </div>
+  <section class="cfg" id="cfg" aria-label="Seriler ve sıklık">
+    <h2>Seriler ve sıklık</h2>
+    
+    <h3>Reels serileri</h3><div id="cfgReels"></div>
+    <h3>Gönderiler</h3><div id="cfgPosts"></div>
+    <div class="tot" id="cfgTot"></div>
+    <div class="actions" style="margin-top:14px"><button class="btn ok" id="cfgSave">Kaydet</button><span class="msg" id="cfgMsg"></span></div>
+  </section>
+  <div id="list"><div class="empty">İçerikler yükleniyor…</div></div>
+  <p class="howto">Onayla: içerik Metricool'a gönderilir ve saatinde otomatik yayınlanır. Revize iste: içerik bizde kalır (sıradaysa Metricool'da bekletilir); Claude çalışma pencerelerinde (Cuma 04–05, Cumartesi 02–06, Pazar 02–07) düzeltir ve yeni hâli buraya yeniden onaya gelir. Yayınlanana kadar her içerik için revize isteyebilirsin.</p>
+</div></main>
+<script>
+{
+const BRAND="8333739",TZ="Europe/Istanbul",SERVER="Metricool Social Media Management";
+const DAYS=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+const MON=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+const LABEL={bekliyor:"Onay bekliyor",revize:"Revize istendi",onaylandi:"Sırada",yayinlandi:"Yayınlandı"};
+let items=[],filter="next",db=null,mcp=null;
+const $=id=>document.getElementById(id);
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const nowIso=()=>new Date().toISOString();
+const blobUrl=m=>m&&typeof m.id==="string"&&/^[a-f0-9]{16,64}$/.test(m.id)?"/_blob/"+m.id:"";
+function kindOf(it){const n=(it.medya||[]).length;if(it.tur==="STORY")return["STORY","Story",n>1?n+" kare":""];if(it.tur==="REEL")return["REEL","Reels",""];if(n>1)return["CAROUSEL","Karusel",n+" görsel"];return["POST","Gönderi",""]}
+function addMin(t,m){const[h,mm]=t.split(":").map(Number);const x=h*60+mm+m;return pad(Math.floor(x/60)%24)+":"+pad(x%60)}
+function infoFor(it,i,draft){
+  const story=it.tur==="STORY",m=it.medya||[];
+  const media=story?[m[i].raw]:(it.tur==="REEL"?[m[0].raw]:m.map(x=>x.raw));
+  const alts=story?[m[i].alt||""]:(it.tur==="REEL"?[m[0].alt||""]:m.map(x=>x.alt||""));
+  const time=story?addMin(it.saat,5*i):it.saat;
+  const info={autoPublish:true,draft,descendants:[],firstCommentText:"",hasNotReadNotes:false,shortener:false,smartLinkData:{ids:[]},media,mediaAltText:alts,providers:[{network:"instagram"}],publicationDate:{dateTime:it.tarih+"T"+time+":00",timezone:TZ},text:story?"":(it.aciklama||""),instagramData:{type:it.tur,showReelOnFeed:true,isAiGenerated:!!it.ai}};
+  if(it.tur==="REEL")info.videoCoverMilliseconds=1500;
+  return{info,date:it.tarih+"T"+time+":00+03:00"};
+}
+function payloadData(r){let p=r&&r.payload!==undefined?r.payload:r;if(p&&Array.isArray(p.content)){const t=p.content.find(c=>c.type==="text");if(t)p=t.text}if(typeof p==="string"){try{p=JSON.parse(p)}catch(e){return null}}if(p&&p.structuredContent)p=p.structuredContent;return p&&p.data!==undefined?p.data:p}
+async function dayPosts(it){
+  const r=await mcp.callTool(SERVER,"getScheduledPosts",{brandId:BRAND,fromDate:it.tarih+"T00:00:00+03:00",toDate:it.tarih+"T23:59:59+03:00",timezone:TZ,extendedRange:true});
+  const list=payloadData(r);return Array.isArray(list)?list:[];
+}
+async function liveIds(it){
+  const list=await dayPosts(it);
+  return (it.metricool||[]).map(x=>{const f=list.find(p=>String(p.uuid)===String(x.uuid));return f?{id:String(f.id),uuid:String(f.uuid)}:null}).filter(Boolean);
+}
+async function save(it,patch){
+  const ref=db.collection("icerik").doc(it._id);
+  const hist=(it.gecmis||[]).slice(-20);hist.push({t:nowIso(),olay:patch.durum||"guncelleme",not:patch.not||""});
+  await ref.update(Object.assign({},patch,{gecmis:hist,guncelleme:nowIso()}));
+}
+const BUSY=new Set();
+async function approve(it,btn,msg){
+  if(!mcp){msg.textContent="Metricool bağlantısı bu görünümde yok; Claude'a yaz.";return}
+  if(!(it.medya||[]).every(m=>typeof m.raw==="string"&&m.raw.startsWith("https://"))){msg.textContent="Bu içeriğin yayın dosyası henüz hazır değil; Claude'a yaz.";return}
+  if(BUSY.has(it._id)){msg.textContent="Zaten gönderiliyor, bekle…";return}
+  BUSY.add(it._id);btn.disabled=true;msg.textContent="Metricool'a gönderiliyor…";
+  try{
+    const n=it.tur==="STORY"?it.medya.length:1;
+    const list=await dayPosts(it);
+    const used=new Set();
+    const out=[];
+    for(let i=0;i<n;i++){
+      const {info,date}=infoFor(it,i,false);
+      // Çift paylaşımı önle: önce kayıtlı uuid, yoksa aynı saat + aynı türde mevcut gönderi
+      let f=(it.metricool||[])[i]?list.find(p=>String(p.uuid)===String(it.metricool[i].uuid)):null;
+      if(!f)f=list.find(p=>!used.has(String(p.uuid))&&p.publicationDate&&p.publicationDate.dateTime===info.publicationDate.dateTime&&p.instagramData&&p.instagramData.type===it.tur);
+      if(f){used.add(String(f.uuid));
+        const pub=(f.providers||[]).some(x=>x.status==="PUBLISHED");
+        if(!pub)await mcp.callTool(SERVER,"updateScheduledPost",{id:String(f.id),uuid:String(f.uuid),blogId:BRAND,info:JSON.stringify(info)});
+        out.push({uuid:String(f.uuid)})}
+      else{const r=await mcp.callTool(SERVER,"createScheduledPost",{date,blogId:BRAND,info:JSON.stringify(info)});const d=payloadData(r);out.push({uuid:d&&d.uuid?String(d.uuid):""})}
+    }
+    await save(it,{durum:"onaylandi",not:"",metricool:out});
+    msg.textContent="Onaylandı, sıraya alındı.";
+  }catch(e){btn.disabled=false;msg.textContent="Gönderilemedi: "+((e&&(e.message||e.code))||"bilinmeyen hata")+". Tekrar dene ya da Claude'a yaz."}
+  finally{BUSY.delete(it._id)}
+}
+async function revise(it,note,btn,msg){
+  btn.disabled=true;msg.textContent="Kaydediliyor…";
+  try{
+    if(it.durum==="onaylandi"&&(it.metricool||[]).length){
+      if(!mcp)throw{message:"Metricool bağlantısı yok"};
+      const ids=await liveIds(it);
+      for(let i=0;i<ids.length;i++){const {info}=infoFor(it,it.tur==="STORY"?i:0,true);await mcp.callTool(SERVER,"updateScheduledPost",{id:ids[i].id,uuid:ids[i].uuid,blogId:BRAND,info:JSON.stringify(info)})}
+    }
+    await save(it,{durum:"revize",not:note});
+    msg.textContent="Revize notun kaydedildi. Düzeltilmiş hâli yarın sabah buraya gelecek.";
+  }catch(e){btn.disabled=false;msg.textContent="Kaydedilemedi: "+((e&&(e.message||e.code))||"bilinmeyen hata")+"."}
+}
+function card(it){
+  const [k,kname,ksub]=kindOf(it);
+  const c=el("article","post t-"+k);
+  const head=el("div","head"),kind=el("div","kind k-"+k,kname);
+  if(ksub)kind.append(el("small","",ksub));
+  const meta=el("div","meta");
+  meta.append(el("span","time",it.saat||""));
+  if(it.baslik)meta.append(el("span","title",it.baslik));
+  meta.append(el("span","stamp s-"+it.durum,LABEL[it.durum]||it.durum));
+  head.append(kind,meta);c.append(head);
+  const body=el("div","body");
+  const strip=el("div","strip"+((it.medya||[]).length>1?" multi":""));
+  (it.medya||[]).forEach((m,i)=>{
+    const u=blobUrl(m);if(!u)return;
+    const vert=it.tur!=="POST";
+    const box=el("div",vert?"f-v":"f-p");
+    if(m.tip==="video"){const v=document.createElement("video");v.src=u;v.controls=true;v.playsInline=true;v.preload="metadata";box.append(v)}
+    else{const im=document.createElement("img");im.src=u;im.alt=m.alt||("Görsel "+(i+1));im.loading="lazy";box.append(im)}
+    strip.append(box);
+  });
+  body.append(strip);
+  const tx=el("div","text");
+  if(it.durum==="revize"&&it.not)tx.append(el("div","note","Revize notun: "+it.not));
+  if(it.aciklama){const cap=el("div","cap",it.aciklama);tx.append(cap);if(it.aciklama.length>300){const m=el("button","more","Tamamını göster");m.type="button";m.onclick=()=>{cap.classList.toggle("open");m.textContent=cap.classList.contains("open")?"Kısalt":"Tamamını göster"};tx.append(m)}}
+  else if(it.tur==="STORY")tx.append(el("div","msg","Story'lerde açıklama yok; kareler soldaki şeritte."));
+  if(it.durum!=="yayinlandi"){
+    const act=el("div","actions"),msg=el("div","msg");
+    const box=el("div","revbox"),ta=document.createElement("textarea");ta.id="rev-"+it._id;
+    ta.placeholder=it.durum==="onaylandi"?"Ne değişsin? İçerik sıradan çıkar, düzeltilip yeniden onayına gelir.":"Ne değişsin? Örn: başlık daha kısa olsun, 2. kareyi çıkar.";
+    const send=el("button","btn ok","Revizeyi gönder");send.type="button";box.append(ta,send);
+    const rv=el("button","btn rev","Revize iste");rv.type="button";
+    rv.onclick=()=>{box.classList.toggle("on");if(box.classList.contains("on"))ta.focus()};
+    send.onclick=()=>{const n=ta.value.trim();if(!n){msg.textContent="Önce ne değişsin yaz.";return}revise(it,n,send,msg)};
+    if(it.durum==="bekliyor"){const ok=el("button","btn ok","Onayla");ok.type="button";ok.onclick=()=>approve(it,ok,msg);act.append(ok)}
+    act.append(rv);tx.append(act,box,msg);
+  }
+  if(it.durum==="yayinlandi"&&typeof it.link==="string"&&it.link.startsWith("https://")){const a=el("a","golink","Instagram'da gör ↗");a.href=it.link;a.target="_blank";a.rel="noopener";tx.append(a)}
+  if((it.gecmis||[]).length){const h=it.gecmis[it.gecmis.length-1];const d=new Date(h.t);if(!isNaN(d))tx.append(el("div","hist","Son işlem: "+pad(d.getDate())+"."+pad(d.getMonth()+1)+" "+pad(d.getHours())+":"+pad(d.getMinutes())))}
+  body.append(tx);c.append(body);
+  return c;
+}
+function render(){
+  const today=iso(new Date());
+  let list=items.slice().sort((a,b)=>(a.tarih+a.saat).localeCompare(b.tarih+b.saat));
+  $("cWait").textContent=list.filter(p=>p.durum==="bekliyor"||p.durum==="revize").length;
+  $("cOk").textContent=list.filter(p=>p.durum==="onaylandi").length;
+  $("cPub").textContent=list.filter(p=>p.durum==="yayinlandi").length;
+  if(filter==="wait")list=list.filter(p=>p.durum==="bekliyor"||p.durum==="revize");
+  if(filter==="next")list=list.filter(p=>p.tarih>=today);
+  const box=$("list");box.textContent="";
+  if(!list.length){box.append(el("div","empty",filter==="wait"?"Onay bekleyen içerik yok. Yenileri çalışma pencerelerinde gelir.":"Gösterilecek içerik yok."));return}
+  const groups={};list.forEach(p=>{(groups[p.tarih]=groups[p.tarih]||[]).push(p)});
+  Object.keys(groups).forEach(d=>{
+    const [y,m,dd]=d.split("-").map(Number),dt=new Date(y,m-1,dd);
+    const row=el("section","day"),dc=el("div","date");
+    dc.append(el("b","",dd+" "+MON[m-1]),el("span",d===today?"today":"",(d===today?"Bugün · ":"")+DAYS[dt.getDay()]));
+    const ps=el("div","posts");groups[d].forEach(p=>ps.append(card(p)));
+    row.append(dc,ps);box.append(row);
+  });
+}
+function setFilter(f){filter=f;[["fAll","all"],["fWait","wait"],["fNext","next"]].forEach(([id,v])=>$(id).setAttribute("aria-pressed",String(v===f)));render()}
+$("fAll").onclick=()=>setFilter("all");$("fWait").onclick=()=>setFilter("wait");$("fNext").onclick=()=>setFilter("next");
+const FREQ=[["0","Kapalı"],["0.25","Ayda 1"],["0.5","2 haftada 1"],["1","Haftada 1"],["2","Haftada 2"],["3","Haftada 3"],["4","Haftada 4"],["5","Haftada 5"],["6","Haftada 6"],["7","Her gün"]];
+const SERIES=[["gece-0317","Gece 03:17","Gece nöbeti hikâyeleri · Defne ve Can","REEL"],["sorumlunun-masasi","Sorumlunun Masası","Sorumlu hemşire Selin'in masası","REEL"],["hemsire-sozlugu","Hemşire Sözlüğü","Sadece hemşirelerin bildiği kelimeler","REEL"],["gunduz-0800","Gündüz 08:00","Gün içi servis anları","REEL"],["pov","POV","Tek cümlelik trend formatı","REEL"],["gonderi","Tek görsel gönderi","Bilgi, ipucu, ürün özelliği","POST"],["karusel","Karusel","Kaydırmalı, adım adım içerik","CAROUSEL"],["story","Story","Anket, soru, duyuru (1–3 kare)","STORY"]];
+const DEFCFG={"gece-0317":"0.25","sorumlunun-masasi":"0.25","hemsire-sozlugu":"0.25","gunduz-0800":"0.25","pov":"0","gonderi":"1","karusel":"1","story":"1"};
+const COL={REEL:"#E11D48",POST:"#1D4ED8",CAROUSEL:"#0E7490",STORY:"#7C3AED"};
+let cfg=Object.assign({},DEFCFG);
+function cfgTotal(){let r=0,p=0;SERIES.forEach(([k,,,t])=>{const v=parseFloat(cfg[k]||"0");if(t==="REEL")r+=v;else p+=v});return [r,p]}
+function fmt(n){return (Math.round(n*100)/100).toString().replace(".",",")}
+function renderCfg(){
+  [["cfgReels",x=>x[3]==="REEL"],["cfgPosts",x=>x[3]!=="REEL"]].forEach(([id,f])=>{const box=$(id);box.textContent="";
+    SERIES.filter(f).forEach(([k,nm,sub,t])=>{const row=el("div","srow"),n=el("div","nm"),dot=el("span","dot");dot.style.background=COL[t];n.append(dot,document.createTextNode(nm),el("small","",sub));
+      const sel=document.createElement("select");sel.setAttribute("aria-label",nm+" sıklığı");FREQ.forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;if(String(cfg[k])===v)o.selected=true;sel.append(o)});
+      sel.onchange=()=>{cfg[k]=sel.value;updTot()};row.append(n,sel);box.append(row)})});
+  updTot();
+}
+function updTot(){const [r,p]=cfgTotal();$("cfgTot").textContent="Haftada ortalama: "+fmt(r)+" Reels · "+fmt(p)+" gönderi/Story (toplam "+fmt(r+p)+")"}
+$("fCfg").onclick=()=>{const on=!$("cfg").classList.contains("on");$("cfg").classList.toggle("on",on);$("fCfg").setAttribute("aria-pressed",String(on));if(on)renderCfg()};
+$("cfgSave").onclick=async()=>{const b=$("cfgSave");if(!db){$("cfgMsg").textContent="Kaydedilemedi: bağlantı yok.";return}b.disabled=true;$("cfgMsg").textContent="Kaydediliyor…";
+  try{await db.collection("ayarlar").doc("ritim").update({seriler:Object.assign({},cfg),guncelleme:nowIso()});$("cfgMsg").textContent="Kaydedildi. Bir sonraki çalışma penceresinde uygulanır."}
+  catch(e){$("cfgMsg").textContent="Kaydedilemedi: "+((e&&(e.message||e.code))||"hata")}finally{b.disabled=false}};
+const use=n=>window.claude&&window.claude.use?window.claude.use(n):Promise.resolve(null);
+const timer=setTimeout(()=>{$("fresh").textContent="Takvim yüklenemedi. Claude uygulamasında, oturum açıkken aç."},12000);
+use("mcp").then(m=>{mcp=m});
+use("db").then(d=>{
+  db=d;
+  if(!d){clearTimeout(timer);$("fresh").textContent="Takvime erişilemedi (oturum açık değil).";return}
+  d.collection("ayarlar").onSnapshot(snap=>{const docs=snap&&snap.docs?snap.docs:[];const r=docs.find(x=>x.id==="ritim");if(r){const v=typeof r.data==="function"?r.data():r.data;if(v&&v.seriler){cfg=Object.assign({},DEFCFG,v.seriler);if($("cfg").classList.contains("on"))renderCfg()}}},()=>{});
+  d.collection("icerik").onSnapshot(snap=>{
+    clearTimeout(timer);
+    const docs=snap&&snap.docs?snap.docs:[];
+    items=docs.map(x=>Object.assign({_id:x.id},typeof x.data==="function"?x.data():x.data)).filter(x=>x&&x.tarih&&x.tur);
+    const t=new Date();$("fresh").textContent="Güncel · "+pad(t.getHours())+":"+pad(t.getMinutes());
+    render();
+  },err=>{clearTimeout(timer);$("fresh").textContent="Takvim okunamadı: "+((err&&(err.message||err.code))||"hata")});
+});
+}
+</script>
+</body>
+</html>
