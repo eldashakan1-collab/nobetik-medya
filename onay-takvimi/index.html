@@ -122,10 +122,12 @@ select{font:600 15px Inter,sans-serif;border-radius:12px;border:1px solid var(--
     <h3>Reels serileri</h3><div id="cfgReels"></div>
     <h3>Gönderiler</h3><div id="cfgPosts"></div>
     <div class="tot" id="cfgTot"></div>
+    <h3>Claude'un çalışma saatleri</h3><div id="cfgWin"></div>
+    <h3>Öğrenilen kurallar</h3><div id="cfgRules" class="msg">Yükleniyor…</div>
     <div class="actions" style="margin-top:14px"><button class="btn ok" id="cfgSave">Kaydet</button><span class="msg" id="cfgMsg"></span></div>
   </section>
   <div id="list"><div class="empty">İçerikler yükleniyor…</div></div>
-  <p class="howto">Onayla: içerik Metricool'a gönderilir ve saatinde otomatik yayınlanır. Revize iste: içerik bizde kalır (sıradaysa Metricool'da bekletilir); Claude çalışma pencerelerinde (Cuma 04–05, Cumartesi 02–06, Pazar 02–07) düzeltir ve yeni hâli buraya yeniden onaya gelir. Yayınlanana kadar her içerik için revize isteyebilirsin.</p>
+  <p class="howto">Onayla: içerik Metricool'a gönderilir ve saatinde otomatik yayınlanır. Revize iste: içerik bizde kalır (sıradaysa Metricool'da bekletilir); Claude çalışma saatlerinde düzeltir ve yeni hâli buraya yeniden onaya gelir. Yayınlanana kadar her içerik için revize isteyebilirsin.</p>
 </div></main>
 <script>
 {
@@ -237,7 +239,7 @@ function card(it){
     const rv=el("button","btn rev","Revize iste");rv.type="button";
     rv.onclick=()=>{box.classList.toggle("on");if(box.classList.contains("on"))ta.focus()};
     send.onclick=()=>{const n=ta.value.trim();if(!n){msg.textContent="Önce ne değişsin yaz.";return}revise(it,n,send,msg)};
-    if(it.durum==="bekliyor"){const ok=el("button","btn ok","Onayla");ok.type="button";ok.onclick=()=>approve(it,ok,msg);act.append(ok)}
+    if(it.durum==="bekliyor"){const ok=el("button","btn ok","Onayla");ok.type="button";let armed=0,tm=null;ok.onclick=()=>{if(!armed){armed=1;ok.textContent="Emin misin? Tekrar dokun";msg.textContent="İkinci dokunuşta Metricool'a gider.";tm=setTimeout(()=>{armed=0;ok.textContent="Onayla";msg.textContent=""},5000);return}clearTimeout(tm);armed=0;ok.textContent="Onayla";approve(it,ok,msg)};act.append(ok)}
     act.append(rv);tx.append(act,box,msg);
   }
   if(it.durum==="yayinlandi"&&typeof it.link==="string"&&it.link.startsWith("https://")){const a=el("a","golink","Instagram'da gör ↗");a.href=it.link;a.target="_blank";a.rel="noopener";tx.append(a)}
@@ -273,17 +275,31 @@ const COL={REEL:"#E11D48",POST:"#1D4ED8",CAROUSEL:"#0E7490",STORY:"#7C3AED"};
 let cfg=Object.assign({},DEFCFG);
 function cfgTotal(){let r=0,p=0;SERIES.forEach(([k,,,t])=>{const v=parseFloat(cfg[k]||"0");if(t==="REEL")r+=v;else p+=v});return [r,p]}
 function fmt(n){return (Math.round(n*100)/100).toString().replace(".",",")}
+const GUNLER=[["pazartesi","Pazartesi"],["sali","Salı"],["carsamba","Çarşamba"],["persembe","Perşembe"],["cuma","Cuma"],["cumartesi","Cumartesi"],["pazar","Pazar"]];
+const DEFWIN={cuma:{bas:"04:00",bit:"05:00"},cumartesi:{bas:"02:00",bit:"06:00"},pazar:{bas:"02:00",bit:"07:00"}};
+let win=JSON.parse(JSON.stringify(DEFWIN)),rules=[];
+const HRS=Array.from({length:24},(_,i)=>pad(i)+":00");
+function renderWin(){const box=$("cfgWin");box.textContent="";
+  GUNLER.forEach(([k,nm])=>{const row=el("div","srow"),n=el("div","nm",nm),r=el("div","");r.style.display="flex";r.style.gap="8px";r.style.alignItems="center";
+    const on=document.createElement("input");on.type="checkbox";on.checked=!!win[k];on.setAttribute("aria-label",nm+" çalışsın");on.style.width="22px";on.style.height="22px";
+    const mk=(v,f)=>{const s=document.createElement("select");HRS.concat(["24:00"]).forEach(h=>{const o=document.createElement("option");o.value=h;o.textContent=h;if(h===v)o.selected=true;s.append(o)});s.onchange=()=>{win[k]=win[k]||{bas:"02:00",bit:"06:00"};win[k][f]=s.value};return s};
+    const a=mk((win[k]||{}).bas||"02:00","bas"),b=mk((win[k]||{}).bit||"06:00","bit");a.disabled=b.disabled=!on.checked;
+    on.onchange=()=>{if(on.checked){win[k]={bas:a.value,bit:b.value}}else{delete win[k]}a.disabled=b.disabled=!on.checked};
+    r.append(on,a,el("span","","–"),b);row.append(n,r);box.append(row)});}
+function renderRules(){const box=$("cfgRules");box.textContent="";if(!rules.length){box.textContent="Henüz kural yok.";return}
+  const ol=document.createElement("ol");ol.style.margin="0";ol.style.paddingLeft="22px";ol.style.color="var(--ink)";
+  rules.forEach(r=>{const li=document.createElement("li");li.style.margin="0 0 10px";const b=el("b","",r.baslik||"");li.append(b);if(r.metin){li.append(el("div","msg",r.metin))}ol.append(li)});box.append(ol)}
 function renderCfg(){
   [["cfgReels",x=>x[3]==="REEL"],["cfgPosts",x=>x[3]!=="REEL"]].forEach(([id,f])=>{const box=$(id);box.textContent="";
     SERIES.filter(f).forEach(([k,nm,sub,t])=>{const row=el("div","srow"),n=el("div","nm"),dot=el("span","dot");dot.style.background=COL[t];n.append(dot,document.createTextNode(nm),el("small","",sub));
       const sel=document.createElement("select");sel.setAttribute("aria-label",nm+" sıklığı");FREQ.forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;if(String(cfg[k])===v)o.selected=true;sel.append(o)});
       sel.onchange=()=>{cfg[k]=sel.value;updTot()};row.append(n,sel);box.append(row)})});
-  updTot();
+  updTot();renderWin();renderRules();
 }
 function updTot(){const [r,p]=cfgTotal();$("cfgTot").textContent="Haftada ortalama: "+fmt(r)+" Reels · "+fmt(p)+" gönderi/Story (toplam "+fmt(r+p)+")"}
 $("fCfg").onclick=()=>{const on=!$("cfg").classList.contains("on");$("cfg").classList.toggle("on",on);$("fCfg").setAttribute("aria-pressed",String(on));if(on)renderCfg()};
 $("cfgSave").onclick=async()=>{const b=$("cfgSave");if(!db){$("cfgMsg").textContent="Kaydedilemedi: bağlantı yok.";return}b.disabled=true;$("cfgMsg").textContent="Kaydediliyor…";
-  try{await db.collection("ayarlar").doc("ritim").update({seriler:Object.assign({},cfg),guncelleme:nowIso()});$("cfgMsg").textContent="Kaydedildi. Bir sonraki çalışma penceresinde uygulanır."}
+  try{await db.collection("ayarlar").doc("ritim").update({seriler:Object.assign({},cfg),guncelleme:nowIso()});await db.collection("ayarlar").doc("sistem").update({pencereler:JSON.parse(JSON.stringify(win)),guncelleme:nowIso()});$("cfgMsg").textContent="Kaydedildi. Bir sonraki çalışma penceresinde uygulanır."}
   catch(e){$("cfgMsg").textContent="Kaydedilemedi: "+((e&&(e.message||e.code))||"hata")}finally{b.disabled=false}};
 const use=n=>window.claude&&window.claude.use?window.claude.use(n):Promise.resolve(null);
 const timer=setTimeout(()=>{$("fresh").textContent="Takvim yüklenemedi. Claude uygulamasında, oturum açıkken aç."},12000);
@@ -291,7 +307,7 @@ use("mcp").then(m=>{mcp=m});
 use("db").then(d=>{
   db=d;
   if(!d){clearTimeout(timer);$("fresh").textContent="Takvime erişilemedi (oturum açık değil).";return}
-  d.collection("ayarlar").onSnapshot(snap=>{const docs=snap&&snap.docs?snap.docs:[];const r=docs.find(x=>x.id==="ritim");if(r){const v=typeof r.data==="function"?r.data():r.data;if(v&&v.seriler){cfg=Object.assign({},DEFCFG,v.seriler);if($("cfg").classList.contains("on"))renderCfg()}}},()=>{});
+  d.collection("ayarlar").onSnapshot(snap=>{const docs=snap&&snap.docs?snap.docs:[];const sy=docs.find(x=>x.id==="sistem");if(sy){const v=typeof sy.data==="function"?sy.data():sy.data;if(v&&v.pencereler)win=JSON.parse(JSON.stringify(v.pencereler))}const kr=docs.find(x=>x.id==="kurallar");if(kr){const v=typeof kr.data==="function"?kr.data():kr.data;rules=(v&&v.liste)||[]}if($("cfg").classList.contains("on"))renderCfg();const r=docs.find(x=>x.id==="ritim");if(r){const v=typeof r.data==="function"?r.data():r.data;if(v&&v.seriler){cfg=Object.assign({},DEFCFG,v.seriler);if($("cfg").classList.contains("on"))renderCfg()}}},()=>{});
   d.collection("icerik").onSnapshot(snap=>{
     clearTimeout(timer);
     const docs=snap&&snap.docs?snap.docs:[];
