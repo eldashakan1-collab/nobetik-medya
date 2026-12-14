@@ -31,3 +31,23 @@ Nasıl çalışır:
   - Yanak allığı düz pembe daire olarak kalabilir.
 - Reels'te: bölüm HTML'i hazır olunca render ETMEDEN ÖNCE `python3 tools/flatten.py reels/<bolum>.html reels/<bolum>-flat.html` çalıştır ve videoyu -flat.html'den üret. Animasyonlu öğeler (id, class, data- taşıyanlar) korunur; yorgunluk aşamaları gibi saydamlıkla açılan öğeler bozulmaz. Render sonrası ilk ve son kareyi Read ile kontrol et.
 - Görsellerde (gönderi, Story, karusel): arka planlar düz renk, illüstrasyonlar düz vektör. `radial-gradient` / `linear-gradient` kullanma.
+
+### 4. Gönderi ve karuselde marka şeridi
+- Tarih: 14 Aralık 2026 · Kullanıcı kararı (Eldaş otomasyonundaki kurallar Nöbetik'e de uygulansın)
+- Kural: Tek görsel gönderi ve karuselin HER karesinde altta 96 px beyaz marka şeridi olur: solda küçük Nöbetik logosu, sağda nobetik.com. Reels ve Story'de şerit YOK. Şerit varken görselin içine ayrıca logo koyma. Uygulama: render sonrası `python3 tools/marka_seridi.py girdi.png cikti-s.png --logo-sil`, takvime ve Metricool'a `-s.png` gider.
+
+### 5. "Bölüm N" / "No N" yazılmaz, her içerikte seri adı yazılır
+- Tarih: 14 Aralık 2026 · Kullanıcı kararı
+- Kural: Reels açılış kartında, Story duyurusunda, başlıkta ve açıklamada "Bölüm 3", "No 1" gibi devamlılık/numara ifadesi kullanma. Yerine seri adı: "GECE 03:17 · GECE NÖBETİ HİKÂYELERİ", "SORUMLUNUN MASASI", "HEMŞİRE SÖZLÜĞÜ". Dosya adlarındaki numaralar yalnızca iç kullanım içindir.
+
+### 6. Yapay zekâ görseli kullanan içerik
+- Tarih: 14 Aralık 2026 · Kullanıcı kararı
+- Kural: Videoya ya da görsele uyarı YAZILMAZ. Açıklamanın sonuna (hashtaglerden önce) tek cümle eklenir: "Görseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır." Takvim kaydına `ai: true` yazılır (panel Instagram'ın "Yapay zekâ ile üretildi" etiketini açar). Yapay zekâ görselindeki bozuk detaylar (el, yüz, yazı) yayından önce yakından kontrol edilir. Yapay zekâ ile logolu ürün üretilmez; yapay zekâ oyuncusu gerçek kullanıcı/müşteri gibi sunulmaz. Karakterlerimiz (Defne, Can, Selin) çizgi karakterdir, bu kural onlara uygulanmaz.
+
+### 7. Onaylı içerik değişirse yeniden onay
+- Tarih: 14 Aralık 2026 · Kullanıcı kararı
+- Kural: Onaylanmış bir içeriğin medyası ya da metni değişirse Metricool'daki gönderi taslağa (draft:true) alınır, takvimde durum "bekliyor" yapılır ve kullanıcı yeniden onaylar. Panelde Onayla iki dokunuşludur.
+
+### 8. Ücretli kredi
+- Tarih: 14 Aralık 2026 · Kullanıcı kararı
+- Kural: Ücretli kredi (ElevenLabs ücretli kullanım, Higgsfield, OpusClip, vidIQ vb.) harcamadan önce maliyeti kullanıcıya bildir ve onay al. Ücretsiz hak içinde kalan kullanım (ElevenLabs ücretsiz planı, Speko başlangıç kredisi) için onay gerekmez, raporda belirtilir.

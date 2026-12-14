@@ -27,6 +27,14 @@ Her pencerenin başında onay takviminden `ayarlar/ritim` belgesini oku (`serile
 - Ayar belgesi okunamazsa varsayılan: Reels haftada 1 (serilerde döngü 1 → 5 → 2 → 3 → 4), Salı gönderi, Perşembe Story, Cuma karusel.
 - Reels serilerinin sırası: aynı hafta birden çok seri varsa BOLUMLER.md döngü sırası (1 → 5 → 2 → 3 → 4) önceliklidir; özel gün kuralı geçerli.
 
+
+## Çalışma saatleri ve kurallar paneli (kullanıcı kararı, 14 Aralık)
+- Çalışma saatleri artık takvimdeki "⚙ Seriler ve sıklık" panelinden okunur: `ayarlar/sistem` belgesinin `pencereler` alanı ({"cuma":{"bas":"04:00","bit":"05:00"}, ...}; anahtarlar pazartesi…pazar). Belge okunamazsa varsayılan: Cuma 04–05, Cumartesi 02–06, Pazar 02–07.
+- Zamanlanmış görev her saat başı tetiklenir; pencere dışındaysa mesaj göndermeden biter. İki oturum çakışmasın diye kilit: `ayarlar/sistem.kilit` = {"oturum": "<tarih saat>", "bitis": "<ISO>"}; bitis gelecekteyse başka oturum çalışıyordur → hemen bit. Başlarken kilidi pencere bitişine kadar yaz, bitirirken sil (bitis'i şimdiye çek).
+- Her pencerenin sonunda OGRENILENLER.md'deki kurallar `ayarlar/kurallar.liste` = [{"baslik","metin","tarih"}] olarak takvime yazılır (panelde "Öğrenilen kurallar" listesi). Kural eklenince de hemen güncellenir.
+- Teknik akış (Eldaş ile aynı): her içerik için önce `veri/icerik/<id>.json` aynası depoya yazılır, sonra veritabanı (ifVersion ile). Dosyalar push edilir, raw adreslerin 200 döndüğü doğrulanır, medya takvime upload_asset ile yüklenir.
+- Gönderi/karusel görselleri `tools/marka_seridi.py` ile marka şeridi alır (OGRENILENLER kural 4).
+
 ## Çalışma pencereleri (kullanıcı kararı, 29 Kasım)
 Claude içerik işini YALNIZCA şu saatlerde yapar (Europe/Istanbul):
 - Cuma 04:00–05:00
