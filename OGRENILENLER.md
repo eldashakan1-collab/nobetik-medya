@@ -51,3 +51,11 @@ Nasıl çalışır:
 ### 8. Ücretli kredi
 - Tarih: 14 Aralık 2026 · Kullanıcı kararı
 - Kural: Ücretli kredi (ElevenLabs ücretli kullanım, Higgsfield, OpusClip, vidIQ vb.) harcamadan önce maliyeti kullanıcıya bildir ve onay al. Ücretsiz hak içinde kalan kullanım (ElevenLabs ücretsiz planı, Speko başlangıç kredisi) için onay gerekmez, raporda belirtilir.
+
+### 9. Yayına 1 gün kala onaylanmamış içerik otomatik onaylanır
+- Tarih: 20 Aralık 2026 · Kullanıcı kararı: "Eğer içerik onaylanmamış ise ve paylaşıma 1 gün varsa otomatik onaylansın"
+- Kural: Her saatlik kontrolde (pencere dışında da) durumu "bekliyor" olan ve yayın anına 24 saatten az kalan içerik otomatik onaylanır: panelin Onayla akışıyla aynı şekilde Metricool'a gönderilir (kayıtlı uuid varsa updateScheduledPost draft:false; yoksa aynı gün/saat/türde gönderi var mı bak, yoksa createScheduledPost; Story kareleri 5'er dk arayla, metin boş), takvimde durum "onaylandi", gecmis'e {olay:"otomatik onay"} yazılır ve raporlanır. "revize" durumundakiler otomatik onaylanmaz.
+
+### 10. Günü geçmiş ve yayınlanmamış içerik yeniden planlanır
+- Tarih: 20 Aralık 2026 · Kullanıcı kararı: "Paylaşılmayan günü geçen içerikleri tekrardan günlerini revize et"
+- Kural: Yayın anı geçmiş ama yayınlanmamış (durum yayinlandi değil ve Metricool'da PUBLISHED yok) içerik, aynı türün yarından itibaren ilk boş ritim slotuna taşınır (OTOMASYON.md gün/saat yerleşimi). Belge yeni tarih-saat id'siyle yeniden yazılır, eskisi silinir; Metricool'da eski gönderi varsa tarihi güncellenip draft:true yapılır; durum "bekliyor" olur (yeni tarih 24 saatten yakınsa kural 9 uygulanır). İçerikte geçen tarihe bağlı ifadeler (ör. "Ocak listesi", "yılbaşı") yeni tarihe uymuyorsa içerik "revize" yapılır ve not düşülür. Raporlanır.
