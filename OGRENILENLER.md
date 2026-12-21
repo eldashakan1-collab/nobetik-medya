@@ -42,7 +42,7 @@ Nasıl çalışır:
 
 ### 6. Yapay zekâ görseli kullanan içerik
 - Tarih: 14 Aralık 2026 · Kullanıcı kararı
-- Kural: Videoya ya da görsele uyarı YAZILMAZ. Açıklamanın sonuna (hashtaglerden önce) tek cümle eklenir: "Görseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır." Takvim kaydına `ai: true` yazılır (panel Instagram'ın "Yapay zekâ ile üretildi" etiketini açar). Yapay zekâ görselindeki bozuk detaylar (el, yüz, yazı) yayından önce yakından kontrol edilir. Yapay zekâ ile logolu ürün üretilmez; yapay zekâ oyuncusu gerçek kullanıcı/müşteri gibi sunulmaz. Karakterlerimiz (Defne, Can, Selin) çizgi karakterdir, bu kural onlara uygulanmaz.
+- Kural: Videoya ya da görsele uyarı YAZILMAZ. Açıklamanın sonuna (hashtaglerden önce) tek cümle eklenir: "Görseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır." Takvim kaydına `ai: true` yazılır (panel Instagram'ın "Yapay zekâ ile üretildi" etiketini açar). Yapay zekâ görselindeki bozuk detaylar (el, yüz, yazı) yayından önce yakından kontrol edilir. Yapay zekâ ile logolu ürün üretilmez; yapay zekâ oyuncusu gerçek kullanıcı/müşteri gibi sunulmaz. Eski çizim karakterler (Defne, Can, Selin) için bu kural uygulanmazdı; Kling ile üretilen Ela, Burak, Zeynep, Mert için uygulanır (kural 11).
 
 ### 7. Onaylı içerik değişirse yeniden onay
 - Tarih: 14 Aralık 2026 · Kullanıcı kararı
