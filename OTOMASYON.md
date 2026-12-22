@@ -71,7 +71,7 @@ Her yeni içeriğe başlamadan önce saati `TZ=Europe/Istanbul date` ile kontrol
 7. Takvime yazılamazsa (araç yok/hata): dosyaları yine repoya koy, kullanıcıya görselleri ve açıklamayı mesajla gönder, sorunu kısaca bildir. Asla onaysız içeriği Metricool'a gönderme.
 
 ## Kling AI ve karakterler (21 Aralık 2026)
-- Karakterler: karakterler/KARAKTERLER.md (Ela 329774260666534, Burak 329777267313808, Zeynep 329772168657721, Mert 329772168658721). OGRENILENLER kural 11.
+- Karakterler: karakterler/KARAKTERLER.md (Ela 329890023669902, Burak 329893132663384, Zeynep 329885577328989, Mert 329885308313760). OGRENILENLER kural 11.
 - Akış: who_am_i → query_membership_and_credits. Kredi 0 ise üretme; senaryo + istem hazırla, içerik "revize" / not "Kling kredisi yok, istem hazır". Kredi varsa maliyeti bildir, onay al, sonra üret: gönderi/karusel/Story görseli için image_to_image (elements), Reels için image_to_video (kling-video-v3_0 ya da v3_0_omni, elements, 9:16). Sonuçları query_tasks ile al, indir, repoya koy, raw 200 doğrula, upload_asset.
 - İstemde karakter id'si `<<<id>>>` ile geçer; görüntüye yazı/logo yazdırma. Gönderi/karuselde marka şeridi eklenir; ai:true ve yapay zekâ cümlesi zorunlu.
 - Higgsfield ve eski characters.py çizimleri yeni içerikte kullanılmaz.

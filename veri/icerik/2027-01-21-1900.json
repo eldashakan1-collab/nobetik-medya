@@ -1,0 +1,34 @@
+{
+ "tarih": "2027-01-21",
+ "saat": "19:00",
+ "tur": "STORY",
+ "baslik": "Şubat 2027 tam dört hafta + Şubat listen ne durumda? (2 kare)",
+ "aciklama": "",
+ "medya": [
+  {
+   "id": "52756b6add18d7525b0b54e4378e0a71",
+   "tip": "image",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-21-story-1.png",
+   "alt": "Story 1/2: Şubat 2027 tam dört hafta. 1’i Pazartesi, 28’i Pazar; bir sonraki 2038’de."
+  },
+  {
+   "id": "5945ebe2d876a0eff004d862a5661bad",
+   "tip": "image",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-21-story-2.png",
+   "alt": "Story 2/2: Mert soruyor: Şubat listen ne durumda? A Hazır, yayında. B İstekler geliyor. C Ocak bitsin, bakarız. D Şubat mı dedin? Harfini mesaj olarak gönder."
+  }
+ ],
+ "durum": "bekliyor",
+ "not": "",
+ "seri": "story",
+ "gecmis": [
+  {
+   "t": "2026-12-22T12:56:57Z",
+   "olay": "oluşturuldu",
+   "not": "Boş Story günü dolduruldu."
+  }
+ ],
+ "metricool": [],
+ "guncelleme": "2026-12-22T12:56:57Z",
+ "ai": true
+}

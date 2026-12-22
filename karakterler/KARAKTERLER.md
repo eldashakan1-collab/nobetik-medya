@@ -6,10 +6,10 @@ Görünüş referans sayfalarındaki 3B animasyon çizgi film tarzıdır (kunye-
 
 | Karakter | Kling element id | Yaş | Birim (künyeden) | Saç / göz | Forma |
 |---|---|---|---|---|---|
-| Ela | 329774260666534 | 27 | Acil Servis | Kahverengi dağınık topuz / büyük kahverengi | Lacivert |
-| Burak | 329777267313808 | 29 | Yoğun Bakım | Dalgalı koyu kahverengi / ela | Koyu lacivert |
-| Zeynep | 329772168657721 | 25 | Dahiliye | Uzun koyu kahverengi at kuyruğu / büyük koyu kahverengi | Bordo |
-| Mert | 329772168658721 | 24 | Cerrahi Servis | Açık kahverengi, hafif dağınık / kahverengi | Petrol yeşili |
+| Ela | 329890023669902 | 27 | Acil Servis | Kahverengi dağınık topuz / büyük kahverengi | Lacivert |
+| Burak | 329893132663384 | 29 | Yoğun Bakım | Dalgalı koyu kahverengi / ela | Koyu lacivert |
+| Zeynep | 329885577328989 | 25 | Dahiliye | Uzun koyu kahverengi at kuyruğu / büyük koyu kahverengi | Bordo |
+| Mert | 329885308313760 | 24 | Cerrahi Servis | Açık kahverengi, hafif dağınık / kahverengi | Petrol yeşili |
 
 ## Kişilik ve hikâyedeki rol
 1. **ELA – Duygusal hemşire.** Merhametli, fedakâr, hassas. Hastaların acısını kendi acısı gibi hisseder. Duygusal sahnesi: nöbet sonunda hastane koridorunda sessizce ağlaması. Zayıf yönü: aşırı düşünmek.
@@ -17,9 +17,15 @@ Görünüş referans sayfalarındaki 3B animasyon çizgi film tarzıdır (kunye-
 3. **ZEYNEP – Neşeli ama hassas hemşire.** Enerjik, pozitif, duygusal. Hastaneye neşe getirir. Duygusal sahnesi: bir çocuğun kendisine bıraktığı küçük hediyeye bakarken ağlaması. Zayıf yönü: duygusal olmak.
 4. **MERT – Eğlenceli ve yardımsever hemşire.** Şakacı, zeki, yardımsever. Ekibin moral kaynağıdır. Duygusal sahnesi: herkesi güldürdükten sonra tek başına hastane merdivenlerinde düşünmesi. Zayıf yönü: kurallara uymamak.
 
-## Dosyalar
-- `<ad>-yakin.png` (kapak), `<ad>-boy.png`, `<ad>-profil.png`, `<ad>-oturan.png`, `<ad>-kunye.png`
-- `kling-urls.txt`: Kling'e yüklenen referans görsellerin adresleri.
+## Dosyalar (22 Aralık 2026'da yenilendi)
+- `<ad>-yakin.jpg` (kapak), `<ad>-boy.jpg`, `<ad>-profil.jpg`, `<ad>-arka.jpg`, `<ad>-oturan.jpg`: poz sayfasından gerçek sınırlarına göre kesildi ve 4 kat büyütüldü. Kling elementleri (v2) bunlardan kuruldu.
+- 21 Aralık'taki ilk kesimler eşit beşe bölündüğü için yüzler ortadan kesilmişti; dosyalar silindi. O kesimlerle kurulan eski elementler KULLANILMAZ: 329774260666534, 329777267313808, 329772168657721, 329772168658721.
+- `kesim/`: arka planı silinmiş WebP kesimler (saydam). `<ad>-ana` (1376x2456, belden yukarı) ve künyedeki üç küçük ifade: `<ad>-ifade1..3`.
+  - Ela: 1 yana bakan, 2 gözler kapalı gülümseyen, 3 gözler kapalı dalgın · Burak: 1 ciddi, 2 hafif gülümseyen, 3 eli çenesinde dalgın · Zeynep: 1 kahkaha, 2 şaşkın, 3 eli çenesinde düşünceli · Mert: 1 gözler kapalı gülümseyen, 2 şaşkın, 3 başı önde sessiz.
+  - Ela dışındaki `-ana` kesimlerinin sol kenarı künye sayfasında kesik olduğu için karakter karenin SOL kenarına (left:0) yaslanır; ortaya ya da sağa konursa kesik kol görünür. Ela sağa da konabilir.
+  - Renk eşleri (açık / koyu): Ela #C7D9FF / #1E3A8A · Burak #B8C4DE / #0F1F4D · Zeynep #F9C6D0 / #7F1D3A · Mert #B5E3DC / #0F4F4A.
+- `kunye-4lu.png`, `pozlar-4lu.png`: kullanıcının gönderdiği asıl sayfalar. `<ad>-kunye.png`: künye sayfasından kişi kartı.
+- `kling-urls.txt`: Kling'e yüklenen v2 referans görsellerin adresleri.
 
 ## Sınırlar
 - Karakterler kurgusaldır; gerçek kişi, gerçek hasta ya da gerçek hastane gibi sunulmaz. Hasta yüzü/kimliği gösterilmez.

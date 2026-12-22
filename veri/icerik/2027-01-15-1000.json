@@ -1,0 +1,67 @@
+{
+ "tarih": "2027-01-15",
+ "saat": "10:00",
+ "tur": "POST",
+ "baslik": "İstekler geldi: servisin dört hâli (karusel)",
+ "aciklama": "Şubat listesi için istekler toplanıyor. Ve her serviste bu dört kişiden en az biri var. 😅\n\nZeynep “bana fark etmez” der, 3 dakika sonra 6 mesaj atar. Mert eksik günlerin peşindedir. Burak’ın isteği yoktur, doğum günü vardır. Ela hep kalanı alır. 💙\n\nSen hangisisin? Kendini bulduysan yaz, arkadaşını bulduysan etiketle. 👇\n\nİstekleri tek yerde toplamak isteyen sorumlular için: Nöbetik’te ekip izin, rapor ve boş gün isteğini telefondan gönderir, unutana hatırlatma gider. Ücretsiz: nobetik.com (link profilde)\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #nöbet #nöbetlistesi #sorumluhemşire",
+ "medya": [
+  {
+   "id": "3b461e6b20135d0f0c22910174a90675",
+   "tip": "image",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-15-istekler-1-s.png",
+   "alt": "Kapak: İstekler geldi. Servisin dört hâli. Zeynep, Mert, Burak ve Ela yan yana."
+  },
+  {
+   "id": "ea83e73c143553bff7053f328874ca03",
+   "tip": "image",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-15-istekler-2-s.png",
+   "alt": "1. hâl, Zeynep: “Bana fark etmez hocam!” 3 dakika sonra 6 mesaj: 3’ü olmasın, 6’sı da olmasın aslında, 14’ü kesin boş olsun, gece olur ama cuma gecesi olmaz, cumartesi bir tane yeter, gerisi fark etmez."
+  },
+  {
+   "id": "6c99c6af5861aec71f0a870c5db04e97",
+   "tip": "image",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-15-istekler-3-s.png",
+   "alt": "2. hâl, Mert: “Hocam, şubat 28 gün ya… Eksik 2 günü bana izin yazsak?” Sorumlu yazıyor, sorumlu çevrimdışı. “Hocam?”"
+  },
+  {
+   "id": "08d308a2be44f43cd27e66969d73ba24",
+   "tip": "image",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-15-istekler-4-s.png",
+   "alt": "3. hâl, Burak: “Benim isteğim yok.” Takvimde 17 Şubat Çarşamba: doğum günü. Kimseye söylemedi, o güne nöbet yazıldı."
+  },
+  {
+   "id": "4e6bab2b27e7d866b0a2bbe78f5db56d",
+   "tip": "image",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-15-istekler-5-s.png",
+   "alt": "4. hâl, Ela: “Siz seçin, ben kalanı alırım.” Pazar nöbetleri dolu, kalan 14 Şubat Sevgililer Günü. “Olur, ben yazarım.”"
+  },
+  {
+   "id": "b32cdd41ad93db5c01cbfdee6e6ed176",
+   "tip": "image",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-15-istekler-6-s.png",
+   "alt": "Dört hâl, tek liste. Nöbetik’te ekip izin, rapor ve boş gün isteğini telefondan gönderir, unutana hatırlatma gider. Ücretsiz: nobetik.com"
+  }
+ ],
+ "durum": "bekliyor",
+ "not": "",
+ "seri": "karusel",
+ "gecmis": [
+  {
+   "t": "2026-12-20T21:04:00Z",
+   "olay": "yeniden planlandı",
+   "not": "2026-12-18 10:00"
+  },
+  {
+   "t": "2026-12-22T12:56:57Z",
+   "olay": "revize edildi",
+   "not": "Yıl sonuna bağlı eski karne içeriği karne gününe (22 Ocak) taşındı. Yerine şubat isteklerini anlatan, Ela, Burak, Zeynep ve Mert’li yeni karusel hazırlandı."
+  }
+ ],
+ "metricool": [
+  {
+   "uuid": "-4016461595563700766"
+  }
+ ],
+ "guncelleme": "2026-12-22T12:56:57Z",
+ "ai": true
+}
