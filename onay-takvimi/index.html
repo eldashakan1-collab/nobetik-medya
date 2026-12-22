@@ -92,12 +92,51 @@ select{font:600 15px Inter,sans-serif;border-radius:12px;border:1px solid var(--
 .tot{margin-top:14px;font-weight:700}
 @media(max-width:760px){.body{grid-template-columns:1fr}}
 @media(max-width:600px){.day{grid-template-columns:1fr;gap:10px}.date b{font-size:30px;display:inline}.date span{display:inline;margin-left:10px}.stamp{margin-left:0}.kind{font-size:22px;width:100%}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tab{font:700 15px Inter,sans-serif;border:0;background:transparent;color:var(--mute);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--blue);color:#fff}
+.view[hidden]{display:none!important}
+.sform{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:20px 0 0;display:grid;gap:10px}
+.sform h3{margin:0}
+.sform input[type=text],.sform textarea,.scard input[type=text],.scard textarea{display:block;width:100%;margin-top:6px;font:15px/1.5 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.sform textarea,.scard textarea{min-height:96px;resize:vertical}
+.sform label,.scard label{font-size:14px;font-weight:600}
+.srowf{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.srowf[hidden]{display:none}
+select{font:600 14px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-height:44px}
+.scards{display:grid;gap:12px}
+.scard{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);display:grid;gap:8px}
+.scard.pasif{opacity:.65}
+.scard .ust{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.scard h3{margin:0;font-size:18px}
+.sdur{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.d-aktif{background:color-mix(in srgb,var(--green) 18%,transparent);color:light-dark(#05704f,#6ee7b7)}
+.d-bekler{background:color-mix(in srgb,var(--amber) 22%,transparent);color:light-dark(#8a5200,#fcd34d)}
+.d-pasif{background:var(--card);color:var(--mute)}
+.smetin{white-space:pre-wrap;font-size:14px;max-height:7.5em;overflow:hidden}
+.smetin.open{max-height:none}
+.cnot{font-size:13px;background:var(--card);border-radius:10px;padding:8px 10px;color:var(--mute)}
+.kucuk{font-size:13px;color:var(--mute)}
+.ozet{font-size:14px;color:var(--mute);margin:0 0 12px}
+.pkpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:0 0 18px}
+.pk{background:var(--card);border-radius:14px;padding:12px 14px}
+.pk span{display:block;font-size:13px;color:var(--mute)}
+.pk b{display:block;font-size:26px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.pk i{font-style:normal;font-size:12px;font-weight:700}
+.pk i.art{color:light-dark(#05704f,#6ee7b7)}.pk i.az{color:var(--red)}.pk i.es{color:var(--mute)}
+.pkutu{border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 18px}
+.pkutu h3{margin:0 0 10px;font-size:16px}
+.ptab{width:100%;border-collapse:collapse;font-size:14px}
+.ptab th,.ptab td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+.ptab .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ptw{overflow-x:auto}
+.ptab a{color:var(--blue)}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
   <div>
-    <h1>Nöbetik onay takvimi</h1>
+    <h1>Nöbetik yönetim paneli</h1>
     
   </div>
   <div class="counts" aria-live="polite">
@@ -107,27 +146,41 @@ select{font:600 15px Inter,sans-serif;border-radius:12px;border:1px solid var(--
   </div>
 </div></header>
 <main class="band"><div class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Bölümler">
+    <button class="tab" role="tab" id="tTakvim" aria-selected="true">Takvim</button>
+    <button class="tab" role="tab" id="tReels" aria-selected="false">Reels serileri</button>
+    <button class="tab" role="tab" id="tGonderi" aria-selected="false">Gönderi serileri</button>
+    <button class="tab" role="tab" id="tStory" aria-selected="false">Story serileri</button>
+    <button class="tab" role="tab" id="tPerf" aria-selected="false">Performans</button>
+    <button class="tab" role="tab" id="tAyar" aria-selected="false">⚙ Ayarlar</button>
+  </nav>
+  <section class="view" id="vAyar" hidden aria-label="Ayarlar">
+    <h2>Ayarlar</h2>
+    <h3>Claude'un çalışma saatleri</h3><div id="cfgWin"></div>
+    <div class="actions" style="margin-top:14px"><button class="btn ok" id="cfgSave">Kaydet</button><span class="msg" id="cfgMsg"></span></div>
+    <h3>Öğrenilen kurallar</h3><div id="cfgRules" class="msg">Yükleniyor…</div>
+  </section>
+  <section class="view" id="vReels" hidden aria-label="Reels serileri"><h2>Reels serileri</h2><div id="sReels"></div></section>
+  <section class="view" id="vGonderi" hidden aria-label="Gönderi serileri"><h2>Gönderi serileri</h2><div id="sGonderi"></div></section>
+  <section class="view" id="vStory" hidden aria-label="Story serileri"><h2>Story serileri</h2><div id="sStory"></div></section>
+  <section class="view" id="vPerf" hidden aria-label="Performans">
+    <h2>Performans</h2>
+    <div class="srowf" style="margin-bottom:14px"><div class="filters" id="pDonem" role="group" aria-label="Dönem"></div><button class="chip" id="pYenile" type="button">Yenile</button></div>
+    <div id="pIc"><div class="kucuk">Instagram verileri Metricool'dan okunur.</div></div>
+  </section>
+  <div class="view" id="vTakvim">
   <div class="bar">
     <div class="filters" role="group" aria-label="Filtre">
       <button class="chip" id="fNext" aria-pressed="true">Yaklaşanlar</button>
       <button class="chip" id="fWait" aria-pressed="false">Onay bekleyenler</button>
       <button class="chip" id="fAll" aria-pressed="false">Hepsi</button>
-      <button class="chip" id="fCfg" aria-pressed="false">⚙ Seriler ve sıklık</button>
     </div>
     <span class="fresh" id="fresh">Yükleniyor…</span>
   </div>
-  <section class="cfg" id="cfg" aria-label="Seriler ve sıklık">
-    <h2>Seriler ve sıklık</h2>
-    
-    <h3>Reels serileri</h3><div id="cfgReels"></div>
-    <h3>Gönderiler</h3><div id="cfgPosts"></div>
-    <div class="tot" id="cfgTot"></div>
-    <h3>Claude'un çalışma saatleri</h3><div id="cfgWin"></div>
-    <h3>Öğrenilen kurallar</h3><div id="cfgRules" class="msg">Yükleniyor…</div>
-    <div class="actions" style="margin-top:14px"><button class="btn ok" id="cfgSave">Kaydet</button><span class="msg" id="cfgMsg"></span></div>
-  </section>
-  <div id="list"><div class="empty">İçerikler yükleniyor…</div></div>
+  
+<div id="list"><div class="empty">İçerikler yükleniyor…</div></div>
   <p class="howto">Onayla: içerik Metricool'a gönderilir ve saatinde otomatik yayınlanır. Revize iste: içerik bizde kalır (sıradaysa Metricool'da bekletilir); Claude çalışma saatlerinde düzeltir ve yeni hâli buraya yeniden onaya gelir. Yayınlanana kadar her içerik için revize isteyebilirsin.</p>
+  </div>
 </div></main>
 <script>
 {
@@ -268,13 +321,6 @@ function render(){
 }
 function setFilter(f){filter=f;[["fAll","all"],["fWait","wait"],["fNext","next"]].forEach(([id,v])=>$(id).setAttribute("aria-pressed",String(v===f)));render()}
 $("fAll").onclick=()=>setFilter("all");$("fWait").onclick=()=>setFilter("wait");$("fNext").onclick=()=>setFilter("next");
-const FREQ=[["0","Kapalı"],["0.25","Ayda 1"],["0.5","2 haftada 1"],["1","Haftada 1"],["2","Haftada 2"],["3","Haftada 3"],["4","Haftada 4"],["5","Haftada 5"],["6","Haftada 6"],["7","Her gün"]];
-const SERIES=[["gece-0317","Gece 03:17","Gece nöbeti hikâyeleri · Defne ve Can","REEL"],["sorumlunun-masasi","Sorumlunun Masası","Sorumlu hemşire Selin'in masası","REEL"],["hemsire-sozlugu","Hemşire Sözlüğü","Sadece hemşirelerin bildiği kelimeler","REEL"],["gunduz-0800","Gündüz 08:00","Gün içi servis anları","REEL"],["pov","POV","Tek cümlelik trend formatı","REEL"],["gonderi","Tek görsel gönderi","Bilgi, ipucu, ürün özelliği","POST"],["karusel","Karusel","Kaydırmalı, adım adım içerik","CAROUSEL"],["story","Story","Anket, soru, duyuru (1–3 kare)","STORY"]];
-const DEFCFG={"gece-0317":"0.25","sorumlunun-masasi":"0.25","hemsire-sozlugu":"0.25","gunduz-0800":"0.25","pov":"0","gonderi":"1","karusel":"1","story":"1"};
-const COL={REEL:"#E11D48",POST:"#1D4ED8",CAROUSEL:"#0E7490",STORY:"#7C3AED"};
-let cfg=Object.assign({},DEFCFG);
-function cfgTotal(){let r=0,p=0;SERIES.forEach(([k,,,t])=>{const v=parseFloat(cfg[k]||"0");if(t==="REEL")r+=v;else p+=v});return [r,p]}
-function fmt(n){return (Math.round(n*100)/100).toString().replace(".",",")}
 const GUNLER=[["pazartesi","Pazartesi"],["sali","Salı"],["carsamba","Çarşamba"],["persembe","Perşembe"],["cuma","Cuma"],["cumartesi","Cumartesi"],["pazar","Pazar"]];
 const DEFWIN={cuma:{bas:"04:00",bit:"05:00"},cumartesi:{bas:"02:00",bit:"06:00"},pazar:{bas:"02:00",bit:"07:00"}};
 let win=JSON.parse(JSON.stringify(DEFWIN)),rules=[];
@@ -289,31 +335,202 @@ function renderWin(){const box=$("cfgWin");box.textContent="";
 function renderRules(){const box=$("cfgRules");box.textContent="";if(!rules.length){box.textContent="Henüz kural yok.";return}
   const ol=document.createElement("ol");ol.style.margin="0";ol.style.paddingLeft="22px";ol.style.color="var(--ink)";
   rules.forEach(r=>{const li=document.createElement("li");li.style.margin="0 0 10px";const b=el("b","",r.baslik||"");li.append(b);if(r.metin){li.append(el("div","msg",r.metin))}ol.append(li)});box.append(ol)}
-function renderCfg(){
-  [["cfgReels",x=>x[3]==="REEL"],["cfgPosts",x=>x[3]!=="REEL"]].forEach(([id,f])=>{const box=$(id);box.textContent="";
-    SERIES.filter(f).forEach(([k,nm,sub,t])=>{const row=el("div","srow"),n=el("div","nm"),dot=el("span","dot");dot.style.background=COL[t];n.append(dot,document.createTextNode(nm),el("small","",sub));
-      const sel=document.createElement("select");sel.setAttribute("aria-label",nm+" sıklığı");FREQ.forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;if(String(cfg[k])===v)o.selected=true;sel.append(o)});
-      sel.onchange=()=>{cfg[k]=sel.value;updTot()};row.append(n,sel);box.append(row)})});
-  updTot();renderWin();renderRules();
-}
-function updTot(){const [r,p]=cfgTotal();$("cfgTot").textContent="Haftada ortalama: "+fmt(r)+" Reels · "+fmt(p)+" gönderi/Story (toplam "+fmt(r+p)+")"}
-$("fCfg").onclick=()=>{const on=!$("cfg").classList.contains("on");$("cfg").classList.toggle("on",on);$("fCfg").setAttribute("aria-pressed",String(on));if(on)renderCfg()};
 $("cfgSave").onclick=async()=>{const b=$("cfgSave");if(!db){$("cfgMsg").textContent="Kaydedilemedi: bağlantı yok.";return}b.disabled=true;$("cfgMsg").textContent="Kaydediliyor…";
-  try{await db.collection("ayarlar").doc("ritim").update({seriler:Object.assign({},cfg),guncelleme:nowIso()});await db.collection("ayarlar").doc("sistem").update({pencereler:JSON.parse(JSON.stringify(win)),guncelleme:nowIso()});$("cfgMsg").textContent="Kaydedildi. Bir sonraki çalışma penceresinde uygulanır."}
+  try{await db.collection("ayarlar").doc("sistem").update({pencereler:JSON.parse(JSON.stringify(win)),guncelleme:nowIso()});$("cfgMsg").textContent="Kaydedildi. Bir sonraki çalışmada uygulanır."}
   catch(e){$("cfgMsg").textContent="Kaydedilemedi: "+((e&&(e.message||e.code))||"hata")}finally{b.disabled=false}};
+// ===== Sekmeler =====
+let seriler=[],sample=null,sistemDoc=null;
+const TABS=[["tTakvim","vTakvim"],["tReels","vReels"],["tGonderi","vGonderi"],["tStory","vStory"],["tPerf","vPerf"],["tAyar","vAyar"]];
+function showTab(id){TABS.forEach(([t,v])=>{const on=t===id;$(t).setAttribute("aria-selected",String(on));$(v).hidden=!on});
+  if(id==="tAyar"){renderWin();renderRules()}
+  if(id==="tPerf"&&!perf)perfYukle();
+  try{localStorage.setItem("nbtTab",id)}catch(e){}}
+TABS.forEach(([t])=>{$(t).onclick=()=>showTab(t)});
+// ===== Seriler =====
+const SIKLIK=[["0.25","Ayda 1"],["0.5","2 haftada 1"],["1","Haftada 1"],["2","Haftada 2"],["3","Haftada 3"],["4","Haftada 4"],["5","Haftada 5"],["6","Haftada 6"],["7","Her gün"]];
+const GTUR=[["gonderi","Tek görsel"],["karusel","Karusel"],["hepsi","İkisi de (sırayla)"]];
+const AKIS={reels:{kutu:"sReels",ad:"Reels",sik:"Haftada kaç bölüm?",bos:"Henüz Reels serisi yok."},gonderi:{kutu:"sGonderi",ad:"Gönderi",sik:"Haftada kaç paylaşım?",bos:"Henüz gönderi serisi yok."},story:{kutu:"sStory",ad:"Story",sik:"Haftada kaç paylaşım?",bos:"Henüz Story serisi yok."}};
+const errText=e=>(e&&(e.message||e.code))||"bilinmeyen hata";
+function secici(opts,val,label){const s=document.createElement("select");if(label)s.setAttribute("aria-label",label);opts.forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;if(String(val)===v)o.selected=true;s.append(o)});return s}
+function sDurum(s){if(s.aktif===false)return["Pasif","d-pasif"];if(s.durum==="guncellendi")return["Güncellendi, Claude'u bekliyor","d-bekler"];if(s.durum!=="islendi")return["Claude'u bekliyor","d-bekler"];return["Seride","d-aktif"]}
+const hf=s=>s.aktif===false?0:(parseFloat(s.haftalik)||0);
+async function ritimEsitle(){if(!db)return;const m={};seriler.forEach(s=>{m[s._id]=s.aktif===false?"0":String(s.haftalik||"1")});
+  try{await db.collection("ayarlar").doc("ritim").update({seriler:m,guncelleme:nowIso()})}catch(e){}}
+async function seriYaz(id,veri,msg){try{await db.collection("seri").doc(id).update(Object.assign(veri,{guncelleme:nowIso()}));if(msg)msg.textContent="Kaydedildi.";const s=seriler.find(x=>x._id===id);if(s)Object.assign(s,veri);await ritimEsitle()}catch(e){if(msg)msg.textContent="Kaydedilemedi: "+errText(e)}}
+const boyla=ta=>{ta.style.height="auto";ta.style.height=Math.min(ta.scrollHeight+4,560)+"px"};
+// --- Bul (Claude önerisi) ---
+const TARIF={reels:"Instagram Reels serisi: her bölüm 10–15 saniye, Kling AI ile 3B animasyon çizgi film tarzında üretilir (sessiz), seslendirme ElevenLabs ile, yazılar üst katmanda",
+  gonderi:{gonderi:"Instagram tek görsel gönderi serisi (1080×1350, altta marka şeridi)",karusel:"Instagram karusel serisi: 5–8 kare, her karede tek fikir, altta marka şeridi",hepsi:"Instagram gönderi serisi: tek görsel ya da 5–8 karelik karusel"},
+  story:"Instagram Story serisi: her paylaşım 1–2 kare, metin karede; anket/soru çıkartması kullanılamaz, etkileşim metin çağrısıyla"};
+const BUL_HATA={rate_limited:"Şu an çok fazla istek var; biraz sonra yeniden dene.",invalid_json:"Öneri okunamadı; yeniden dene.",refused:"Claude bu isteğe öneri vermedi; konuyu değiştirip dene.",session_expired:"Oturum kapanmış; yeniden giriş yap.",empty_completion:"Öneri boş geldi; yeniden dene."};
+const BUL_KAPAT=["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"];
+const BUL_DURUM=new Map();
+function seriOner(akis,g){
+  const tarif=akis==="gonderi"?(TARIF.gonderi[g.tur]||TARIF.gonderi.hepsi):TARIF[akis];
+  const oz=x=>String(x||"").replace(/\s+/g," ").trim().slice(0,170);
+  const mevcut=seriler.filter(x=>x&&x.baslik).slice(0,40).map(x=>"- ["+(AKIS[x.akis]?AKIS[x.akis].ad:"")+"] "+oz(x.baslik)+(x.aciklama?": "+oz(x.aciklama):""));
+  const p=[
+    "Sen 2026'nın en başarılı sosyal medya stratejistlerinden ve yaratıcı içerik direktörlerinden birisin. Görevin: Nöbetik'in Instagram hesabı (@nobetik) için erişimi, etkileşimi, paylaşım ve kaydetme oranlarını artıracak, özgün ve viral olma potansiyeli yüksek BİR İÇERİK SERİSİ önermek. Sıradan, klişe fikirlerden kaçın.",
+    "Marka: Nöbetik, hemşireler ve sorumlu hemşireler için ücretsiz nöbet listesi (nöbet çizelgesi) hazırlama platformu. Hedef kitle: Türkiye'deki hemşireler, sorumlu hemşireler ve sağlık çalışanları. Ses tonu: sıcak, meslektaşça, esprili ama saygılı; meslek yorgunluğunu anlayan bir dil.",
+    "Karakterler (kurgusal, 3B animasyon): Ela (27, Acil Servis, lacivert forma; merhametli, hassas), Burak (29, Yoğun Bakım, koyu lacivert forma; sakin, koruyucu, sorunlarını saklar), Zeynep (25, Dahiliye, bordo forma; neşeli, duygusal), Mert (24, Cerrahi Servis, petrol yeşili forma; şakacı, ekibin moral kaynağı). Seri bunlardan birini ya da birkaçını kullanabilir.",
+    "Kesin kurallar: Uydurma iddia, rakam, istatistik, yorum, hastane adı yok. Ürün hakkında yalnızca şunlar söylenebilir: ücretsiz; kayıtlı bilgilerle liste yaklaşık 30 saniyede; en az 50 liste dener, 40'tan fazla kurala göre puanlar, en iyi 3'ü sunar; Otomatik Planlayıcı ve Kontrollü Çizelge; mesai adaleti; eş durumu (uyum %90 altına düşerse uyarı); dijital kura; nöbet çıkışı; izin/rapor/boş gün istekleri; istek toplama; nöbet değişimi; liste revize; analiz; Excel/WhatsApp ile yayınlama; bir hemşirenin kurduğu hikâye. 'Gündüz/gece dengesi' diye bir özellik YOK, bunu asla söyleme. 'Bölüm 1', 'No 2' gibi numaralar yazma, seri adını kullan. En fazla 5 hashtag. Hasta kimliği ya da gerçek kişi yok. Reels'te ürün tanıtımı yapılmaz.",
+    "Bu serinin biçimi: "+tarif+".",
+    "Bildiğin güncel sosyal medya trendlerini kullan; web'de arama yapamıyorsun, trend ya da veri uydurma.",
+    mevcut.length?"Hesabın mevcut serileri; bunlara BENZEMEYEN bir seri öner:\n"+mevcut.join("\n"):"",
+    g.onceki&&g.onceki.length?"Bu oturumda daha önce önerdiklerin; bunlardan tamamen farklı bir fikir ve yeni bir ad ver:\n"+g.onceki.map(x=>"- "+x).join("\n"):"",
+    g.baslik?("Kullanıcının verdiği seri adı ya da konusu: "+JSON.stringify(g.baslik)+(g.yenile?". Konuyu koru ama yeni bir ad ve yeni bir kurgu öner.":". Bu adı koru.")):"Kullanıcı seri adı vermedi: kısa, akılda kalan bir seri adı öner.",
+    g.notlar?"Kullanıcının notları (bunlardan yola çık): "+JSON.stringify(g.notlar.slice(0,2000)):"",
+    "Yanıt biçimi: yalnızca bir JSON nesnesi: {\"baslik\": \"…\", \"aciklama\": \"…\"}. \"aciklama\" en fazla 1500 karakter, düz metin (Markdown yok), şu satırlarla ve bu sırayla:\nYaratıcı konsept: …\nGörsel / video senaryosu: …\nİlk 3 saniye: …\nKullanılacak metin: …\nAçıklama ve etkileşim çağrısı: …\nBölüm fikirleri:\n• … (4–6 madde, her biri tek satır)"
+  ].filter(Boolean).join("\n\n");
+  return sample.json(p,{cache:false});
+}
+async function bulCalistir(akis,al,dugme,mesaj,anahtar){
+  if(!sample){mesaj.textContent="Claude'a şu an ulaşılamıyor.";return}
+  let st=BUL_DURUM.get(anahtar);const yenile=!!(st&&st.onceki.length);
+  if(!yenile){st={ilkBaslik:al.baslik.value.trim(),ilkNotlar:al.aciklama.value.trim(),onceki:[]};BUL_DURUM.set(anahtar,st)}
+  dugme.disabled=true;mesaj.textContent=(yenile?"Claude yeni bir öneri hazırlıyor…":"Claude öneri hazırlıyor…")+" (yarım dakika kadar sürebilir)";
+  try{
+    const r=await seriOner(akis,{baslik:st.ilkBaslik,notlar:st.ilkNotlar,tur:al.tur?al.tur.value:"hepsi",onceki:st.onceki,yenile});
+    const b=r&&typeof r.baslik==="string"?r.baslik.trim():"",a=r&&typeof r.aciklama==="string"?r.aciklama.trim():"";
+    if(!a){mesaj.textContent="Öneri okunamadı; yeniden dene.";return}
+    if(b&&(yenile||!al.baslik.value.trim()))al.baslik.value=b.slice(0,120);
+    al.aciklama.value=a.slice(0,2500);boyla(al.aciklama);
+    st.onceki.push((b||al.baslik.value)+" — "+(a.split("\n").find(x=>x.startsWith("Yaratıcı konsept"))||a).slice(0,160));
+    dugme.textContent="Yenile";
+    mesaj.textContent="Claude önerdi. Beğenmezsen Yenile'ye bas; beğenirsen düzenleyip "+(al.kaydet||"Ekle")+"'ye bas.";
+  }catch(e){const k=e&&e.code;if(BUL_KAPAT.includes(k)){sample=null;document.querySelectorAll(".bulrow").forEach(x=>x.hidden=true);return}mesaj.textContent=BUL_HATA[k]||"Öneri alınamadı; yeniden dene."}
+  finally{dugme.disabled=false}
+}
+function bulSatiri(akis,al,anahtar){const row=el("div","srowf bulrow"),b=el("button","btn rev","Bul"),m=el("span","msg");b.type="button";row.hidden=!sample;
+  b.onclick=()=>bulCalistir(akis,al,b,m,anahtar);
+  const bos=()=>{if(!al.baslik.value.trim()&&!al.aciklama.value.trim()){BUL_DURUM.delete(anahtar);b.textContent="Bul";m.textContent=""}};
+  al.baslik.addEventListener("input",bos);al.aciklama.addEventListener("input",bos);
+  row.append(b,m);return row}
+function alanlar(akis,s){const ad=document.createElement("input");ad.type="text";ad.maxLength=120;ad.value=s?s.baslik||"":"";ad.setAttribute("aria-label","Seri adı");
+  const ta=document.createElement("textarea");ta.value=s?s.aciklama||"":"";ta.setAttribute("aria-label","Ne anlatsın, nasıl olsun?");ta.oninput=()=>boyla(ta);
+  const tur=akis==="gonderi"?secici(GTUR,s?s.tur||"hepsi":"gonderi","Biçim"):null;return{baslik:ad,aciklama:ta,tur}}
+function ozetYaz(akis){const l=seriler.filter(x=>x.akis===akis),t=l.reduce((a,s)=>a+hf(s),0);
+  return "Bu ayarlarla haftada ortalama "+(Math.round(t*100)/100).toString().replace(".",",")+" "+(akis==="reels"?"Reels":akis==="story"?"Story":"gönderi")+" · "+l.filter(x=>x.aktif!==false).length+" açık seri"}
+const FORM_TASLAK={};
+function renderSeri(akis){
+  const A=AKIS[akis],box=$(A.kutu);if(!box)return;
+  // formu koru (yazılmakta olan metin kaybolmasın)
+  let f=FORM_TASLAK[akis];
+  if(!f){f=el("form","sform");const al=alanlar(akis,null);f.append(el("h3","","Yeni seri ekle"));
+    const l1=el("label","","Seri adı");l1.append(al.baslik);const l2=el("label","","Ne anlatsın, nasıl olsun?");l2.append(al.aciklama);f.append(l1,l2,bulSatiri(akis,al,"yeni-"+akis));
+    const r=el("div","srowf");if(al.tur){const lt=el("label","","Biçim ");lt.append(al.tur);r.append(lt)}
+    const sk=secici(SIKLIK,"1",A.sik),ls=el("label","",A.sik+" ");ls.append(sk);r.append(ls);
+    const ek=el("button","btn ok","Ekle");ek.type="submit";const mm=el("span","msg");r.append(ek,mm);f.append(r);
+    f.onsubmit=async e=>{e.preventDefault();const b=al.baslik.value.trim();if(!b){mm.textContent="Önce seri adını yaz.";return}if(!db){mm.textContent="Takvime erişilemiyor.";return}
+      ek.disabled=true;const id=akis+"-"+Date.now().toString(36);
+      const v={baslik:b,aciklama:al.aciklama.value.trim(),akis,tur:al.tur?al.tur.value:"",haftalik:sk.value,aktif:true,durum:"yeni",kaynak:"kullanici",claude_notu:"",olusturma:nowIso(),guncelleme:nowIso()};
+      try{await db.collection("seri").doc(id).set(v);seriler.push(Object.assign({_id:id},v));await ritimEsitle();al.baslik.value="";al.aciklama.value="";al.aciklama.style.height="";BUL_DURUM.delete("yeni-"+akis);mm.textContent="Eklendi. Claude bir sonraki çalışma penceresinde seriye çevirecek."}
+      catch(err){mm.textContent="Eklenemedi: "+errText(err)}finally{ek.disabled=false}};
+    FORM_TASLAK[akis]=f}
+  box.textContent="";box.append(el("p","ozet",ozetYaz(akis)));
+  const kartlar=el("div","scards"),list=seriler.filter(x=>x.akis===akis).sort((x,y)=>(x.aktif===false)-(y.aktif===false)||String(y.olusturma||"").localeCompare(String(x.olusturma||"")));
+  if(!list.length)kartlar.append(el("div","kucuk",A.bos));
+  list.forEach(s=>kartlar.append(seriKart(akis,s)));
+  box.append(kartlar,f);
+}
+function seriKart(akis,s){
+  const A=AKIS[akis],c=el("article","scard"+(s.aktif===false?" pasif":"")),ust=el("div","ust"),[dl,dc]=sDurum(s);
+  ust.append(el("h3","",s.baslik||"Adsız seri"),el("span","sdur "+dc,dl));c.append(ust);
+  if(akis==="gonderi")c.append(el("div","kucuk","Biçim: "+((GTUR.find(x=>x[0]===s.tur)||GTUR[2])[1])));
+  if(s.aciklama){const m=el("div","smetin",s.aciklama);c.append(m);if(s.aciklama.length>260){const b=el("button","more","Tamamını göster");b.type="button";b.onclick=()=>{m.classList.toggle("open");b.textContent=m.classList.contains("open")?"Kısalt":"Tamamını göster"};c.append(b)}}
+  {const ic=items.filter(it=>it.seri===s._id).map(it=>it.tarih).sort(),son=ic[ic.length-1];if(son){const[y,m,g]=son.split("-").map(Number);c.append(el("div","kucuk","Son içerik: "+g+" "+MON[m-1]))}}
+  if(s.kaynak==="kullanici")c.append(el("div","kucuk","Senin eklediğin seri"));
+  if(s.claude_notu){const n=el("div","cnot");n.append(el("b","","Claude'un notu: "),document.createTextNode(s.claude_notu));c.append(n)}
+  const r=el("div","srowf"),msg=el("span","msg");
+  const sk=secici(SIKLIK,String(s.haftalik||"1"),A.sik);sk.onchange=()=>{msg.textContent="Kaydediliyor…";seriYaz(s._id,{haftalik:sk.value},msg).then(()=>{const o=document.querySelector("#"+A.kutu+" .ozet");if(o)o.textContent=ozetYaz(akis)})};
+  const ls=el("label","",A.sik+" ");ls.append(sk);
+  const ak=el("button","btn rev",s.aktif===false?"Aç":"Durdur");ak.type="button";ak.onclick=()=>{ak.disabled=true;msg.textContent="Kaydediliyor…";seriYaz(s._id,{aktif:s.aktif===false},msg).then(()=>renderSeri(akis))};
+  const ed=el("button","btn rev","Düzenle");ed.type="button";
+  ed.onclick=()=>{c.textContent="";const al=alanlar(akis,s);al.kaydet="Kaydet";const l1=el("label","","Seri adı");l1.append(al.baslik);const l2=el("label","","Ne anlatsın, nasıl olsun?");l2.append(al.aciklama);
+    c.append(l1,l2,bulSatiri(akis,al,"duz-"+s._id));const rr=el("div","srowf"),m2=el("span","msg");if(al.tur){const lt=el("label","","Biçim ");lt.append(al.tur);rr.append(lt)}
+    const kb=el("button","btn ok","Kaydet");kb.type="button";const vz=el("button","btn rev","Vazgeç");vz.type="button";rr.append(kb,vz,m2);c.append(rr);setTimeout(()=>boyla(al.aciklama),0);
+    vz.onclick=()=>{BUL_DURUM.delete("duz-"+s._id);renderSeri(akis)};
+    kb.onclick=async()=>{const b=al.baslik.value.trim();if(!b){m2.textContent="Seri adı boş olamaz.";return}kb.disabled=true;m2.textContent="Kaydediliyor…";
+      await seriYaz(s._id,{baslik:b,aciklama:al.aciklama.value.trim(),tur:al.tur?al.tur.value:(s.tur||""),durum:s.durum==="yeni"?"yeni":"guncellendi"},m2);BUL_DURUM.delete("duz-"+s._id);renderSeri(akis)}};
+  r.append(ls,ed,ak);
+  if(s.kaynak==="kullanici"){const sil=el("button","btn rev","Sil");sil.type="button";let arm=0,tm=null;
+    sil.onclick=async()=>{if(!arm){arm=1;sil.textContent="Emin misin? Tekrar dokun";tm=setTimeout(()=>{arm=0;sil.textContent="Sil"},5000);return}clearTimeout(tm);sil.disabled=true;
+      try{await db.collection("seri").doc(s._id).delete();seriler=seriler.filter(x=>x._id!==s._id);await ritimEsitle();renderSeri(akis)}catch(e){msg.textContent="Silinemedi: "+errText(e);sil.disabled=false}};r.append(sil)}
+  r.append(msg);c.append(r);return c;
+}
+function renderAllSeri(){["reels","gonderi","story"].forEach(renderSeri)}
+// ===== Performans (Metricool) =====
+let perf=null,pGun=30;const PDONEM=[[7,"Son 7 gün"],[30,"Son 30 gün"],[90,"Son 90 gün"]];
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const binS=n=>Math.round(n).toLocaleString("tr-TR");
+async function analitik(bas,bit,metrics){const r=await mcp.callTool(SERVER,"getAnalyticsDataByMetrics",{brandId:BRAND,from:bas+"T00:00:00+03:00",to:bit+"T23:59:59+03:00",metrics});return payloadData(r)||{}}
+function bolumler(d){const out=[];let i=0;(d.headers||[]).forEach(h=>{const rows=(d.rows||[]).slice(i,i+(h.rowCount||0));i+=h.rowCount||0;out.push(rows.map(r=>{const o={};h.columns.forEach((c,k)=>o[c]=r[k]);return o}))});return out}
+function pDonemCiz(){const b=$("pDonem");b.textContent="";PDONEM.forEach(([g,ad])=>{const c=el("button","chip",ad);c.type="button";c.setAttribute("aria-pressed",String(g===pGun));c.onclick=()=>{pGun=g;pDonemCiz();perfYukle()};b.append(c)})}
+async function perfYukle(){
+  const ic=$("pIc");ic.textContent="";ic.append(el("div","kucuk","Instagram verileri Metricool'dan okunuyor…"));
+  if(!mcp){ic.textContent="";ic.append(el("div","kucuk","Veriler okunamadı: panel Claude uygulamasında, oturum açıkken açılmalı."));return}
+  const now=new Date(),bit=ymd(now),b1=new Date(now);b1.setDate(b1.getDate()-pGun+1);const b0=new Date(b1);b0.setDate(b0.getDate()-pGun);const o1=new Date(b1);o1.setDate(o1.getDate()-1);
+  const EV=["IGEV01","IGEV05","IGEV06","IGEV07","IGEV37","IGEV22","IGEV16"];
+  try{
+    const [cur,prev,ic2]=await Promise.all([analitik(ymd(b1),bit,EV),analitik(ymd(b0),ymd(o1),EV),
+      analitik(ymd(b1),bit,["IGPO01","IGPO03","IGPO06","IGPO07","IGPO28","IGPO14","IGPO13","IGPO08","IGPO15","IGPO27","IGRE01","IGRE03","IGRE06","IGRE13","IGRE11","IGRE10","IGRE07","IGRE12"])]);
+    const ev=x=>(bolumler(x)[0]||[]).slice().sort((a,b)=>String(a.evdate).localeCompare(String(b.evdate)));
+    const [po,re]=bolumler(ic2);
+    perf={cur:ev(cur),prev:ev(prev),po:po||[],re:re||[],t:new Date()};perfCiz();
+  }catch(e){ic.textContent="";ic.append(el("div","kucuk","Veriler okunamadı: "+errText(e)+". Panel güncellendiyse Metricool'a okuma izni istenebilir; izin verip Yenile'ye bas."))}
+}
+function evTop(rows){const t={takipci:0,views:0,reach:0,profil:0,icerik:0,reels:0,story:0};let son=null;
+  rows.forEach(r=>{if(r.IGEV01!=null)son=num(r.IGEV01);t.views+=num(r.IGEV05);t.reach+=num(r.IGEV06);t.profil+=num(r.IGEV07);t.icerik+=num(r.IGEV37);t.reels+=num(r.IGEV22);t.story+=num(r.IGEV16)});
+  let ilk=null;for(const r of rows){if(r.IGEV01!=null){ilk=num(r.IGEV01);break}}t.takipci=son||0;t.takipciFark=(son!=null&&ilk!=null)?son-ilk:0;return t}
+function perfCiz(){
+  const ic=$("pIc");ic.textContent="";const a=evTop(perf.cur),b=evTop(perf.prev);
+  const icerikler=[...perf.po.map(p=>({tur:p.IGPO07==="CAROUSEL_ALBUM"?"Karusel":"Gönderi",t:p.IGPO01,metin:p.IGPO03,url:p.IGPO06,views:num(p.IGPO28),reach:num(p.IGPO14),likes:num(p.IGPO13),com:num(p.IGPO08),save:num(p.IGPO15),share:num(p.IGPO27)})),
+    ...perf.re.map(p=>({tur:"Reels",t:p.IGRE01,metin:p.IGRE03,url:p.IGRE06,views:num(p.IGRE13),reach:num(p.IGRE11),likes:num(p.IGRE10),com:num(p.IGRE07),save:num(p.IGRE12),share:0}))];
+  const etk=icerikler.reduce((s,x)=>s+x.likes+x.com+x.save+x.share,0);
+  const fark=(x,y)=>{if(!y)return x?["önceki dönemde veri yok","es"]:["",""];const d=Math.round((x-y)/y*100);return d===0?["değişmedi","es"]:[(d>0?"▲ %":"▼ %")+Math.abs(d)+" önceki döneme göre",d>0?"art":"az"]};
+  const kp=el("div","pkpi");
+  [["Takipçi",binS(a.takipci),a.takipciFark?((a.takipciFark>0?"+":"")+a.takipciFark+" bu dönemde"):"",a.takipciFark>0?"art":a.takipciFark<0?"az":"es"],
+   ["Görüntülenme",binS(a.views),...fark(a.views,b.views)],["Erişilen hesap",binS(a.reach),...fark(a.reach,b.reach)],["Profil ziyareti",binS(a.profil),...fark(a.profil,b.profil)],
+   ["Paylaşılan içerik",binS(a.icerik),a.reels||a.story?(a.reels+" Reels · "+a.story+" Story dahil"):"","es"],["Etkileşim",binS(etk),"beğeni + yorum + kaydetme + paylaşım","es"]].forEach(([ad,v,f,cl])=>{const c=el("div","pk");c.append(el("span","",ad),el("b","",v));if(f)c.append(el("i",cl,f));kp.append(c)});
+  ic.append(kp);
+  // günlük görüntülenme grafiği
+  const g=el("div","pkutu");g.append(el("h3","","Günlük görüntülenme"));
+  const gun=perf.cur.map(r=>({d:String(r.evdate),v:num(r.IGEV05)})),mx=Math.max(1,...gun.map(x=>x.v)),W=1000,H=200;
+  const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+(H+32));svg.setAttribute("width","100%");svg.setAttribute("role","img");svg.setAttribute("aria-label","Günlük görüntülenme grafiği");
+  const bw=W/Math.max(gun.length,1);
+  gun.forEach((x,i)=>{const h=Math.round(x.v/mx*H),r=document.createElementNS(ns,"rect");r.setAttribute("x",(i*bw+bw*.15).toFixed(1));r.setAttribute("width",(bw*.7).toFixed(1));r.setAttribute("y",H-h);r.setAttribute("height",Math.max(h,x.v?2:0));r.setAttribute("rx","2");r.setAttribute("fill","#1D4ED8");
+    const tt=document.createElementNS(ns,"title");tt.textContent=x.d.slice(6,8)+"."+x.d.slice(4,6)+": "+binS(x.v)+" görüntülenme";r.append(tt);svg.append(r)});
+  [[0,gun[0]],[gun.length-1,gun[gun.length-1]]].forEach(([i,x])=>{if(!x)return;const t=document.createElementNS(ns,"text");t.setAttribute("x",i===0?"0":String(W));t.setAttribute("y",String(H+24));t.setAttribute("font-size","18");t.setAttribute("fill","currentColor");t.setAttribute("text-anchor",i===0?"start":"end");t.textContent=x.d.slice(6,8)+"."+x.d.slice(4,6);svg.append(t)});
+  g.append(svg,el("div","kucuk","En yüksek gün: "+binS(mx)+" görüntülenme. Çubuğun üstüne gelince günün değeri görünür."));ic.append(g);
+  // içerik tablosu
+  const tb=el("div","pkutu");tb.append(el("h3","","Bu dönemde paylaşılan içerikler (görüntülenmeye göre)"));
+  if(!icerikler.length)tb.append(el("div","kucuk","Bu dönemde Metricool'da paylaşılan içerik görünmüyor."));
+  else{const w=el("div","ptw"),t=el("table","ptab"),th=el("tr");["Tarih","Tür","İçerik","Görüntülenme","Erişim","Beğeni","Yorum","Kaydetme"].forEach((h,i)=>th.append(el("th",i>2?"n":"",h)));t.append(th);
+    icerikler.sort((x,y)=>y.views-x.views).forEach(x=>{const tr=el("tr"),d=String(x.t||"");tr.append(el("td","",d.length>=8?d.slice(6,8)+"."+d.slice(4,6):""),el("td","",x.tur));
+      const td=el("td","");const kisa=String(x.metin||"").replace(/\s+/g," ").slice(0,70)+(String(x.metin||"").length>70?"…":"");
+      if(typeof x.url==="string"&&x.url.startsWith("https://")){const a=document.createElement("a");a.href=x.url;a.target="_blank";a.rel="noopener";a.textContent=kisa||"Instagram'da gör";td.append(a)}else td.textContent=kisa;tr.append(td);
+      [x.views,x.reach,x.likes,x.com,x.save].forEach(v=>tr.append(el("td","n",binS(v))));t.append(tr)});w.append(t);tb.append(w)}
+  ic.append(tb);
+  ic.append(el("div","kucuk","Kaynak: Metricool · "+pad(perf.t.getHours())+":"+pad(perf.t.getMinutes())+" itibarıyla. Önceki dönem, seçilen dönemle aynı uzunlukta hemen önceki günlerdir. Metricool bazı günleri bir iki gün geç günceller."));
+}
+pDonemCiz();$("pYenile").onclick=()=>perfYukle();
+try{const t=localStorage.getItem("nbtTab");if(t&&t!=="tPerf"&&$(t))showTab(t)}catch(e){}
+
 const use=n=>window.claude&&window.claude.use?window.claude.use(n):Promise.resolve(null);
 const timer=setTimeout(()=>{$("fresh").textContent="Takvim yüklenemedi. Claude uygulamasında, oturum açıkken aç."},12000);
-use("mcp").then(m=>{mcp=m});
+use("mcp").then(m=>{mcp=m});use("sample").then(sm=>{sample=sm;document.querySelectorAll(".bulrow").forEach(x=>x.hidden=!sm)});
 use("db").then(d=>{
   db=d;
   if(!d){clearTimeout(timer);$("fresh").textContent="Takvime erişilemedi (oturum açık değil).";return}
-  d.collection("ayarlar").onSnapshot(snap=>{const docs=snap&&snap.docs?snap.docs:[];const sy=docs.find(x=>x.id==="sistem");if(sy){const v=typeof sy.data==="function"?sy.data():sy.data;if(v&&v.pencereler)win=JSON.parse(JSON.stringify(v.pencereler))}const kr=docs.find(x=>x.id==="kurallar");if(kr){const v=typeof kr.data==="function"?kr.data():kr.data;rules=(v&&v.liste)||[]}if($("cfg").classList.contains("on"))renderCfg();const r=docs.find(x=>x.id==="ritim");if(r){const v=typeof r.data==="function"?r.data():r.data;if(v&&v.seriler){cfg=Object.assign({},DEFCFG,v.seriler);if($("cfg").classList.contains("on"))renderCfg()}}},()=>{});
+  d.collection("ayarlar").onSnapshot(snap=>{const docs=snap&&snap.docs?snap.docs:[];const sy=docs.find(x=>x.id==="sistem");if(sy){const v=typeof sy.data==="function"?sy.data():sy.data;if(v&&v.pencereler)win=JSON.parse(JSON.stringify(v.pencereler))}const kr=docs.find(x=>x.id==="kurallar");if(kr){const v=typeof kr.data==="function"?kr.data():kr.data;rules=(v&&v.liste)||[]}if(!$("vAyar").hidden){renderWin();renderRules()}},()=>{});
+  d.collection("seri").onSnapshot(snap=>{const docs=snap&&snap.docs?snap.docs:[];seriler=docs.map(x=>Object.assign({_id:x.id},typeof x.data==="function"?x.data():x.data));renderAllSeri()},()=>{});
   d.collection("icerik").onSnapshot(snap=>{
     clearTimeout(timer);
     const docs=snap&&snap.docs?snap.docs:[];
     items=docs.map(x=>Object.assign({_id:x.id},typeof x.data==="function"?x.data():x.data)).filter(x=>x&&x.tarih&&x.tur);
     const t=new Date();$("fresh").textContent="Güncel · "+pad(t.getHours())+":"+pad(t.getMinutes());
-    render();
+    render();renderAllSeri();
   },err=>{clearTimeout(timer);$("fresh").textContent="Takvim okunamadı: "+((err&&(err.message||err.code))||"hata")});
 });
 }
