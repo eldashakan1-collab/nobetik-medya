@@ -131,6 +131,12 @@ select{font:600 14px Inter,sans-serif;color:var(--ink);background:var(--bg);bord
 .ptab .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ptw{overflow-x:auto}
 .ptab a{color:var(--blue)}
+.pen-lst{display:grid;gap:10px;margin:0 0 8px}
+.pen-blok{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px}
+input[type=time],input[type=date]{font:600 14px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-height:44px}
+.pen-kural{width:100%;min-height:70px;font:14px/1.5 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+.kural-lst{margin:0;padding-left:0;list-style:none}.kural-lst li{margin:0 0 8px}.kural-lst summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.kural-metin{font-size:14px;color:var(--ink);margin:6px 0}
 </style>
 </head>
 <body>
@@ -156,9 +162,21 @@ select{font:600 14px Inter,sans-serif;color:var(--ink);background:var(--bg);bord
   </nav>
   <section class="view" id="vAyar" hidden aria-label="Ayarlar">
     <h2>Ayarlar</h2>
-    <h3>Claude'un çalışma saatleri</h3><div id="cfgWin"></div>
-    <div class="actions" style="margin-top:14px"><button class="btn ok" id="cfgSave">Kaydet</button><span class="msg" id="cfgMsg"></span></div>
-    <h3>Öğrenilen kurallar</h3><div id="cfgRules" class="msg">Yükleniyor…</div>
+    <h3>Sistem çalışma günleri ve saatleri</h3>
+    <p class="kucuk">Claude her saat başı bu saatleri okur; pencere dışındaysa içerik üretmez. Her pencerenin altına o güne özel kural yazabilirsin. Aynı güne birden fazla pencere eklenebilir, çakışan saatler kaydedilmez. <span id="cfgSenk"></span></p>
+    <div id="cfgWin" class="pen-lst"></div>
+    <h3>Genel kurallar</h3>
+    <p class="kucuk">Her çalışmanın başında okunur (ör. "bu hafta yeni içerik üretme, yalnızca revizeleri yap"). Günün kuralıyla çelişirse günün kuralı geçerli.</p>
+    <textarea id="cfgNot" class="pen-kural" aria-label="Genel kurallar"></textarea>
+    <h3>Hizmet başlangıç tarihi</h3>
+    <p class="kucuk">Performans raporu bu tarihten önceki ve sonraki paylaşımları karşılaştırır. Boş bırakılırsa paneldeki ilk içeriğin tarihi kullanılır.</p>
+    <input type="date" id="cfgBas" aria-label="Hizmet başlangıç tarihi">
+    <div class="actions" style="margin-top:14px"><button class="btn ok" id="cfgSave" type="button">Kaydet</button><span class="msg" id="cfgMsg"></span></div>
+    <h3>Kurallar</h3>
+    <div id="cfgRules" class="msg">Yükleniyor…</div>
+    <label class="kucuk" for="yeniKural" style="display:block;margin-top:12px;font-weight:600;color:var(--ink)">Yeni kural</label>
+    <textarea id="yeniKural" class="pen-kural"></textarea>
+    <div class="actions"><button class="btn rev" id="kuralEkle" type="button">Kural ekle</button><span class="msg" id="kuralMsg"></span></div>
   </section>
   <section class="view" id="vReels" hidden aria-label="Reels serileri"><h2>Reels serileri</h2><div id="sReels"></div></section>
   <section class="view" id="vGonderi" hidden aria-label="Gönderi serileri"><h2>Gönderi serileri</h2><div id="sGonderi"></div></section>
@@ -321,27 +339,52 @@ function render(){
 }
 function setFilter(f){filter=f;[["fAll","all"],["fWait","wait"],["fNext","next"]].forEach(([id,v])=>$(id).setAttribute("aria-pressed",String(v===f)));render()}
 $("fAll").onclick=()=>setFilter("all");$("fWait").onclick=()=>setFilter("wait");$("fNext").onclick=()=>setFilter("next");
-const GUNLER=[["pazartesi","Pazartesi"],["sali","Salı"],["carsamba","Çarşamba"],["persembe","Perşembe"],["cuma","Cuma"],["cumartesi","Cumartesi"],["pazar","Pazar"]];
-const DEFWIN={cuma:{bas:"04:00",bit:"05:00"},cumartesi:{bas:"02:00",bit:"06:00"},pazar:{bas:"02:00",bit:"07:00"}};
-let win=JSON.parse(JSON.stringify(DEFWIN)),rules=[];
-const HRS=Array.from({length:24},(_,i)=>pad(i)+":00");
+const GUN_AD=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"];
+const ESKI_ANAHTAR={pazartesi:"Pazartesi",sali:"Salı",carsamba:"Çarşamba",persembe:"Perşembe",cuma:"Cuma",cumartesi:"Cumartesi",pazar:"Pazar"};
+const DEFPEN=[{gun:"Cuma",bas:"04:00",bit:"05:00",kural:""},{gun:"Cumartesi",bas:"02:00",bit:"06:00",kural:""},{gun:"Pazar",bas:"02:00",bit:"07:00",kural:""}];
+function penNorm(p){if(Array.isArray(p))return p.filter(x=>x&&x.gun).map(x=>({gun:x.gun,bas:x.bas||"02:00",bit:x.bit||"04:00",kural:x.kural||""}));
+  if(p&&typeof p==="object")return Object.keys(p).filter(k=>ESKI_ANAHTAR[k]).map(k=>({gun:ESKI_ANAHTAR[k],bas:p[k].bas||"02:00",bit:p[k].bit||"04:00",kural:p[k].kural||""}));return null}
+let pens=JSON.parse(JSON.stringify(DEFPEN)),genelNot="",baslangic="",senkron="",rules=[],ayarKirli=false;
+const dk=t=>{const[h,m]=String(t||"0:0").split(":").map(Number);return h*60+m};
 function renderWin(){const box=$("cfgWin");box.textContent="";
-  GUNLER.forEach(([k,nm])=>{const row=el("div","srow"),n=el("div","nm",nm),r=el("div","");r.style.display="flex";r.style.gap="8px";r.style.alignItems="center";
-    const on=document.createElement("input");on.type="checkbox";on.checked=!!win[k];on.setAttribute("aria-label",nm+" çalışsın");on.style.width="22px";on.style.height="22px";
-    const mk=(v,f)=>{const s=document.createElement("select");HRS.concat(["24:00"]).forEach(h=>{const o=document.createElement("option");o.value=h;o.textContent=h;if(h===v)o.selected=true;s.append(o)});s.onchange=()=>{win[k]=win[k]||{bas:"02:00",bit:"06:00"};win[k][f]=s.value};return s};
-    const a=mk((win[k]||{}).bas||"02:00","bas"),b=mk((win[k]||{}).bit||"06:00","bit");a.disabled=b.disabled=!on.checked;
-    on.onchange=()=>{if(on.checked){win[k]={bas:a.value,bit:b.value}}else{delete win[k]}a.disabled=b.disabled=!on.checked};
-    r.append(on,a,el("span","","–"),b);row.append(n,r);box.append(row)});}
+  pens.forEach((p,i)=>{const blk=el("div","pen-blok"),r=el("div","srowf");
+    const g=document.createElement("select");g.setAttribute("aria-label","Gün");GUN_AD.forEach(x=>{const o=document.createElement("option");o.textContent=x;o.value=x;if(x===p.gun)o.selected=true;g.append(o)});
+    const b1=document.createElement("input"),b2=document.createElement("input");b1.type=b2.type="time";b1.value=p.bas;b2.value=p.bit;b1.setAttribute("aria-label","Başlangıç");b2.setAttribute("aria-label","Bitiş");
+    const sil=el("button","btn rev","×");sil.type="button";sil.setAttribute("aria-label",p.gun+" penceresini sil");
+    const kr=document.createElement("textarea");kr.className="pen-kural";kr.value=p.kural||"";kr.placeholder="Bu günün kuralları";kr.setAttribute("aria-label",p.gun+" kuralları");
+    const kirli=()=>{ayarKirli=true;$("cfgMsg").textContent="Kaydedilmemiş değişiklik var."};
+    g.onchange=()=>{p.gun=g.value;kirli()};b1.onchange=()=>{p.bas=b1.value;kirli()};b2.onchange=()=>{p.bit=b2.value;kirli()};kr.oninput=()=>{p.kural=kr.value;kirli()};
+    sil.onclick=()=>{pens.splice(i,1);kirli();renderWin()};
+    r.append(g,b1,el("span","","–"),b2,sil);blk.append(r,kr);box.append(blk)});
+  const ek=el("button","btn rev","+ Gün ekle");ek.type="button";ek.onclick=()=>{pens.push({gun:"Cumartesi",bas:"02:00",bit:"04:00",kural:""});ayarKirli=true;renderWin()};box.append(ek);
+  $("cfgSenk").textContent=senkron?"Son eşitleme: "+senkron:"";
+  if(!ayarKirli){$("cfgNot").value=genelNot;$("cfgBas").value=baslangic}}
+function cakisma(){for(let i=0;i<pens.length;i++){const a=pens[i];if(dk(a.bit)<=dk(a.bas)&&a.bit!=="00:00")return a.gun+" penceresinde bitiş, başlangıçtan sonra olmalı.";
+  for(let j=i+1;j<pens.length;j++){const b=pens[j];if(a.gun===b.gun&&dk(a.bas)<dk(b.bit||"24:00")&&dk(b.bas)<dk(a.bit||"24:00"))return a.gun+" günündeki iki pencerenin saatleri çakışıyor."}}return""}
 function renderRules(){const box=$("cfgRules");box.textContent="";if(!rules.length){box.textContent="Henüz kural yok.";return}
-  const ol=document.createElement("ol");ol.style.margin="0";ol.style.paddingLeft="22px";ol.style.color="var(--ink)";
-  rules.forEach(r=>{const li=document.createElement("li");li.style.margin="0 0 10px";const b=el("b","",r.baslik||"");li.append(b);if(r.metin){li.append(el("div","msg",r.metin))}ol.append(li)});box.append(ol)}
-$("cfgSave").onclick=async()=>{const b=$("cfgSave");if(!db){$("cfgMsg").textContent="Kaydedilemedi: bağlantı yok.";return}b.disabled=true;$("cfgMsg").textContent="Kaydediliyor…";
-  try{await db.collection("ayarlar").doc("sistem").update({pencereler:JSON.parse(JSON.stringify(win)),guncelleme:nowIso()});$("cfgMsg").textContent="Kaydedildi. Bir sonraki çalışmada uygulanır."}
-  catch(e){$("cfgMsg").textContent="Kaydedilemedi: "+((e&&(e.message||e.code))||"hata")}finally{b.disabled=false}};
+  const ol=document.createElement("ol");ol.className="kural-lst";
+  rules.forEach((r,i)=>{const li=document.createElement("li"),d=document.createElement("details"),sm=document.createElement("summary");sm.textContent=r.baslik||r.metin||"";d.append(sm);
+    if(r.baslik&&r.metin)d.append(el("div","kural-metin",r.metin));
+    const alt=el("div","kucuk",(r.kaynak==="kullanici"?"Senin eklediğin":"Sistemin öğrendiği")+(r.tarih?" · "+r.tarih:""));d.append(alt);
+    if(r.kaynak==="kullanici"){const s=el("button","btn rev","Sil");s.type="button";let arm=0;s.onclick=async()=>{if(!arm){arm=1;s.textContent="Emin misin? Tekrar dokun";setTimeout(()=>{arm=0;s.textContent="Sil"},5000);return}
+      s.disabled=true;try{const y=rules.filter((_,j)=>j!==i);await db.collection("ayarlar").doc("kurallar").update({liste:y,guncelleme:nowIso()});rules=y;renderRules()}catch(e){alt.textContent="Silinemedi: "+((e&&(e.message||e.code))||"hata");s.disabled=false}};d.append(s)}
+    li.append(d);ol.append(li)});box.append(ol)}
+$("kuralEkle").onclick=async()=>{const ta=$("yeniKural"),t=ta.value.trim(),m=$("kuralMsg");if(!t){m.textContent="Önce kuralı yaz.";return}if(!db){m.textContent="Bağlantı yok.";return}
+  const b=$("kuralEkle");b.disabled=true;m.textContent="Ekleniyor…";
+  try{const d=new Date(),y=rules.concat([{baslik:t.length>80?t.slice(0,80)+"…":t,metin:t.length>80?t:"",tarih:d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear(),kaynak:"kullanici"}]);
+    await db.collection("ayarlar").doc("kurallar").update({liste:y,guncelleme:nowIso()});rules=y;ta.value="";renderRules();m.textContent="Eklendi. Claude her çalışmada bu kurala uyar."}
+  catch(e){m.textContent="Eklenemedi: "+((e&&(e.message||e.code))||"hata")}finally{b.disabled=false}};
+["cfgNot","cfgBas"].forEach(id=>$(id).addEventListener("input",()=>{ayarKirli=true;$("cfgMsg").textContent="Kaydedilmemiş değişiklik var."}));
+async function ayarKaydet(){const m=$("cfgMsg");if(!db){m.textContent="Kaydedilemedi: bağlantı yok.";return false}const c=cakisma();if(c){m.textContent="Kaydedilmedi: "+c;return false}
+  const b=$("cfgSave");b.disabled=true;m.textContent="Kaydediliyor…";
+  try{await db.collection("ayarlar").doc("sistem").update({pencereler:JSON.parse(JSON.stringify(pens)),not:$("cfgNot").value.trim(),baslangic:$("cfgBas").value||"",guncelleme:nowIso()});
+    genelNot=$("cfgNot").value.trim();baslangic=$("cfgBas").value||"";ayarKirli=false;m.textContent="Kaydedildi. Claude bir sonraki çalışmada bu saatleri ve kuralları okur.";return true}
+  catch(e){m.textContent="Kaydedilemedi: "+((e&&(e.message||e.code))||"hata");return false}finally{b.disabled=false}}
+$("cfgSave").onclick=ayarKaydet;
 // ===== Sekmeler =====
 let seriler=[],sample=null,sistemDoc=null;
 const TABS=[["tTakvim","vTakvim"],["tReels","vReels"],["tGonderi","vGonderi"],["tStory","vStory"],["tPerf","vPerf"],["tAyar","vAyar"]];
-function showTab(id){TABS.forEach(([t,v])=>{const on=t===id;$(t).setAttribute("aria-selected",String(on));$(v).hidden=!on});
+function showTab(id){if(id!=="tAyar"&&!$("vAyar").hidden&&ayarKirli)ayarKaydet();TABS.forEach(([t,v])=>{const on=t===id;$(t).setAttribute("aria-selected",String(on));$(v).hidden=!on});
   if(id==="tAyar"){renderWin();renderRules()}
   if(id==="tPerf"&&!perf)perfYukle();
   try{localStorage.setItem("nbtTab",id)}catch(e){}}
@@ -473,11 +516,15 @@ async function perfYukle(){
   const now=new Date(),bit=ymd(now),b1=new Date(now);b1.setDate(b1.getDate()-pGun+1);const b0=new Date(b1);b0.setDate(b0.getDate()-pGun);const o1=new Date(b1);o1.setDate(o1.getDate()-1);
   const EV=["IGEV01","IGEV05","IGEV06","IGEV07","IGEV37","IGEV22","IGEV16"];
   try{
+    const ilk=items.map(x=>x.tarih).filter(Boolean).sort()[0];const hb=/^\d{4}-\d{2}-\d{2}$/.test(baslangic)?baslangic:(ilk||"");
+    let hs=null;if(hb&&hb<=bit){const bd=new Date(hb+"T12:00:00"),n=Math.max(1,Math.round((now-bd)/86400000)+1),oncB=new Date(bd);oncB.setDate(oncB.getDate()-n);const oncS=new Date(bd);oncS.setDate(oncS.getDate()-1);
+      hs={hb,n,veri:Promise.all([analitik(hb,bit,EV),analitik(ymd(oncB),ymd(oncS),EV)])}}
     const [cur,prev,ic2]=await Promise.all([analitik(ymd(b1),bit,EV),analitik(ymd(b0),ymd(o1),EV),
       analitik(ymd(b1),bit,["IGPO01","IGPO03","IGPO06","IGPO07","IGPO28","IGPO14","IGPO13","IGPO08","IGPO15","IGPO27","IGRE01","IGRE03","IGRE06","IGRE13","IGRE11","IGRE10","IGRE07","IGRE12"])]);
     const ev=x=>(bolumler(x)[0]||[]).slice().sort((a,b)=>String(a.evdate).localeCompare(String(b.evdate)));
     const [po,re]=bolumler(ic2);
-    perf={cur:ev(cur),prev:ev(prev),po:po||[],re:re||[],t:new Date()};perfCiz();
+    let hiz=null;if(hs){try{const [s1,s0]=await hs.veri;hiz={hb:hs.hb,n:hs.n,sonra:ev(s1),once:ev(s0)}}catch(e){}}
+    perf={cur:ev(cur),prev:ev(prev),po:po||[],re:re||[],hiz,t:new Date()};perfCiz();
   }catch(e){ic.textContent="";ic.append(el("div","kucuk","Veriler okunamadı: "+errText(e)+". Panel güncellendiyse Metricool'a okuma izni istenebilir; izin verip Yenile'ye bas."))}
 }
 function evTop(rows){const t={takipci:0,views:0,reach:0,profil:0,icerik:0,reels:0,story:0};let son=null;
@@ -512,6 +559,12 @@ function perfCiz(){
       if(typeof x.url==="string"&&x.url.startsWith("https://")){const a=document.createElement("a");a.href=x.url;a.target="_blank";a.rel="noopener";a.textContent=kisa||"Instagram'da gör";td.append(a)}else td.textContent=kisa;tr.append(td);
       [x.views,x.reach,x.likes,x.com,x.save].forEach(v=>tr.append(el("td","n",binS(v))));t.append(tr)});w.append(t);tb.append(w)}
   ic.append(tb);
+  if(perf.hiz){const h=perf.hiz,A=evTop(h.sonra),B=evTop(h.once),gn=h.n,ort=v=>v/gn;const k=el("div","pkutu");
+    const[y,m,g]=h.hb.split("-").map(Number);k.append(el("h3","","Nöbetik içerik sistemi öncesi ve sonrası"),el("div","kucuk","Başlangıç: "+g+" "+MON[m-1]+" "+y+". Başlangıçtan bugüne "+gn+" gün, öncesindeki aynı uzunlukta dönemle karşılaştırılır."+(baslangic?"":" (Ayarlar'da tarih girilmediği için paneldeki ilk içeriğin tarihi kullanıldı.)")));
+    const t=el("table","ptab"),hr=el("tr");["","Önce","Sonra","Fark"].forEach((x,i)=>hr.append(el("th",i?"n":"",x)));t.append(hr);
+    [["Günlük ortalama görüntülenme",ort(B.views),ort(A.views)],["Günlük ortalama erişim",ort(B.reach),ort(A.reach)],["Paylaşılan içerik",B.icerik,A.icerik],["Profil ziyareti",B.profil,A.profil],["Takipçi değişimi",B.takipciFark,A.takipciFark]].forEach(([ad,o,s2])=>{
+      const tr=el("tr"),f=o?Math.round((s2-o)/Math.abs(o)*100):null;tr.append(el("td","",ad),el("td","n",binS(o)),el("td","n",binS(s2)),el("td","n",f===null?(s2?"yeni":"–"):(f>0?"▲ %":f<0?"▼ %":"")+Math.abs(f)));t.append(tr)});
+    const w=el("div","ptw");w.append(t);k.append(w);ic.append(k)}
   ic.append(el("div","kucuk","Kaynak: Metricool · "+pad(perf.t.getHours())+":"+pad(perf.t.getMinutes())+" itibarıyla. Önceki dönem, seçilen dönemle aynı uzunlukta hemen önceki günlerdir. Metricool bazı günleri bir iki gün geç günceller."));
 }
 pDonemCiz();$("pYenile").onclick=()=>perfYukle();
@@ -523,7 +576,7 @@ use("mcp").then(m=>{mcp=m});use("sample").then(sm=>{sample=sm;document.querySele
 use("db").then(d=>{
   db=d;
   if(!d){clearTimeout(timer);$("fresh").textContent="Takvime erişilemedi (oturum açık değil).";return}
-  d.collection("ayarlar").onSnapshot(snap=>{const docs=snap&&snap.docs?snap.docs:[];const sy=docs.find(x=>x.id==="sistem");if(sy){const v=typeof sy.data==="function"?sy.data():sy.data;if(v&&v.pencereler)win=JSON.parse(JSON.stringify(v.pencereler))}const kr=docs.find(x=>x.id==="kurallar");if(kr){const v=typeof kr.data==="function"?kr.data():kr.data;rules=(v&&v.liste)||[]}if(!$("vAyar").hidden){renderWin();renderRules()}},()=>{});
+  d.collection("ayarlar").onSnapshot(snap=>{const docs=snap&&snap.docs?snap.docs:[];const sy=docs.find(x=>x.id==="sistem");if(sy){const v=typeof sy.data==="function"?sy.data():sy.data;if(v&&!ayarKirli){const p=penNorm(v.pencereler);if(p)pens=p;genelNot=v.not||"";baslangic=v.baslangic||"";senkron=v.senkron||""}sistemDoc=v}const kr=docs.find(x=>x.id==="kurallar");if(kr){const v=typeof kr.data==="function"?kr.data():kr.data;rules=(v&&v.liste)||[]}if(!$("vAyar").hidden){if(!ayarKirli)renderWin();renderRules()}},()=>{});
   d.collection("seri").onSnapshot(snap=>{const docs=snap&&snap.docs?snap.docs:[];seriler=docs.map(x=>Object.assign({_id:x.id},typeof x.data==="function"?x.data():x.data));renderAllSeri()},()=>{});
   d.collection("icerik").onSnapshot(snap=>{
     clearTimeout(timer);
