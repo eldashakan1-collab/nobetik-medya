@@ -1,0 +1,38 @@
+{
+ "tarih": "2027-01-09",
+ "saat": "10:00",
+ "tur": "REEL",
+ "baslik": "Kimse Görmeden: Herkes duyar, kimse görmez (yeni seri)",
+ "aciklama": "Herkes Burak’a yaslanır. Onun kime yaslandığını kimse sormaz. 💙\n\nYeni seri: Kimse Görmeden. Ela, Burak, Zeynep ve Mert; herkesin bildiği hâlleriyle ve kimsenin görmediği anlarıyla.\n\nBugün yanındaki nöbet arkadaşına bir sor: Sen nasılsın? Soracağın kişiyi yorumda etiketle. 👇\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #nöbet #nöbetarkadaşı #kimsegörmeden",
+ "medya": [
+  {
+   "id": "5c182d8664909fab4afa2e5a0a9881ae",
+   "tip": "video",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/kimse-gormeden-1.mp4",
+   "alt": "Kimse Görmeden: Ela, Burak, Zeynep ve Mert önce herkesin bildiği hâlleriyle, ışık kapanınca kimsenin görmediği anlarıyla görünür. Zeynep’in çekmecesindeki çocuk resmi, Mert’in sessizliği, Burak’ın yalnızlığı, Ela’nın koridorda duruşu. Kapanış: Bugün nöbet arkadaşına bir sor: Sen nasılsın?"
+  }
+ ],
+ "durum": "bekliyor",
+ "not": "",
+ "seri": "kimse-gormeden",
+ "gecmis": [
+  {
+   "t": "2026-12-11T01:15:00Z",
+   "olay": "bekliyor",
+   "not": "Gündüz 08:00 serisinin videosu eklendi."
+  },
+  {
+   "t": "2026-12-13T21:40:55.324Z",
+   "olay": "revize",
+   "not": "Bu seriyi bitir yeni seri yap bunun yerine"
+  },
+  {
+   "t": "2026-12-22T13:11:54Z",
+   "olay": "revize edildi",
+   "not": "Gündüz 08:00 serisi kapatıldı. Yerine yeni seri Kimse Görmeden’in ilk videosu hazırlandı: Ela, Burak, Zeynep, Mert; ElevenLabs seslendirme. Kling kredisi olmadığı için karakterlerin kendi görsellerinden canlandırıldı."
+  }
+ ],
+ "metricool": [],
+ "guncelleme": "2026-12-22T13:11:54Z",
+ "ai": true
+}

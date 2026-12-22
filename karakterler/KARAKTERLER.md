@@ -25,6 +25,7 @@ Görünüş referans sayfalarındaki 3B animasyon çizgi film tarzıdır (kunye-
   - Ela dışındaki `-ana` kesimlerinin sol kenarı künye sayfasında kesik olduğu için karakter karenin SOL kenarına (left:0) yaslanır; ortaya ya da sağa konursa kesik kol görünür. Ela sağa da konabilir.
   - Renk eşleri (açık / koyu): Ela #C7D9FF / #1E3A8A · Burak #B8C4DE / #0F1F4D · Zeynep #F9C6D0 / #7F1D3A · Mert #B5E3DC / #0F4F4A.
 - `kunye-4lu.png`, `pozlar-4lu.png`: kullanıcının gönderdiği asıl sayfalar. `<ad>-kunye.png`: künye sayfasından kişi kartı.
+- `arkaplan/<ad>.jpg`: bulanık hastane arka planları. `maske/<ad>.png`: poz görsellerinin kişi maskeleri. İkisi de tools/canlandir/motor.py tarafından kullanılır.
 - `kling-urls.txt`: Kling'e yüklenen v2 referans görsellerin adresleri.
 
 ## Sınırlar

@@ -1,0 +1,65 @@
+{
+ "guncelleme": "2026-12-22T13:12:11Z",
+ "liste": [
+  {
+   "baslik": "1. \"Gündüz/gece dengesi\" diye bir özellik YOK",
+   "metin": "Nöbetik nöbetleri gece/gündüz diye ayırmaz. \"Gündüz/gece dengesi\", \"geceler kime düştü\", \"gece nöbetlerini eşit dağıtır\" gibi hiçbir iddia ya da çıkarım kullanma. Adalet anlatılacaksa yalnızca \"mesai adaleti\" ve doğrulanmış diğer özellikler kullanılır. \"Gece nöbeti\" kelimesi yalnızca hikâye/mizah bağlamında (Gece 03:17 serisi, hashtag) geçebilir, ürün özelliği olarak değil.",
+   "tarih": "5 Aralık 2026"
+  },
+  {
+   "baslik": "2. Reels'te zaman ilerledikçe karakterler yorulur",
+   "metin": "Zamanın aktığı her Reels'te karakterlerin görünümü saatle birlikte değişir: saç dağılır/tutamlar çıkar, göz altları belirginleşir, duruş çöker, yaka/forma kırışır, makyaj solar. Değişim kademeli ve aşama aşama olmalı (ör. 4 aşama); ilk sahneyle son sahne yan yana konunca fark açıkça görülmeli. Kontrol için ilk ve son kareyi Read ile karşılaştır.",
+   "tarih": "5 Aralık 2026"
+  },
+  {
+   "baslik": "3. Bütün içerikler FLAT (düz) çizim tarzında",
+   "metin": "Düz, tek renk dolgular; gradyan, parıltı ve gölge yok; sade geometrik şekiller. Reels'te render öncesi tools/flatten.py. (21 Aralık'tan itibaren Kling karakterli içeriklerde kural 11 geçerli.)",
+   "tarih": "6 Aralık 2026"
+  },
+  {
+   "baslik": "4. Gönderi ve karuselde marka şeridi",
+   "metin": "Tek görsel gönderi ve karuselin HER karesinde altta 96 px beyaz marka şeridi olur: solda küçük Nöbetik logosu, sağda nobetik.com. Reels ve Story'de şerit YOK. Şerit varken görselin içine ayrıca logo koyma. Uygulama: render sonrası `python3 tools/marka_seridi.py girdi.png cikti-s.png --logo-sil`, takvime ve Metricool'a `-s.png` gider.",
+   "tarih": "14 Aralık 2026"
+  },
+  {
+   "baslik": "5. \"Bölüm N\" / \"No N\" yazılmaz, her içerikte seri adı yazılır",
+   "metin": "Reels açılış kartında, Story duyurusunda, başlıkta ve açıklamada \"Bölüm 3\", \"No 1\" gibi devamlılık/numara ifadesi kullanma. Yerine seri adı: \"GECE 03:17 · GECE NÖBETİ HİKÂYELERİ\", \"SORUMLUNUN MASASI\", \"HEMŞİRE SÖZLÜĞÜ\". Dosya adlarındaki numaralar yalnızca iç kullanım içindir.",
+   "tarih": "14 Aralık 2026"
+  },
+  {
+   "baslik": "6. Yapay zekâ görseli kullanan içerik",
+   "metin": "Videoya ya da görsele uyarı YAZILMAZ. Açıklamanın sonuna (hashtaglerden önce) tek cümle eklenir: \"Görseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\" Takvim kaydına `ai: true` yazılır (panel Instagram'ın \"Yapay zekâ ile üretildi\" etiketini açar). Yapay zekâ görselindeki bozuk detaylar (el, yüz, yazı) yayından önce yakından kontrol edilir. Yapay zekâ ile logolu ürün üretilmez; yapay zekâ oyuncusu gerçek kullanıcı/müşteri gibi sunulmaz. Kling ile üretilen Ela, Burak, Zeynep, Mert için uygulanır (kural 11).",
+   "tarih": "14 Aralık 2026"
+  },
+  {
+   "baslik": "7. Onaylı içerik değişirse yeniden onay",
+   "metin": "Onaylanmış bir içeriğin medyası ya da metni değişirse Metricool'daki gönderi taslağa (draft:true) alınır, takvimde durum \"bekliyor\" yapılır ve kullanıcı yeniden onaylar. Panelde Onayla iki dokunuşludur.",
+   "tarih": "14 Aralık 2026"
+  },
+  {
+   "baslik": "8. Ücretli kredi",
+   "metin": "Ücretli kredi (ElevenLabs ücretli kullanım, Higgsfield, OpusClip, vidIQ vb.) harcamadan önce maliyeti kullanıcıya bildir ve onay al. Ücretsiz hak içinde kalan kullanım (ElevenLabs ücretsiz planı, Speko başlangıç kredisi) için onay gerekmez, raporda belirtilir.",
+   "tarih": "14 Aralık 2026"
+  },
+  {
+   "baslik": "9. Yayına 1 gün kala onaylanmamış içerik otomatik onaylanır",
+   "metin": "Her saatlik kontrolde (pencere dışında da) durumu \"bekliyor\" olan ve yayın anına 24 saatten az kalan içerik otomatik onaylanır: panelin Onayla akışıyla aynı şekilde Metricool'a gönderilir, takvimde durum \"onaylandi\", gecmis'e {olay:\"otomatik onay\"} yazılır ve raporlanır. \"revize\" durumundakiler otomatik onaylanmaz.",
+   "tarih": "20 Aralık 2026"
+  },
+  {
+   "baslik": "10. Günü geçmiş ve yayınlanmamış içerik yeniden planlanır",
+   "metin": "Yayın anı geçmiş ama yayınlanmamış içerik, aynı türün yarından itibaren ilk boş ritim slotuna taşınır. Metricool'da gönderisi varsa tarihi güncellenip draft:true yapılır; durum \"bekliyor\" olur (yeni tarih 24 saatten yakınsa kural 9 uygulanır). Tarihe bağlı ifadeler yeni tarihe uymuyorsa içerik \"revize\" yapılır ve not düşülür. Raporlanır.",
+   "tarih": "20 Aralık 2026"
+  },
+  {
+   "baslik": "11. Karakterler: Ela, Burak, Zeynep, Mert; üretim Kling AI ile",
+   "metin": "Yeni her içerikte karakter olarak yalnızca bu dört karakter kullanılır (Kling'de kayıtlı). Eski Defne/Can/Selin çizimleri yeni içerikte kullanılmaz. Görsel ve video Kling AI ile üretilir; tarz referans sayfalarındaki 3B animasyon çizgi film tarzıdır, bu içeriklerde flat zorunluluğu uygulanmaz (marka şeridi, yazı katmanı ve diğer kurallar geçerli). Kural 6 uygulanır: yapay zekâ cümlesi + ai:true. Her karakter kişiliğine ve hikâyedeki rolüne uygun sahnede kullanılır. Kling kredisi 0 ise üretim yapılmaz; senaryo ve istem hazırlanıp içerik \"revize\" (not: Kling kredisi yok) olarak eklenir. Kredi varsa maliyet önce bildirilip onay alınır.",
+   "tarih": "21 Aralık 2026"
+  },
+  {
+   "baslik": "12. Biten serinin yerine yeni seri gelir",
+   "metin": "Kullanıcı bir serinin bitmesini isterse o seri kapatılır ve yeni bölümü yapılmaz. Yerine aynı sıklıkta yeni bir seri açılır; boşalan gün yeni serinin ilk içeriğiyle doldurulur. Uygulama: Gündüz 08:00 kapandı, yerine Kimse Görmeden geldi (9 Ocak).",
+   "tarih": "22 Aralık 2026"
+  }
+ ]
+}

@@ -5,7 +5,7 @@
 - **26 Aralık 2026'dan itibaren dönüşümlü:** her cumartesi sıradaki seri, şu döngüyle (sıra: 1 → 5 → 2 → 3 → 4 → başa dön; yani Gece 03:17'den sonra Sorumlunun Masası gelir):
   1. "Gece 03:17" (gece nöbeti hikâyesi — aşağıdaki rehber)
   2. "Hemşire Sözlüğü" — sadece hemşirelerin bildiği bir cümle/kelime ("Bir bakıverir misin?", "Sakin geçsin", "Devirde bir şey yok"): büyük kinetik tipografi ile sözlük maddesi (kelime · okunuş · "gerçek anlamı") + aynı karakterlerle 2–3 saniyelik mini sahne. Mizahi, etiketlemeye uygun.
-  3. "Gündüz 08:00" — aynı karakterler, gün içi bir an: nöbet devri, vizit, ilaç saati, hasta yakını, servis koşturması. Mekân aynı istasyon, gündüz ışığı (açık gökyüzü, tint yok).
+  3. "Kimse Görmeden" (22 Aralık 2026; kullanıcı isteğiyle biten "Gündüz 08:00" serisinin yerine) — Ela, Burak, Zeynep ve Mert'in herkesin bildiği hâli ile kimsenin görmediği anı. Rehber: aşağıda "Kimse Görmeden" bölümü.
   4. "POV" — üstte "POV:" ile başlayan tek cümle ("POV: Nöbet devrinde 'bir şey yok' dendi") + kısa, hızlı kurgulu sahne; trend formatın meslek versiyonu (trend ses yok).
   5. "Sorumlunun Masası" (kullanıcı isteği, 29 Kasım) — sorumlu hemşirenin yaşadığı sorunlar, mizahi kısa hikâye. Ana karakter: **Selin**, sorumlu hemşire (omuz hizası kahverengi saç, gri ceket, beyaz gömlek, boynunda okuma gözlüğü ipi; vektör stilde, Defne/Can ile aynı çizim dili). Mekân: küçük sorumlu odası — duvarda ay takvimi/nöbet çizelgesi, masada kalem kutusu, çay, yığılmış istek kâğıtları, telefon. Açılış kartı: "SORUMLUNUN MASASI · NO N" + kısa alt başlık. Ton: sevecen mizah, sorumluya empati; kimseyi küçümseme, kurum/yönetim eleştirisi yok. Kapanış sorusu sorumlulara ve ekibe ("Senin listende en zor gün hangisi?"). Tanıtım yok; Nöbetik yalnızca son karede küçük soluk logo (ürün adı hikâyede geçmez).
 - **Özel gün önceliği:** o hafta bir özel gün varsa (26 Ara haftası Yılbaşı, Hemşireler Haftası 12–18 Mayıs, bayramlar) döngü yerine o güne özel bölüm yapılır; seri adı döngüdeki sıradaki seri olur.
@@ -41,7 +41,8 @@ KURAL: Bu tabloda tarihi o haftanın cumartesisine denk gelen bir bölüm varsa 
 | 4 | 19 Ara 2026 | Gece 03:17 · Tek seferde | Stajyer Can ilk kez damar yolunu tek seferde açar; çağrı paneli alkış gibi yeşil yanar, hikâye sabaha kadar anlatılır | Senin ilk "tek seferde" anın hangi nöbetteydi? | reels/gece-0317-bolum-4.mp4 (Speko) |
 | SM-1 | 26 Ara 2026 | Sorumlunun Masası · No 1 · Yılbaşı gönüllüsü (Yılbaşı haftası özel) | Selin 31 Aralık gecesi için gönüllü sorar, oda 3 saniyede boşalır; "Plan B: kura" derken Can ve Defne geri gelir: üç kişi, bir pasta | Senin serviste yılbaşı nöbeti nasıl belirleniyor? | reels/sorumlunun-masasi-no-1.mp4 (Speko) |
 | HS-1 | 2 Oca 2027 | Hemşire Sözlüğü · No 1 · Bakıvermek | Sözlük maddesi: "bakıvermek" (sözlükte kısa bir göz atmak, serviste en az 40 dakika süren iş) + Can/Defne mini sahne 03:17→03:57 | Sizin serviste en uzun "bakıverme" kaç dakika? | reels/hemsire-sozlugu-no-1.mp4 (Speko; anlatıcı Aylin) |
-| GD-1 | 9 Oca 2027 | Gündüz 08:00 · No 1 · Vizit yürüyüşü | 08:00 devir biter, Defne "Çayını iç, vizit 08:30'da" der; vizit 4 dakikada 12 hastayı bitirir, Can daha ilk dosyayı açmıştır; 08:35'te çay soğumuştur: "Normal." | Senin serviste vizit kaç dakika sürüyor? | reels/gunduz-0800-no-1.mp4 (Speko; Defne Azra, Can Aykut) |
+| GD-1 | YAYINLANMADI (seri 13 Aralık'ta kullanıcı isteğiyle bitirildi) | Gündüz 08:00 · No 1 · Vizit yürüyüşü | 08:00 devir biter, Defne "Çayını iç, vizit 08:30'da" der; vizit 4 dakikada 12 hastayı bitirir, Can daha ilk dosyayı açmıştır; 08:35'te çay soğumuştur: "Normal." | Senin serviste vizit kaç dakika sürüyor? | reels/gunduz-0800-no-1.mp4 (Speko; Defne Azra, Can Aykut) |
+| KG-1 | 9 Oca 2027 | Kimse Görmeden · Herkes duyar, kimse görmez | Dört karakterin herkesin bildiği hâli ve ışık kapanınca kimsenin görmediği anı: Zeynep'in çekmecesindeki çocuk resmi, Mert'in sessizliği, Burak'ın yalnızlığı, Ela'nın koridorda duruşu | Bugün nöbet arkadaşına bir sor: Sen nasılsın? | reels/kimse-gormeden-1.mp4 (ElevenLabs Nergis; kaynak: reels/kaynak/kimse-gormeden-1/) |
 
 ## Fikir havuzu (kullanıldıkça listeden düş)
 - 12 saat sonra ayakkabıyı çıkarma anı
@@ -68,7 +69,7 @@ KURAL: Bu tabloda tarihi o haftanın cumartesisine denk gelen bir bölüm varsa 
 
 ## Seslendirme (24 Kas 2026)
 - Sıra: 1) ElevenLabs (Can = Duygu, Defne = Esin, anlatıcı = Nergis) → 2) Speko/Cartesia (Can = Aykut, Defne = Azra, anlatıcı = Aylin) → 3) yalnızca efekt sesi.
-- Bir bölümde tek sağlayıcı. Bölüm 1 (28 Kas): Speko. Bölüm 2 (5 Ara, kullanıcıda): ElevenLabs. Bölüm 3 (12 Ara): Speko. Selin sesi: Speko/Cartesia Aylin "bb2347fe-69e9-4810-873f-ffd759fe8420" (Cartesia'da Türkçe kadın ses yalnızca Azra ve Aylin; Sorumlunun Masası'nda anlatıcı kullanılmaz). ElevenLabs'te Selin için ses seçilmedi (CDN indirilemiyor). Sıradaki seri sırası: 2 Oca Hemşire Sözlüğü No 1, 9 Oca Gündüz 08:00 No 1 (yapıldı), 16 Oca POV No 1 (ritimde POV kapalı: "0"), 23 Oca Gece 03:17 Bölüm 5, 30 Oca Sorumlunun Masası No 2. Not: ElevenLabs CDN bu ortamdan indirilemiyor (curl 000), bu yüzden Bölüm 3'ten itibaren Speko kullanıldı.
+- Bir bölümde tek sağlayıcı. Bölüm 1 (28 Kas): Speko. Bölüm 2 (5 Ara, kullanıcıda): ElevenLabs. Bölüm 3 (12 Ara): Speko. Selin sesi: Speko/Cartesia Aylin "bb2347fe-69e9-4810-873f-ffd759fe8420" (Cartesia'da Türkçe kadın ses yalnızca Azra ve Aylin; Sorumlunun Masası'nda anlatıcı kullanılmaz). ElevenLabs'te Selin için ses seçilmedi (CDN indirilemiyor). Sıradaki seri sırası: 2 Oca Hemşire Sözlüğü No 1, 9 Oca Kimse Görmeden (yapıldı), 16 Oca Gece 03:17 (yapıldı), 23 Oca Sorumlunun Masası, 30 Oca Hemşire Sözlüğü, 6 Şub Kimse Görmeden, 13 Şub Gece 03:17 (POV kapalı). Yeni bölümlerde yalnızca Ela, Burak, Zeynep, Mert. Not: ElevenLabs CDN bu ortamdan indirilemiyor (curl 000), bu yüzden Bölüm 3'ten itibaren Speko kullanıldı.
 
 ## Trend fikirleri (24 Kas 2026)
 - ~~Zaman damgaları~~ (Bölüm 3'te kullanıldı).
@@ -77,3 +78,15 @@ KURAL: Bu tabloda tarihi o haftanın cumartesisine denk gelen bir bölüm varsa 
 - "Not all angels are in heaven": "…bazıları 3. katta gece nöbetinde".
 
 - Çizim tarzı: FLAT (düz). Gradyan, gölge ve parıltı yok. Reels render öncesi tools/flatten.py zorunlu (bkz. OGRENILENLER.md kural 3).
+
+## "Kimse Görmeden" — dizi rehberi (22 Aralık 2026)
+- **Fikir:** Hemşirenin herkesin bildiği hâli aydınlıkta, kimsenin görmediği anı ışık kapanınca. "Herkes …" sarı, "kimse …" açık mavi yazılır.
+- **Yapı (30–35 sn):** 0–4 sn dört karakterli açılış karesi, ortada "Kimse görmeden" şeridi (kapak 1,5. saniye; o ana kadar bütün ışıklar açık). Sonra ışıklar tek tek söner. Orta: karakter başına bir aydınlık + bir karanlık sahne, arada anahtar sesi. Kapanış: ışıklar geri gelir, izleyiciye bir soru, küçük logo. Son kare ilk kareyle aynı olduğu için video döngüde kesintisiz akar.
+- **Ton:** Sıcak, sade, umutla biter. Hasta kimliği, ölüm ayrıntısı, kurum eleştirisi, kendine zarar yok. Ürün tanıtımı yok, yalnızca son karede küçük logo.
+- **Ses:** ElevenLabs "Nergis" (hALSUJsnqdqp1bY0quM2, eleven_v4), 270 krediye 32 sn. Fon: tools/piyano.py.
+- **Üretim:** Kling kredisi varsa image_to_video; yoksa tools/canlandir/motor.py (karakterlerin kendi görsellerinden, kredisiz).
+- **Sıradaki fikirler:**
+  1. *Çekmece* (Zeynep): Resmi çizen çocuğun taburcu olduğu gün. Zeynep resmi her zor nöbette bir kez açıp bakar. Kling istemi: `<<<329885577328989>>> sits alone at a dim nurse station at night, opens a desk drawer and looks at a child's crayon drawing, small smile, eyes glisten, slow push-in, warm desk lamp, 3D animated film style, no text`
+  2. *Merdiven* (Mert): Herkesi güldürdükten sonra merdivende üç dakika. Yanına Burak iki çayla oturur, konuşmazlar. İstem: `<<<329885308313760>>> sits on hospital stairs, head down, elbows on knees; <<<329893132663384>>> walks in with two glasses of tea and sits next to him in silence, soft window light, slow dolly, no text`
+  3. *İki çay* (Burak): Her nöbette herkese çay getirir. Bir gece masada kendi bardağını dolu bulur. İstem: `<<<329893132663384>>> enters an empty nurse break room at night, finds one full glass of tea with steam waiting for him, stops, soft smile, slow push-in, no text`
+  4. *Koridor* (Ela): Koridorda bir dakika durur; o bir dakikada arkadaşları sessizce onun zilini alır. İstem: `<<<329890023669902>>> seen from behind, stands still in a night hospital corridor by the window, breathes in, shoulders relax, colleagues pass by in the blurred background, no text`

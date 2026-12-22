@@ -17,7 +17,7 @@ Kullanıcı kararı: Hazırlanan içerik önce **bizim onay takvimimizde** durur
 
 ## Haftalık ritim (kullanıcı kararı, 6 Aralık: takvimdeki "⚙ Seriler ve sıklık" ayarından okunur)
 Her pencerenin başında onay takviminden `ayarlar/ritim` belgesini oku (`seriler` alanı). Değerler haftalık sıklıktır: "0" kapalı, "0.25" ayda 1 (4 haftada bir), "0.5" 2 haftada 1, "1"–"7" haftada o kadar.
-- Anahtarlar: Reels serileri `gece-0317`, `sorumlunun-masasi`, `hemsire-sozlugu`, `gunduz-0800`, `pov`; gönderiler `gonderi` (tek görsel), `karusel`, `story`.
+- Anahtarlar: Reels serileri `gece-0317`, `sorumlunun-masasi`, `hemsire-sozlugu`, `kimse-gormeden`, `pov` (`gunduz-0800` kullanıcı isteğiyle bitirildi, kapalı); gönderiler `gonderi` (tek görsel), `karusel`, `story`.
 - Planlama: her hafta (Pazartesi–Pazar) için her anahtardan kaç içerik düştüğünü hesapla (kesirliler hafta sırasıyla dönüşümlü: ayda 1 = ayın 1 haftası, 2 haftada 1 = tek/çift hafta; aynı sıklıktaki seriler farklı haftalara yayılsın). Takvimde zaten olan içerikler sayılır, silinmez, onaylılara dokunulmaz.
 - Gün ve saat yerleşimi (Europe/Istanbul):
   - Reels 10:00, gün tercihi Cumartesi → Çarşamba → Pazar → Pazartesi → Salı → Perşembe → Cuma.
@@ -75,6 +75,9 @@ Her yeni içeriğe başlamadan önce saati `TZ=Europe/Istanbul date` ile kontrol
 - Akış: who_am_i → query_membership_and_credits. Kredi 0 ise üretme; senaryo + istem hazırla, içerik "revize" / not "Kling kredisi yok, istem hazır". Kredi varsa maliyeti bildir, onay al, sonra üret: gönderi/karusel/Story görseli için image_to_image (elements), Reels için image_to_video (kling-video-v3_0 ya da v3_0_omni, elements, 9:16). Sonuçları query_tasks ile al, indir, repoya koy, raw 200 doğrula, upload_asset.
 - İstemde karakter id'si `<<<id>>>` ile geçer; görüntüye yazı/logo yazdırma. Gönderi/karuselde marka şeridi eklenir; ai:true ve yapay zekâ cümlesi zorunlu.
 - Higgsfield ve eski characters.py çizimleri yeni içerikte kullanılmaz.
+- Kredisiz yol (22 Aralık 2026): `tools/canlandir/motor.py` karakterlerin kendi görsellerinden nefes, saç, göz kırpma, ışık ve kamera hareketli Reels üretir; örnek `reels/kaynak/kimse-gormeden-1/film.py`. Kullanıcı 9 Ocak videosunu onaylarsa Kling kredisi yokken Reels bu yolla yapılır. Onaylamazsa kural 11'deki "revize + istem hazır" akışı geçerlidir.
+- Gönderi, karusel ve Story'de karakter kullanımı: `karakterler/kesim/*.webp` saydam kesimleri `tools/kare.py` HTML'ine konur (örnek: tasarim/onay/2027-01-15-istekler.html, 2027-01-21-story.html). Kredi gerekmez; ai:true ve yapay zekâ cümlesi yine zorunlu.
+- Kling'e görsel verirken GitHub raw adresi kabul edilmez; file_upload ile yükle (adresler: karakterler/kling-urls.txt).
 
 ## Seri sekmeleri ve performans (22 Aralık 2026, kullanıcı kararı; Eldaş şablonundan)
 - Panelde sekmeler: Takvim · Reels serileri · Gönderi serileri · Story serileri · Performans · Ayarlar. Yayın aracı Metricool olarak kalır (Buffer'a geçilmedi).

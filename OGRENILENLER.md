@@ -65,3 +65,9 @@ Nasıl çalışır:
 - Kural: Yeni her içerikte karakter olarak yalnızca karakterler/KARAKTERLER.md'deki dört karakter kullanılır (Kling element id'leriyle, `<<<id>>>`). Eski Defne/Can/Selin çizimleri yeni içerikte kullanılmaz. Görsel ve video Kling AI ile üretilir (görsel: image_to_image + elements; video: image_to_video kling-video-v3_0 / v3_0_omni + elements). Tarz, referans sayfalarındaki 3B animasyon çizgi film tarzıdır; bu içeriklerde kural 3'teki flat zorunluluğu uygulanmaz (marka şeridi, yazı katmanı ve diğer kurallar geçerli). Bu karakterler yapay zekâ ile üretildiği için kural 6 uygulanır: açıklamaya yapay zekâ cümlesi + ai:true. Her karakter kişiliğine ve hikâyedeki rolüne uygun sahnede kullanılır.
 - Ses: Kling videoları SESSİZ üretilir (native audio kapalı); seslendirme ElevenLabs ile eklenir (ücretsiz hak, Reels başına ~150 karakter). Kling ücretsiz kredi hesabı: sessiz 720p ≈ 6 kredi/sn.
 - Kredi: Önce query_membership_and_credits. Kling kredisi 0 ise üretim yapılmaz; slot için senaryo ve Kling istemi hazırlanıp takvime "revize" durumunda, notu "Kling kredisi yok, istem hazır" olarak eklenir (otomatik onaylanmaz) ve raporda belirtilir. Kredi varsa her üretimin tahmini maliyeti kural 8'e göre önce kullanıcıya bildirilip onay alınır.
+
+### 12. Biten serinin yerine yeni seri gelir
+- Tarih: 13 Aralık 2026 (uygulama 22 Aralık) · İçerik: 9 Ocak Reels (Gündüz 08:00)
+- Kullanıcının notu: "Bu seriyi bitir yeni seri yap bunun yerine"
+- Uygulama: `seri/gunduz-0800` kapatıldı (aktif: false), videosu yayınlanmadı. Yerine aynı sıklıkta (ayda 1) "Kimse Görmeden" açıldı; ilk videosu 9 Ocak'ta.
+- Kural: Kullanıcı bir serinin bitmesini isterse o seri kapatılır ve yeni bölümü yapılmaz. Yerine aynı sıklıkta yeni bir seri açılır; boşalan gün yeni serinin ilk içeriğiyle doldurulur ve raporda söylenir.
