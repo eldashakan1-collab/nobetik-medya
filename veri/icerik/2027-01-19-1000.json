@@ -1,0 +1,46 @@
+{
+ "tarih": "2027-01-19",
+ "saat": "10:00",
+ "tur": "POST",
+ "baslik": "Listenin tek bir son hâli olsun",
+ "aciklama": "subat_SON_GERCEKTEN_son.xlsx 📂 Tanıdık geldi mi?\n\nOcağın ikinci yarısı, şubat listesi hazırlanıyor. Bir düzeltme, bir değişiklik derken WhatsApp grubunda altı dosya birikiyor ve herkes farklı birine bakıyor.\n\nListenin tek bir son hâli olsun. Nöbetik'te listeyi yayınlarsın; ekip nöbetlerini kendi çalışan panelinde görür. Gerekirse Excel ya da WhatsApp ile de paylaşırsın. Ücretsiz: nobetik.com (link profilde)\n\nSenin indirilenler klasöründe kaç tane \"son\" liste var? Yorumlara yaz, sorumlu hemşirene gönder. 👇\n\n#nöbetlistesi #nöbetçizelgesi #sorumluhemşire #hemşire #nöbetik",
+ "medya": [
+  {
+   "id": "ab2d7aa20b49320b4118eb03aecf980c",
+   "tip": "image",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-19-son-hali-s.png",
+   "alt": "İndirilenler klasöründe üstü çizili beş şubat nöbet listesi dosyası ve \"subat_bunu_acin_digerleri_eski.xlsx\". Başlık: Listenin tek bir son hâli olsun. Yayınla, ekip kendi panelinde görsün."
+  }
+ ],
+ "durum": "bekliyor",
+ "not": "",
+ "seri": "gonderi",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "onaylandi",
+   "t": "2026-12-10T13:40:46Z"
+  },
+  {
+   "not": "Yeni kurallar uygulandı (marka şeridi / bölüm numarası yerine seri adı). Metricool'da taslağa alındı, yeniden onay gerekli.",
+   "olay": "kurallar uygulandı",
+   "t": "2026-12-14T11:00:00Z"
+  },
+  {
+   "not": "2026-12-15 10:00",
+   "olay": "yeniden planlandı",
+   "t": "2026-12-20T21:04:00Z"
+  },
+  {
+   "t": "2026-12-22T12:39:55Z",
+   "olay": "revize uygulandı",
+   "not": "Şubat listesi dönemine göre yeniden yazıldı: dosya adları, tarihler ve açıklama güncellendi."
+  }
+ ],
+ "metricool": [
+  {
+   "uuid": "8436537737304035151"
+  }
+ ],
+ "guncelleme": "2026-12-22T12:39:55Z"
+}
