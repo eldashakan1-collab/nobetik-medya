@@ -137,6 +137,33 @@ input[type=time],input[type=date]{font:600 14px Inter,sans-serif;color:var(--ink
 .pen-kural{width:100%;min-height:70px;font:14px/1.5 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
 .kural-lst{margin:0;padding-left:0;list-style:none}.kural-lst li{margin:0 0 8px}.kural-lst summary{cursor:pointer;font-weight:600;color:var(--ink)}
 .kural-metin{font-size:14px;color:var(--ink);margin:6px 0}
+.puan{--iz:light-dark(#dbe3f3,#2a3b6b);border-top:1px solid var(--line);padding:14px 20px 14px;display:grid;gap:2px}
+.puan .pu{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;font-weight:700}
+.puan output{font-size:20px;line-height:1.2;font-weight:900;color:var(--blue);font-variant-numeric:tabular-nums;white-space:nowrap}
+.puan.bos output{color:var(--mute)}
+.puan .pa{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+.puan .pa b{font-size:14px;font-weight:700;color:var(--blue)}
+.puan.bos .pa b{font-weight:500;color:var(--mute)}
+.puan .pm{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;font-size:14px;color:var(--mute)}
+.puan .pm:empty{display:none}
+.cubuk{--p:0px;-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.cubuk::-webkit-slider-runnable-track{height:14px;border-radius:999px;background:linear-gradient(to right,var(--blue) var(--p),var(--iz) var(--p))}
+.cubuk::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-8px;border-radius:50%;background:#fff;border:5px solid var(--blue)}
+.cubuk::-moz-range-track{height:14px;border-radius:999px;background:var(--iz)}
+.cubuk::-moz-range-progress{height:14px;border-radius:999px;background:var(--blue)}
+.cubuk::-moz-range-thumb{box-sizing:border-box;width:30px;height:30px;border-radius:50%;background:#fff;border:5px solid var(--blue)}
+.puan.bos .cubuk::-webkit-slider-thumb{border-color:var(--mute)}
+.puan.bos .cubuk::-moz-range-thumb{border-color:var(--mute)}
+.puan.bos .cubuk::-moz-range-progress{background:var(--iz)}
+.cubuk:focus-visible{outline:3px solid var(--blue);outline-offset:0;border-radius:12px}
+.bort{display:grid;gap:10px;margin:0 0 16px}
+.bort .bs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14px}
+.bort .bs b{font-variant-numeric:tabular-nums}
+.bort .bz{grid-column:1/-1;height:10px;border-radius:999px;background:light-dark(#dbe3f3,#2a3b6b);overflow:hidden}
+.bort .bz i{display:block;height:100%;border-radius:999px;background:var(--blue)}
+.bnot{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bnot li{background:var(--card);border-radius:12px;padding:10px 14px;font-size:14px;display:grid;gap:2px}
+.bnot li b{font-size:13px}
 </style>
 </head>
 <body>
@@ -172,6 +199,9 @@ input[type=time],input[type=date]{font:600 14px Inter,sans-serif;color:var(--ink
     <p class="kucuk">Performans raporu bu tarihten önceki ve sonraki paylaşımları karşılaştırır. Boş bırakılırsa paneldeki ilk içeriğin tarihi kullanılır.</p>
     <input type="date" id="cfgBas" aria-label="Hizmet başlangıç tarihi">
     <div class="actions" style="margin-top:14px"><button class="btn ok" id="cfgSave" type="button">Kaydet</button><span class="msg" id="cfgMsg"></span></div>
+    <h3>Beğenilerin</h3>
+    <p class="kucuk">Takvimde her içeriğin altındaki çubukla puan ver. Claude yeni puanları her saat okur, buradaki notları günceller ve yeni içerikleri buna göre hazırlar. Yanlış bir not görürsen sil, bir daha yazmaz.</p>
+    <div id="begeniKutu"></div>
     <h3>Kurallar</h3>
     <div id="cfgRules" class="msg">Yükleniyor…</div>
     <label class="kucuk" for="yeniKural" style="display:block;margin-top:12px;font-weight:600;color:var(--ink)">Yeni kural</label>
@@ -197,7 +227,7 @@ input[type=time],input[type=date]{font:600 14px Inter,sans-serif;color:var(--ink
   </div>
   
 <div id="list"><div class="empty">İçerikler yükleniyor…</div></div>
-  <p class="howto">Onayla: içerik Metricool'a gönderilir ve saatinde otomatik yayınlanır. Revize iste: içerik bizde kalır (sıradaysa Metricool'da bekletilir); Claude çalışma saatlerinde düzeltir ve yeni hâli buraya yeniden onaya gelir. Yayınlanana kadar her içerik için revize isteyebilirsin.</p>
+  <p class="howto">Onayla: içerik Metricool'a gönderilir ve saatinde otomatik yayınlanır. Revize iste: içerik bizde kalır (sıradaysa Metricool'da bekletilir); Claude çalışma saatlerinde düzeltir ve yeni hâli buraya yeniden onaya gelir. Yayınlanana kadar her içerik için revize isteyebilirsin. Beğeni çubuğu: 0 ile 10 arası puan ver; Claude yeni içerikleri puanlarına göre hazırlar.</p>
   </div>
 </div></main>
 <script>
@@ -277,6 +307,51 @@ async function revise(it,note,btn,msg){
     msg.textContent="Revize notun kaydedildi. Düzeltilmiş hâli yarın sabah buraya gelecek.";
   }catch(e){btn.disabled=false;msg.textContent="Kaydedilemedi: "+((e&&(e.message||e.code))||"bilinmeyen hata")+"."}
 }
+// ===== Beğeni çubuğu =====
+const PUAN_AD=["Hiç beğenmedim","Hiç beğenmedim","Beğenmedim","Beğenmedim","Pek beğenmedim","Kararsızım","Fena değil","Beğendim","Beğendim","Çok beğendim","Bayıldım"];
+const puanli=it=>typeof it.begeni==="number"&&it.begeni>=0&&it.begeni<=10;
+const PUAN_EL=new Map();
+function puanCubugu(it){
+  const k=el("div","puan"),u=el("div","pu"),o=document.createElement("output"),s=document.createElement("input"),a=el("div","pa"),ad=el("b",""),m=el("div","pm"),durum=el("span","");
+  s.type="range";s.min="0";s.max="10";s.step="1";s.className="cubuk";s.setAttribute("aria-label","Ne kadar beğendin? "+(it.baslik||""));
+  u.append(el("span","","Ne kadar beğendin?"),o);a.append(el("span","","Hiç"),ad,el("span","","Çok"));
+  const sil=el("button","more","Puanı sil");sil.type="button";
+  let kayitli=puanli(it)?it.begeni:null,secilen=kayitli,tm=null,yaziyor=false;
+  const goster=n=>{const bos=n===null;k.classList.toggle("bos",bos);s.value=String(bos?5:n);s.style.setProperty("--p",bos?"0px":"calc(15px + (100% - 30px) * "+n/10+")");
+    o.textContent=bos?"–/10":n+"/10";ad.textContent=bos?"Kaydırıp puan ver":PUAN_AD[n];s.setAttribute("aria-valuetext",bos?"Puan verilmedi":n+" üzerinden 10, "+PUAN_AD[n])};
+  const altSatir=t=>{m.textContent="";if(t){durum.textContent=t;m.append(durum)}if(secilen!==null)m.append(sil)};
+  async function yaz(){
+    if(yaziyor)return;yaziyor=true;
+    while(secilen!==kayitli){const n=secilen;altSatir("Kaydediliyor…");
+      try{if(!db)throw{message:"bağlantı yok"};await db.collection("icerik").doc(it._id).update({begeni:n,begeniT:nowIso()});kayitli=n;it.begeni=n;
+        if(secilen===n)altSatir(n===null?"Puan silindi.":"Kaydedildi. Claude bir saat içinde okur.")}
+      catch(e){secilen=kayitli;goster(kayitli);altSatir("Kaydedilemedi: "+errText(e)+". Tekrar dene.");break}}
+    yaziyor=false}
+  const sec=n=>{secilen=n;goster(n);clearTimeout(tm);tm=setTimeout(yaz,350)};
+  s.oninput=()=>{clearTimeout(tm);goster(+s.value)};
+  s.onchange=()=>sec(+s.value);
+  // tam ortaya dokununca değer değişmez, yine de 5 olarak kaydet (kaydırma hareketi pointercancel verir, sayılmaz)
+  s.onpointerup=s.onclick=()=>setTimeout(()=>{if(secilen===null)sec(+s.value)},0);
+  sil.onclick=()=>sec(null);
+  PUAN_EL.set(it._id,x=>{const n=puanli(x)?x.begeni:null;if(yaziyor||secilen!==kayitli||n===kayitli)return;kayitli=secilen=n;it.begeni=n;goster(n);altSatir("")});
+  goster(kayitli);altSatir("");k.append(u,s,a,m);return k;
+}
+function begeniGrup(it){if(it.tur==="REEL"){const x=seriler.find(z=>z._id===it.seri);if(x)return"Reels · "+x.baslik;const b=String(it.baslik||""),y=seriler.find(z=>z.akis==="reels"&&z.baslik&&b.startsWith(z.baslik));return y?"Reels · "+y.baslik:"Reels"}
+  const k=kindOf(it)[0];return k==="STORY"?"Story":k==="CAROUSEL"?"Karusel":"Tek görsel gönderi"}
+function begeniCiz(){const box=$("begeniKutu");if(!box)return;box.textContent="";const p=items.filter(puanli);
+  if(!p.length){box.append(el("div","kucuk","Henüz puan vermedin. Takvim'de Hepsi'ne dokunursan yayınlananlara da puan verebilirsin."));}
+  else{const g={};p.forEach(it=>{const a=begeniGrup(it);(g[a]=g[a]||[]).push(it.begeni)});const l=el("div","bort");
+    Object.entries(g).map(([ad,v])=>[ad,v.reduce((x,y)=>x+y,0)/v.length,v.length]).sort((x,y)=>y[1]-x[1]||y[2]-x[2]).forEach(([ad,o,n])=>{const r=el("div","bs"),z=el("div","bz"),i=el("i");i.style.width=Math.max(o*10,2)+"%";z.append(i);
+      r.append(el("span","",ad),el("b","",o.toFixed(1).replace(".",",")+" / 10 · "+n+" içerik"),z);l.append(r)});box.append(l)}
+  const nt=(begeniDoc&&Array.isArray(begeniDoc.notlar))?begeniDoc.notlar:[],son=(begeniDoc&&begeniDoc.sonIslenen)||"",yeni=p.filter(it=>String(it.begeniT||"")>son).length;
+  if(yeni)box.append(el("p","kucuk","Claude'un henüz okumadığı "+yeni+" puan var."));
+  if(!nt.length){if(p.length&&!yeni)box.append(el("div","kucuk","Claude henüz bir not çıkarmadı."));return}
+  const ul=el("ul","bnot"),AD={seviyor:"Seviyorsun",sevmiyor:"Sevmiyorsun",izlenim:"İlk izlenim"};
+  nt.forEach((x,i)=>{const li=el("li"),s=el("button","more","Yanlış, sil");li.append(el("b","",AD[x.tip]||"Not"),el("span","",x.metin||""));s.type="button";let arm=0;
+    s.onclick=async()=>{if(!arm){arm=1;s.textContent="Emin misin? Tekrar dokun";setTimeout(()=>{arm=0;s.textContent="Yanlış, sil"},5000);return}s.disabled=true;
+      try{const y=nt.filter((_,j)=>j!==i),sl=((begeniDoc.silinen)||[]).concat([x.metin||""]).slice(-40);await db.collection("ayarlar").doc("begeni").update({notlar:y,silinen:sl,guncelleme:nowIso()});begeniDoc=Object.assign({},begeniDoc,{notlar:y,silinen:sl});begeniCiz()}
+      catch(e){s.disabled=false;s.textContent="Silinemedi, tekrar dene"}};
+    li.append(s);ul.append(li)});box.append(ul)}
 function card(it){
   const [k,kname,ksub]=kindOf(it);
   const c=el("article","post t-"+k);
@@ -315,7 +390,7 @@ function card(it){
   }
   if(it.durum==="yayinlandi"&&typeof it.link==="string"&&it.link.startsWith("https://")){const a=el("a","golink","Instagram'da gör ↗");a.href=it.link;a.target="_blank";a.rel="noopener";tx.append(a)}
   if((it.gecmis||[]).length){const h=it.gecmis[it.gecmis.length-1];const d=new Date(h.t);if(!isNaN(d))tx.append(el("div","hist","Son işlem: "+pad(d.getDate())+"."+pad(d.getMonth()+1)+" "+pad(d.getHours())+":"+pad(d.getMinutes())))}
-  body.append(tx);c.append(body);
+  body.append(tx);c.append(body,puanCubugu(it));
   return c;
 }
 function render(){
@@ -326,7 +401,7 @@ function render(){
   $("cPub").textContent=list.filter(p=>p.durum==="yayinlandi").length;
   if(filter==="wait")list=list.filter(p=>p.durum==="bekliyor"||p.durum==="revize");
   if(filter==="next")list=list.filter(p=>p.tarih>=today);
-  const box=$("list");box.textContent="";
+  const box=$("list");box.textContent="";PUAN_EL.clear();
   if(!list.length){box.append(el("div","empty",filter==="wait"?"Onay bekleyen içerik yok. Yenileri çalışma pencerelerinde gelir.":"Gösterilecek içerik yok."));return}
   const groups={};list.forEach(p=>{(groups[p.tarih]=groups[p.tarih]||[]).push(p)});
   Object.keys(groups).forEach(d=>{
@@ -382,10 +457,10 @@ async function ayarKaydet(){const m=$("cfgMsg");if(!db){m.textContent="Kaydedile
   catch(e){m.textContent="Kaydedilemedi: "+((e&&(e.message||e.code))||"hata");return false}finally{b.disabled=false}}
 $("cfgSave").onclick=ayarKaydet;
 // ===== Sekmeler =====
-let seriler=[],sample=null,sistemDoc=null;
+let seriler=[],sample=null,sistemDoc=null,begeniDoc=null,sonImza="";
 const TABS=[["tTakvim","vTakvim"],["tReels","vReels"],["tGonderi","vGonderi"],["tStory","vStory"],["tPerf","vPerf"],["tAyar","vAyar"]];
 function showTab(id){if(id!=="tAyar"&&!$("vAyar").hidden&&ayarKirli)ayarKaydet();TABS.forEach(([t,v])=>{const on=t===id;$(t).setAttribute("aria-selected",String(on));$(v).hidden=!on});
-  if(id==="tAyar"){renderWin();renderRules()}
+  if(id==="tAyar"){renderWin();renderRules();begeniCiz()}
   if(id==="tPerf"&&!perf)perfYukle();
   try{localStorage.setItem("nbtTab",id)}catch(e){}}
 TABS.forEach(([t])=>{$(t).onclick=()=>showTab(t)});
@@ -576,14 +651,17 @@ use("mcp").then(m=>{mcp=m});use("sample").then(sm=>{sample=sm;document.querySele
 use("db").then(d=>{
   db=d;
   if(!d){clearTimeout(timer);$("fresh").textContent="Takvime erişilemedi (oturum açık değil).";return}
-  d.collection("ayarlar").onSnapshot(snap=>{const docs=snap&&snap.docs?snap.docs:[];const sy=docs.find(x=>x.id==="sistem");if(sy){const v=typeof sy.data==="function"?sy.data():sy.data;if(v&&!ayarKirli){const p=penNorm(v.pencereler);if(p)pens=p;genelNot=v.not||"";baslangic=v.baslangic||"";senkron=v.senkron||""}sistemDoc=v}const kr=docs.find(x=>x.id==="kurallar");if(kr){const v=typeof kr.data==="function"?kr.data():kr.data;rules=(v&&v.liste)||[]}if(!$("vAyar").hidden){if(!ayarKirli)renderWin();renderRules()}},()=>{});
+  d.collection("ayarlar").onSnapshot(snap=>{const docs=snap&&snap.docs?snap.docs:[];const sy=docs.find(x=>x.id==="sistem");if(sy){const v=typeof sy.data==="function"?sy.data():sy.data;if(v&&!ayarKirli){const p=penNorm(v.pencereler);if(p)pens=p;genelNot=v.not||"";baslangic=v.baslangic||"";senkron=v.senkron||""}sistemDoc=v}const kr=docs.find(x=>x.id==="kurallar");if(kr){const v=typeof kr.data==="function"?kr.data():kr.data;rules=(v&&v.liste)||[]}const bg=docs.find(x=>x.id==="begeni");if(bg)begeniDoc=typeof bg.data==="function"?bg.data():bg.data;if(!$("vAyar").hidden){if(!ayarKirli)renderWin();renderRules();begeniCiz()}},()=>{});
   d.collection("seri").onSnapshot(snap=>{const docs=snap&&snap.docs?snap.docs:[];seriler=docs.map(x=>Object.assign({_id:x.id},typeof x.data==="function"?x.data():x.data));renderAllSeri()},()=>{});
   d.collection("icerik").onSnapshot(snap=>{
     clearTimeout(timer);
     const docs=snap&&snap.docs?snap.docs:[];
     items=docs.map(x=>Object.assign({_id:x.id},typeof x.data==="function"?x.data():x.data)).filter(x=>x&&x.tarih&&x.tur);
     const t=new Date();$("fresh").textContent="Güncel · "+pad(t.getHours())+":"+pad(t.getMinutes());
-    render();renderAllSeri();
+    // yalnız puan değiştiyse kartları yeniden çizme (video ve kaydırma yeri korunsun)
+    const imza=JSON.stringify(items.map(x=>{const y=Object.assign({},x);delete y.begeni;delete y.begeniT;return y}));
+    if(imza===sonImza)items.forEach(x=>{const f=PUAN_EL.get(x._id);if(f)f(x)});else{sonImza=imza;render();renderAllSeri()}
+    if(!$("vAyar").hidden)begeniCiz();
   },err=>{clearTimeout(timer);$("fresh").textContent="Takvim okunamadı: "+((err&&(err.message||err.code))||"hata")});
 });
 }

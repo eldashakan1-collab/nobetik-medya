@@ -71,3 +71,8 @@ Nasıl çalışır:
 - Kullanıcının notu: "Bu seriyi bitir yeni seri yap bunun yerine"
 - Uygulama: `seri/gunduz-0800` kapatıldı (aktif: false), videosu yayınlanmadı. Yerine aynı sıklıkta (ayda 1) "Kimse Görmeden" açıldı; ilk videosu 9 Ocak'ta.
 - Kural: Kullanıcı bir serinin bitmesini isterse o seri kapatılır ve yeni bölümü yapılmaz. Yerine aynı sıklıkta yeni bir seri açılır; boşalan gün yeni serinin ilk içeriğiyle doldurulur ve raporda söylenir.
+
+### 13. Beğeni çubuğu: kullanıcının zevki puanlardan öğrenilir
+- Tarih: 22 Aralık 2026 · Kullanıcı kararı: "Her gönderinin altına ne kadar beğendiğini gösteren bir çubuk olsun, ben ona göre Claude öğretsin beğendiklerimi"
+- Kural: Panelde her içeriğin altında 0–10 beğeni çubuğu var (`icerik.begeni`, `begeniT`). Yeni içerik üretmeden önce `ayarlar/begeni.notlar` okunur: her yeni içerikte en az iki "seviyor" özelliği kullanılır, "sevmiyor" özelliklerinden kaçınılır, yaklaşık her dört içerikten birinde yeni bir şey denenir. Bu dosyadaki kurallar, doğrulanmış iddialar, seri ve sıklık ayarları beğeni notlarından önce gelir.
+- 0–3 puan verilen ve onaylanmamış içerik otomatik onaylanmaz (kural 9'un istisnası); kullanıcıya bildirilir. Onaylanmış içerik puana bakılarak kendiliğinden değiştirilmez.

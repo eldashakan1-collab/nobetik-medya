@@ -87,3 +87,10 @@ Her yeni içeriğe başlamadan önce saati `TZ=Europe/Istanbul date` ile kontrol
 - Bul düğmesi kullanıcının kendi Claude hesabıyla öneri üretir (sample yeteneği); Claude'a ek iş düşmez.
 - Performans sekmesi Metricool `getAnalyticsDataByMetrics` ile okur (yalnızca okuma): takipçi, görüntülenme, erişim, profil ziyareti, içerik sayısı, etkileşim, günlük grafik ve içerik tablosu; önceki eşit dönemle karşılaştırma.
 - Çalışma sistemi ve Ayarlar sekmesi: CALISMA-SISTEMI.md (22 Aralık 2026).
+
+## Beğeni çubuğu ve öğrenme (22 Aralık 2026, kullanıcı kararı)
+- Panelde her kartın altında "Ne kadar beğendin?" çubuğu (0–10). Sayfa `icerik/<id>`'ye yalnızca `begeni` (sayı; silinince null) ve `begeniT` (ISO) yazar; durum, gecmis ve guncelleme değişmez.
+- `ayarlar/begeni`: {`sonIslenen` ISO, `notlar` [{`tip` "seviyor"|"sevmiyor"|"izlenim", `metin`, `kanit`, `t`}], `silinen` [metin], `guncelleme`}. Panelin Ayarlar > Beğenilerin bölümünde ortalamalar ve notlar görünür; kullanıcı yanlış notu silerse metni `silinen`'e girer ve bir daha yazılmaz.
+- Saatlik görev (adım A.4) yeni puanları okur, içeriğe bakıp notları günceller. Üretimde notlar kural 13'e göre kullanılır.
+- Belge "set" ile yeniden yazılırken `begeni` ve `begeniT` korunur (tarih taşıma). İçerik revize edilirse eski puan `gecmis`'e {olay:"puan", not:"x/10 (eski hâli)"} olarak geçer, iki alan null yapılır. tools/kayit.py `begeni`, `begeniT` parametrelerini alır.
+

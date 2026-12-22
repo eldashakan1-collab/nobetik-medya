@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-22T13:12:11Z",
+ "guncelleme": "2026-12-22T13:32:15Z",
  "liste": [
   {
    "baslik": "1. \"Gündüz/gece dengesi\" diye bir özellik YOK",
@@ -59,6 +59,11 @@
   {
    "baslik": "12. Biten serinin yerine yeni seri gelir",
    "metin": "Kullanıcı bir serinin bitmesini isterse o seri kapatılır ve yeni bölümü yapılmaz. Yerine aynı sıklıkta yeni bir seri açılır; boşalan gün yeni serinin ilk içeriğiyle doldurulur. Uygulama: Gündüz 08:00 kapandı, yerine Kimse Görmeden geldi (9 Ocak).",
+   "tarih": "22 Aralık 2026"
+  },
+  {
+   "baslik": "13. Beğeni çubuğu: zevkin puanlardan öğrenilir",
+   "metin": "Her içeriğin altındaki çubukla 0–10 puan verirsin. Claude yeni içerik hazırlamadan önce puanlarından çıkan notları okur: sevdiğin özellikleri kullanır, sevmediklerinden kaçınır, yaklaşık her dört içerikten birinde yeni bir şey dener. Kurallar, doğrulanmış iddialar ve seri ayarların puanlardan önce gelir. 0–3 puan verdiğin ve onaylamadığın içerik kendiliğinden yayına gitmez, sana sorulur.",
    "tarih": "22 Aralık 2026"
   }
  ]
