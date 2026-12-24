@@ -62,4 +62,9 @@ def h():
     kontur(im,yukle('mert-ifade2',1060,470,2120,rot=-5),13)
     q=Sprite('r7/e/telefon.png').katman(900,1640,.80,rot=14,yaw=-8); golge(im,q,0,20,24,.6); bas(im,q)
     yaz(im,'sa',540,262); yaz(im,'h1',540,385,1.0,-3); yaz(im,'h2',540,590,1.0,-3); return im
+def i():
+    im=isin('#3B82F6','#1E3A8A',cy=1150)
+    kontur(im,yukle('burak-ifade2',1000,470,2110,rot=-4),13)
+    q=Sprite('r4/yazi/not0.png').katman(820,1640,1.15,rot=-10,yaw=8); golge(im,q,0,20,24,.6); bas(im,q)
+    yaz(im,'se',540,262); yaz(im,'i1',540,385,1.0,-3); yaz(im,'i2',540,590,1.0,-3); return im
 if __name__=='__main__': cv2.imwrite(sys.argv[2],globals()[sys.argv[1]](),[1,93])

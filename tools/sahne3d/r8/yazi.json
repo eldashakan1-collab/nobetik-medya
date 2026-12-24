@@ -1,0 +1,174 @@
+[
+{
+"ad": "seri",
+"balon": [
+"Vardiya Devri"
+],
+"renk": "#FFFFFF",
+"zemin": "#1E3A8A",
+"kuyruk": "yok",
+"en": 260,
+"isik": 0.25,
+"egim": [
+-4,
+0,
+0
+]
+},
+{
+"ad": "h1",
+"satir": [
+[
+"Orderda yazmıyor ama…",
+1.0,
+"#FFFFFF",
+"#1E3A8A"
+]
+],
+"en": 960,
+"isik": 0.3
+},
+{
+"ad": "h2",
+"satir": [
+[
+"sana bırakıyorum.",
+1.0,
+"#FBBF24",
+"#8A3B00"
+]
+],
+"en": 900,
+"kal": 0.16,
+"isik": 0.3
+},
+{
+"ad": "b1",
+"balon": [
+"Devirde bir şey",
+"var mı?"
+],
+"renk": "#1E3A8A",
+"kuyruk": "sag",
+"en": 560
+},
+{
+"ad": "b2",
+"balon": [
+"Hepsi orderda."
+],
+"renk": "#141F45",
+"kuyruk": "sol",
+"en": 520
+},
+{
+"ad": "b3",
+"balon": [
+"Şşş…"
+],
+"renk": "#141F45",
+"kuyruk": "sol",
+"en": 300
+},
+{
+"ad": "not0",
+"balon": [
+"Devir notu"
+],
+"renk": "#3A2A00",
+"zemin": "#FDE68A",
+"kuyruk": "yok",
+"en": 360,
+"isik": 0.2,
+"egim": [
+-8,
+6,
+4
+]
+},
+{
+"ad": "not1",
+"balon": [
+"Devir notu:",
+"Sakin görünüyorum ama…",
+"sen gelince",
+"rahatladım. –Burak"
+],
+"renk": "#3A2A00",
+"zemin": "#FDE68A",
+"kuyruk": "yok",
+"en": 860,
+"isik": 0.2,
+"egim": [
+-6,
+4,
+-2
+]
+},
+{
+"ad": "not2",
+"balon": [
+"Orderda yazmıyor ama…"
+],
+"renk": "#3A2A00",
+"zemin": "#FDE68A",
+"kuyruk": "yok",
+"en": 620,
+"isik": 0.2,
+"egim": [
+-8,
+-5,
+3
+]
+},
+{
+"ad": "b4",
+"balon": [
+"Burak…"
+],
+"renk": "#1E3A8A",
+"kuyruk": "sag",
+"en": 360
+},
+{
+"ad": "k1",
+"satir": [
+[
+"Nöbeti devralırken",
+0.86,
+"#FFFFFF",
+"#1E3A8A"
+],
+[
+"seni en çok",
+0.96,
+"#FBBF24",
+"#8A3B00"
+],
+[
+"ne rahatlatır?",
+1.0,
+"#FBBF24",
+"#8A3B00"
+]
+],
+"en": 980,
+"isik": 0.3
+},
+{
+"ad": "k2",
+"balon": [
+"Cevabını yoruma yaz"
+],
+"renk": "#FFFFFF",
+"zemin": "#1E3A8A",
+"kuyruk": "yok",
+"en": 600,
+"isik": 0.25,
+"egim": [
+-4,
+0,
+0
+]
+}
+]
