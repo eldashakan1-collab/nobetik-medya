@@ -21,6 +21,7 @@ Blender dosyaları `/home/claude/bl/bin/python` ile, film ve ses dosyaları norm
 - Hazır görseller: `p1` `p2` `p3` mekânlar, `e1` `e2` eşyalar (saydam). Hepsi .webp; `oku('x.png')` .png yoksa .webp dosyasını açar, yani film dosyalarında adlar .png kalır.
 - `r1` Yılbaşı gönüllüsü, `r2` Bakıvermek, `r3` Tek seferde: tam örnekler (plan.py zamanlar, film.py, ses.py, yazi.json, yazi/). Yeni film en yakın örnek `r4`, `r5`… olarak kopyalanıp yazılır; klasörler yan yana kalmalı (`../p2/`, `../e2/`, `../ses/h/`).
 - `r9.py` 9 Ocak Kimse Görmeden videosunun 3D yazıları (`json` listeyi yazar, `yerles` tam kareye oturtur); o videonun filmi `reels/kaynak/kimse-gormeden-1/`.
+- `st/story.py` Reels kapağından Story duyuru karesi üretir (kapak karesi + "Cumartesi 10:00, Reels’te" etiketi + küçük logo).
 - `ses/h/` bitmiş replikler (wav), `ses/kes.py` ElevenLabs kaydını cümlelere böler.
 
 ## Sıra
