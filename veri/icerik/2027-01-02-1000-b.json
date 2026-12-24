@@ -1,0 +1,45 @@
+{
+ "aciklama": "Ocak listesini astım. 3 saniye sürdü. ⏱️\n\n“Hocam, değişelim mi?” Sonra bir kişi daha. Sonra iki kişi daha. Dört değişim isteği, iki değişim… ve liste aynı kaldı. 😅\n\nBunu listeyi asar asmaz kapıda biten nöbet arkadaşına gönder. 💙\nSenin listende ilk soru kaç saniyede geldi? Yoruma yaz. 👇\n\nSorumlunun Masası 🗂️\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#sorumluhemşire #hemşire #nöbetlistesi #hemşirelik #nöbet",
+ "ai": true,
+ "baslik": "Sorumlunun Masası: Listeyi astım, 3 saniye sürdü",
+ "begeni": null,
+ "begeniT": null,
+ "durum": "onaylandi",
+ "gecmis": [
+  {
+   "olay": "üretildi",
+   "not": "Panel isteği (1 aylık). 3D, 19,6 sn, ElevenLabs 128 kredi.",
+   "t": "2026-12-24T16:21:00Z"
+  },
+  {
+   "olay": "sıraya alındı",
+   "not": "",
+   "t": "2026-12-24T16:21:00Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T16:21:00Z",
+ "medya": [
+  {
+   "alt": "3D animasyon: Sorumlu hemşire Ocak listesini asar. Üç saniye sonra Mert gelir: “Hocam, değişelim mi?” Ardından Zeynep, Ela ve Burak da gelir. Mert Zeynep’le, Ela Burak’la değişir; liste aynı kalır.",
+   "id": "8ec3b766310036a0e26e05eb159e7af7",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/sorumlunun-masasi-2-3d.mp4",
+   "tip": "video"
+  }
+ ],
+ "metricool": [
+  {
+   "uuid": "-5694715735485100519"
+  }
+ ],
+ "not": "",
+ "saat": "10:00",
+ "seri": "sorumlunun-masasi",
+ "tarih": "2027-01-02",
+ "tur": "REEL",
+ "sabit": true,
+ "kapak": {
+  "id": "020d666240b21e250ba957a10c706bcc",
+  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2027-01-02-listeyi-astim.jpg",
+  "alt": "Listeyi astım. 3 saniye sürdü!"
+ }
+}
