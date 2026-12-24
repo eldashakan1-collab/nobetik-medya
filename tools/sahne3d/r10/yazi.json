@@ -1,0 +1,13 @@
+[{"ad":"seri","balon":["Kimse Görmeden"],"renk":"#FFFFFF","zemin":"#1E3A8A","kuyruk":"yok","en":300,"isik":0.25,"egim":[-4,0,0]},
+{"ad":"h1","satir":[["Herkese çay getiren",0.9,"#FFFFFF","#1E3A8A"]],"en":940,"isik":0.3},
+{"ad":"h2","satir":[["BURAK'IN ÇAYI?",1.0,"#FBBF24","#8A3B00"]],"en":940,"kal":0.16,"isik":0.3},
+{"ad":"y1","satir":[["Herkes bilir:",1.0,"#FBBF24","#8A3B00"]],"en":640,"isik":0.3},
+{"ad":"y2","satir":[["Kimse görmez:",1.0,"#BFDBFE","#1E3A8A"]],"en":660,"isik":0.3},
+{"ad":"s1","balon":["Sağ ol Burak!"],"renk":"#7A1633","kuyruk":"sag","en":440},
+{"ad":"s2","balon":["Sağ ol Burak!"],"renk":"#0C4A45","kuyruk":"sol","en":440},
+{"ad":"s3","balon":["Sağ ol Burak!"],"renk":"#1E3A8A","kuyruk":"sag","en":440},
+{"ad":"soguk","balon":["Onun çayı hep soğur."],"renk":"#FFFFFF","zemin":"#1E3A8A","kuyruk":"yok","en":620,"isik":0.25},
+{"ad":"not","balon":["Sıra sende. –Ela"],"renk":"#3A2A00","zemin":"#FDE68A","kuyruk":"yok","en":520,"isik":0.2,"egim":[-8,6,4]},
+{"ad":"gordu","satir":[["Bu gece",0.9,"#FFFFFF","#1E3A8A"],["biri gördü.",1.0,"#BFDBFE","#1E3A8A"]],"en":760,"isik":0.3},
+{"ad":"k1","satir":[["Bu gece sen",0.86,"#FFFFFF","#1E3A8A"],["kime çay",0.96,"#FBBF24","#8A3B00"],["götürürsün?",1.0,"#FBBF24","#8A3B00"]],"en":900,"isik":0.3},
+{"ad":"k2","balon":["Onu yorumda etiketle"],"renk":"#FFFFFF","zemin":"#1E3A8A","kuyruk":"yok","en":600,"isik":0.25,"egim":[-4,0,0]}]
