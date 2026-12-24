@@ -77,6 +77,7 @@ h1{margin:0;font-size:clamp(14px,calc((100vw - 162px)/10.1),44px);white-space:no
 .ozet{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin:0 0 18px}
 .ozet-satir{display:flex;justify-content:space-between;gap:16px;padding:4px 0}
 .ozet-satir b{font-weight:800;font-variant-numeric:tabular-nums}
+.ozet .yenile{width:100%;margin-top:12px}.yen-msg{font-size:14px;line-height:1.45;margin-top:10px;overflow-wrap:anywhere}
 .ozet-ana{font-weight:800;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
 .chip{font-weight:700;font-size:15px;border:1px solid transparent;background:color-mix(in srgb,#3b82f6 22%,transparent);color:light-dark(#1D4ED8,#bfd4ff);border-radius:999px;padding:10px 17px;min-height:46px;cursor:pointer}
@@ -538,7 +539,7 @@ function renderIc(){
   $("fSira").setAttribute("aria-pressed",String(!payGor));$("fPay").setAttribute("aria-pressed",String(payGor));
   if(payGor){if(paylasilan.length)diz(paylasilan);else box.append(el("div","empty","Henüz paylaşılan içerik yok."));return}
   const plan=seriler.length?planHesapla(seriler,items,today,30):{tasima:[],bos:[]};
-  if(plan.tasima.length){nt.hidden=false;nt.textContent="Akış değişti: "+plan.tasima.length+" içerik yeni gününe taşınacak ("+plan.tasima.slice(0,4).map(t=>gunAy(t.eski.slice(0,10))+" → "+gunAy(t.tarih)).join(", ")+(plan.tasima.length>4?"…":"")+"). En geç bir saat içinde kendiliğinden olur."}
+  if(plan.tasima.length){nt.hidden=false;nt.textContent="Akış değişti: "+plan.tasima.length+" içerik yeni gününe taşınacak ("+plan.tasima.slice(0,4).map(t=>gunAy(t.eski.slice(0,10))+" → "+gunAy(t.tarih)).join(", ")+(plan.tasima.length>4?"…":"")+"). Akış bölümündeki düğmeyle hemen yenileyebilirsin; basmazsan en geç bir saat içinde kendiliğinden olur."}
   list=list.concat(plan.bos.map(b=>Object.assign({hazirlanacak:true,_id:"bos-"+b.tarih+b.saat+b.seri},b))).sort((a,b)=>(a.tarih+a.saat).localeCompare(b.tarih+b.saat));
   if(!list.length)box.append(el("div","empty","Sırada içerik yok. Yenileri çalışma saatlerinde gelir."));
   diz(list);
@@ -564,10 +565,49 @@ function ozetCiz(){
   const top=a=>seriler.filter(s=>s.akis===a).reduce((t,s)=>t+hf(s),0),r=top("reels"),g=top("gonderi"),y=top("story");
   const ara=x=>{const a=Math.floor(x+1e-9),b=Math.ceil(x-1e-9);return a===b?String(a):a+"–"+b};
   document.querySelectorAll("[data-ozet]").forEach(o=>{o.textContent="";
-    [["Haftalık ortalama gönderi",(r+g+y).toLocaleString("tr-TR",{maximumFractionDigits:1})],["Reels (haftalık)",ara(r)],["Gönderi (haftalık)",ara(g)],["Story (haftalık)",ara(y)]].forEach(([ad,v],i)=>{const s=el("div","ozet-satir"+(i?"":" ozet-ana"));s.append(el("span","",ad),el("b","",v));o.append(s)})})}
+    [["Haftalık ortalama gönderi",(r+g+y).toLocaleString("tr-TR",{maximumFractionDigits:1})],["Reels (haftalık)",ara(r)],["Gönderi (haftalık)",ara(g)],["Story (haftalık)",ara(y)]].forEach(([ad,v],i)=>{const s=el("div","ozet-satir"+(i?"":" ozet-ana"));s.append(el("span","",ad),el("b","",v));o.append(s)});
+    const b=dug("btn yenile",yenile.is?"Yenileniyor…":"Paylaşım tarihlerini yenile",()=>takvimYenile());b.disabled=!!yenile.is;const m=el("div","yen-msg",yenile.msg);m.setAttribute("role","status");m.hidden=!yenile.msg;o.append(b,m)})}
+
+// ===== Takvimi hemen yenile (düğme ve seri/sıklık değişince kendiliğinden) =====
+const yenile={is:false,tekrar:false,z:null,msg:""};
+function yenileSonra(){clearTimeout(yenile.z);yenile.msg="Değişiklik alındı, tarihler yenilenecek…";ozetCiz();yenile.z=setTimeout(takvimYenile,2500)}
+async function kuyruk(){
+  const d=new Date();d.setDate(d.getDate()+200);
+  const r=await mcp.callTool(SERVER,"getScheduledPosts",{brandId:BRAND,fromDate:iso(new Date())+"T00:00:00+03:00",toDate:iso(d)+"T23:59:59+03:00",timezone:TZ,extendedRange:true});
+  const l=payloadData(r);if((r&&r.isError)||!Array.isArray(l))throw{message:"Metricool sırası okunamadı"};return l}
+async function tasi(it,t,sira){
+  const yeni=Object.assign({},it,{tarih:t.tarih,saat:t.saat}),mt=it.metricool||[];
+  if(mt.length){
+    const bul=mt.map(x=>sira.find(p=>String(p.uuid)===String(x.uuid)));
+    if(bul.some(p=>!p))throw{message:"Metricool kaydı bulunamadı"};
+    for(let i=0;i<bul.length;i++){const {info}=infoFor(yeni,it.tur==="STORY"?i:0,it.durum==="revize");
+      const r=await mcp.callTool(SERVER,"updateScheduledPost",{id:String(bul[i].id),uuid:String(bul[i].uuid),blogId:BRAND,info:JSON.stringify(info)});
+      if(r&&r.isError)throw{message:"Metricool tarihi değiştirmedi"}}
+  }
+  const h=(it.gecmis||[]).slice(-20);h.push({t:nowIso(),olay:"takvim yeniden dizildi",not:it.tarih+" "+it.saat});
+  await db.collection("icerik").doc(it._id).update({tarih:t.tarih,saat:t.saat,gecmis:h,guncelleme:nowIso()});
+  const y=items.find(x=>x._id===it._id);if(y)Object.assign(y,{tarih:t.tarih,saat:t.saat,gecmis:h})}
+async function takvimYenile(){
+  clearTimeout(yenile.z);if(yenile.is){yenile.tekrar=true;return}
+  if(!db||!seriler.length){yenile.msg="Panel verileri henüz gelmedi; biraz sonra yeniden dene.";ozetCiz();return}
+  yenile.is=true;yenile.msg="Paylaşım tarihleri yenileniyor…";ozetCiz();
+  let ok=0,hata="",kalan=0;
+  try{
+    const T=planHesapla(seriler,items,iso(new Date()),30).tasima;let sira=[];
+    if(T.some(t=>{const it=items.find(x=>x._id===t.id);return it&&(it.metricool||[]).length})){if(!mcp)throw{message:"Metricool bağlantısı yok"};sira=await kuyruk()}
+    for(const t of T){const it=items.find(x=>x._id===t.id);if(!it)continue;
+      try{await tasi(it,t,sira);ok++;yenile.msg=ok+"/"+T.length+" içerik taşındı…";ozetCiz()}catch(e){kalan++;hata=errText(e)}}
+  }catch(e){hata=errText(e)}
+  const bos=planHesapla(seriler,items,iso(new Date()),30).bos,p=sonrakiPencere(),ilk=[];
+  bos.forEach(b=>{if(!ilk.some(x=>x.seri===b.seri))ilk.push(b)});
+  yenile.is=false;
+  yenile.msg=(hata?(kalan?kalan+" içerik taşınamadı":"Yenilenemedi")+": "+hata+". Saat başı otomatik yeniden denenecek. ":"")+(ok?ok+" içerik yeni gününe alındı. ":hata?"":"Hazır içeriklerin tarihleri güncel. ")
+    +(bos.length?"30 günde hazırlanacak "+bos.length+" yer var; serilerin ilk boş günü: "+ilk.slice(0,4).map(b=>b.baslik+" "+gunAy(b.tarih)).join(", ")+(ilk.length>4?"…":"")+"."+(p?" Üretim: "+p+".":""):"");
+  ozetCiz();render();
+  if(yenile.tekrar){yenile.tekrar=false;yenileSonra()}}
 async function ritimEsitle(){if(!db)return;const m={};seriler.forEach(s=>{m[s._id]=s.aktif===false?"0":String(s.haftalik||"1")});
   try{await db.collection("ayarlar").doc("ritim").set({seriler:m,guncelleme:nowIso()})}catch(e){}}
-async function seriYaz(id,veri,msg){try{await db.collection("seri").doc(id).update(Object.assign({},veri,{guncelleme:nowIso()}));if(msg)msg.textContent="Kaydedildi.";const s=seriler.find(x=>x._id===id);if(s)Object.assign(s,veri);await ritimEsitle();return true}catch(e){if(msg)msg.textContent="Kaydedilemedi: "+errText(e);return false}}
+async function seriYaz(id,veri,msg){try{await db.collection("seri").doc(id).update(Object.assign({},veri,{guncelleme:nowIso()}));if(msg)msg.textContent="Kaydedildi.";const s=seriler.find(x=>x._id===id);if(s)Object.assign(s,veri);await ritimEsitle();if("haftalik" in veri||"aktif" in veri)yenileSonra();return true}catch(e){if(msg)msg.textContent="Kaydedilemedi: "+errText(e);return false}}
 const boyla=ta=>{ta.style.height="auto";ta.style.height=Math.min(ta.scrollHeight+4,560)+"px"};
 const dk=t=>{const[h,m]=String(t||"0:0").split(":").map(Number);return h*60+m};
 function sonrakiPencere(){const n=new Date(),g0=(n.getDay()+6)%7,d0=n.getHours()*60+n.getMinutes();let en=null;
@@ -637,7 +677,7 @@ function seriFormu(akis){
   f.onsubmit=async e=>{e.preventDefault();const b=al.baslik.value.trim();if(!b){mm.textContent="Önce seri adını yaz.";return}if(!db){mm.textContent="Takvime erişilemiyor.";return}
     ek.disabled=true;const id=akis+"-"+Date.now().toString(36);
     const v={baslik:b,aciklama:al.aciklama.value.trim(),akis,tur:al.tur?al.tur.value:"",haftalik:sk.value,aktif:true,durum:"yeni",kaynak:"kullanici",claude_notu:"",olusturma:nowIso(),guncelleme:nowIso()};
-    try{await db.collection("seri").doc(id).set(v);if(!seriler.some(x=>x._id===id))seriler.push(Object.assign({_id:id},v));await ritimEsitle();al.baslik.value="";al.aciklama.value="";al.aciklama.style.height="";BUL_DURUM.delete("yeni-"+akis);const p=sonrakiPencere();mm.textContent="Eklendi. Claude sıradaki çalışmada"+(p?" ("+p+")":"")+" seriye çevirir.";renderSeri(akis)}
+    try{await db.collection("seri").doc(id).set(v);if(!seriler.some(x=>x._id===id))seriler.push(Object.assign({_id:id},v));await ritimEsitle();yenileSonra();al.baslik.value="";al.aciklama.value="";al.aciklama.style.height="";BUL_DURUM.delete("yeni-"+akis);const p=sonrakiPencere();mm.textContent="Eklendi. Claude sıradaki çalışmada"+(p?" ("+p+")":"")+" seriye çevirir.";renderSeri(akis)}
     catch(err){mm.textContent="Eklenemedi: "+errText(err)}finally{ek.disabled=false}};
   FORM[akis]=al;return f}
 ["reels","gonderi","story"].forEach(a=>document.querySelector("[data-form="+a+"]").append(seriFormu(a)));
@@ -669,8 +709,8 @@ function seriKart(akis,s){
   const kalan=say(["bekliyor","revize","onaylandi"]);let silTm=null;const silGeri=()=>{clearTimeout(silTm);silTm=null;sil.classList.remove("on");silMsg.textContent=""};
   sil.onclick=async()=>{if(!silTm){sil.classList.add("on");silMsg.textContent="Silmek için çöp kutusuna tekrar dokun. Geri alınamaz."+(kalan?" Takvimdeki "+kalan+" içeriği yerinde kalır.":"");silTm=setTimeout(silGeri,5000);return}
     silGeri();sil.disabled=true;silMsg.textContent="Siliniyor…";
-    try{await db.collection("seri").doc(s._id).delete();seriler=seriler.filter(x=>x._id!==s._id);await ritimEsitle();bildir("Seri silindi");renderSeri(akis)}catch(e){silMsg.textContent="Silinemedi: "+errText(e);sil.disabled=false}};
-  const sk=secici(SIKLIK,String(s.haftalik||"1"),"Ne sıklıkla?");sk.onchange=async()=>{msg.textContent="Kaydediliyor…";s.haftalik=sk.value;ozetCiz();if(await seriYaz(s._id,{haftalik:sk.value},msg)){bildir("Kaydedildi, takvim yeniden dizilecek");render();renderSeri(akis)}};
+    try{await db.collection("seri").doc(s._id).delete();seriler=seriler.filter(x=>x._id!==s._id);await ritimEsitle();yenileSonra();bildir("Seri silindi");renderSeri(akis)}catch(e){silMsg.textContent="Silinemedi: "+errText(e);sil.disabled=false}};
+  const sk=secici(SIKLIK,String(s.haftalik||"1"),"Ne sıklıkla?");sk.onchange=async()=>{msg.textContent="Kaydediliyor…";s.haftalik=sk.value;ozetCiz();if(await seriYaz(s._id,{haftalik:sk.value},msg)){bildir("Kaydedildi, tarihler yenileniyor");render();renderSeri(akis)}};
   act.append(dug("btn mavi","Düzenle",ed),tg,sk,msg);c.append(act);return c}
 const renderAllSeri=()=>["reels","gonderi","story"].forEach(renderSeri);
 
