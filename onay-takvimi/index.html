@@ -277,6 +277,9 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
 .ayar-kutu .ayar-iki label,.ayar-iki .mbas{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--mute)}.ayar-iki input{-webkit-appearance:none;appearance:none;border:1px solid var(--line);border-radius:12px;background:var(--bg);width:100%;height:44px;min-height:44px;padding:4px 10px;font-size:16px;font-weight:500;color:var(--ink);text-align:left}.ayar-iki input::-webkit-date-and-time-value{text-align:left}
 .ayar-sag{display:grid;grid-template-rows:auto 1fr auto;gap:5px}.maskot-on{border:1px solid var(--line);border-radius:14px;padding:8px;min-height:180px;width:100%;cursor:pointer;color:var(--mute);font-weight:700;font-size:14px;display:grid;place-items:center;background:repeating-conic-gradient(#0000 0 25%,#8883 0 50%) 0 0/16px 16px}.maskot-on img{max-width:100%;max-height:176px;object-fit:contain;display:block}
 .mdug{display:flex;gap:6px;flex-wrap:wrap}.mdug .btn{flex:1;padding:8px 6px;font-size:13px;min-height:44px}.mdug .msg{flex-basis:100%}.mdug .msg:empty{display:none}
+/* firma alanları: kullanıcının firma panelindeki ölçüler (yazı 16px kalır ki iPhone dokununca yakınlaştırmasın; zoom ile küçülür) */
+.ayar-sol{gap:7px}.ayar-kutu .ayar-iki .ayar-sol label,.ayar-kutu .ayar-iki .mbas{font-size:12px;font-weight:600;line-height:1.25;gap:3px}.ayar-kutu .ayar-iki .ayar-sol input{zoom:.8;font:500 16px/1.2 Inter,sans-serif;letter-spacing:-.01em;height:34px;min-height:0;padding:3px 9px;border-radius:11px;min-width:0;box-sizing:border-box}
+.ayar-sag{gap:3px}.maskot-on{min-height:0;padding:4px}.maskot-on img{max-height:212px}
 .ayar-dug{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0}.ayar-dug .chip{padding:6px 4px;font-size:14px;line-height:1.2;border-radius:14px;min-height:54px}
 .ayar-bolum{display:grid;gap:12px}
 </style>
@@ -286,6 +289,8 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
     <div class="ayar-sol">
       <label>Firma adı<input type="text" id="cfgFirma" maxlength="60" autocomplete="organization"></label>
       <label>Telefon numarası<input type="tel" id="cfgTel" maxlength="20" inputmode="tel" autocomplete="tel"></label>
+      <label>Instagram adresi<input type="text" id="cfgInsta" maxlength="60" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+      <label>Web sitesi<input type="text" id="cfgWeb" maxlength="100" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
       <label>Hizmet başlangıç tarihi<input type="date" id="cfgBas"></label>
     </div>
     <div class="ayar-sag"><span class="mbas">Maskot</span><button class="maskot-on" id="mUst" type="button" aria-label="Maskot: değiştir ya da kaldır" aria-expanded="false"><img id="mUstImg" alt="" hidden><span id="mUstYok">+ Maskot</span></button>
@@ -675,7 +680,7 @@ const ESKI_ANAHTAR={pazartesi:"Pazartesi",sali:"Salı",carsamba:"Çarşamba",per
 const DEFPEN=[{gun:"Cuma",bas:"04:00",bit:"05:00",kural:""},{gun:"Cumartesi",bas:"02:00",bit:"06:00",kural:""},{gun:"Pazar",bas:"02:00",bit:"07:00",kural:""}];
 function penNorm(p){if(Array.isArray(p))return p.filter(x=>x&&x.gun).map(x=>({gun:x.gun,bas:x.bas||"02:00",bit:x.bit||"04:00",kural:x.kural||""}));
   if(p&&typeof p==="object")return Object.keys(p).filter(k=>ESKI_ANAHTAR[k]).map(k=>({gun:ESKI_ANAHTAR[k],bas:p[k].bas||"02:00",bit:p[k].bit||"04:00",kural:p[k].kural||""}));return null}
-let firma="Nöbetik",telefon="",acikBolum="renk";
+let firma="Nöbetik",insta="@nobetik",web="nobetik.com",telefon="",acikBolum="renk";
 let pens=JSON.parse(JSON.stringify(DEFPEN)),genelNot="",baslangic="",senkron="",rules=[],ayarKirli=false,begeniDoc=null;
 const cfgMsg=(t,kotu)=>{const m=$("cfgMsg");m.textContent=t;m.classList.toggle("kotu",!!kotu)};
 let ayarSurum=0,ayarTm=null,ayarIs=null;
@@ -694,8 +699,9 @@ function renderWin(){const box=$("cfgWin");box.textContent="";
     r.append(g,b1,b2,sil);blk.append(r,kr);box.append(blk)});
   const ek=dug("btn mavi","+ Gün ekle",()=>{pens.push({gun:GUN_AD.find(x=>!pens.some(p=>p.gun===x))||"Cumartesi",bas:"02:00",bit:"04:00",kural:""});kirli();renderWin()});ek.style.justifySelf="start";box.append(ek);
   $("cfgSenk").textContent=senkron?"Son eşitleme: "+senkron:"";
-  if(!ayarKirli){$("cfgNot").value=genelNot;$("cfgBas").value=baslangic;$("cfgFirma").value=firma;$("cfgTel").value=telefon}}
-const firmaYaz=()=>{$("firmaAd").textContent=(firma?firma+" · ":"")+"@nobetik"};
+  if(!ayarKirli){$("cfgNot").value=genelNot;$("cfgBas").value=baslangic;$("cfgFirma").value=firma;$("cfgTel").value=telefon;$("cfgInsta").value=insta;$("cfgWeb").value=web}}
+const instaDuz=v=>{const k=String(v||"").trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i,"").replace(/^@+/,"").replace(/[\/?#].*$/,"").trim();return k?"@"+k:""};
+const firmaYaz=()=>{$("firmaAd").textContent=[firma,insta].filter(Boolean).join(" · ")};
 function bolumAc(a){acikBolum=a;document.querySelectorAll("[data-bolum]").forEach(b=>{const v=b.dataset.bolum===a;b.setAttribute("aria-expanded",String(v));$("ab-"+b.dataset.bolum).hidden=!v})}
 document.querySelectorAll("[data-bolum]").forEach(b=>b.onclick=()=>bolumAc(acikBolum===b.dataset.bolum?"":b.dataset.bolum));bolumAc(acikBolum);
 function cakisma(){for(let i=0;i<pens.length;i++){const a=pens[i];if(dk(a.bit)<=dk(a.bas)&&a.bit!=="00:00")return a.gun+" penceresinde bitiş, başlangıçtan sonra olmalı.";
@@ -703,14 +709,14 @@ function cakisma(){for(let i=0;i<pens.length;i++){const a=pens[i];if(dk(a.bit)<=
 async function ayarKaydet(){
   clearTimeout(ayarTm);if(ayarIs){await ayarIs;if(!ayarKirli)return true}
   if(!db){cfgMsg("Kaydedilemedi: bağlantı yok.",1);return false}const c=cakisma();if(c){cfgMsg("Kaydedilmedi: "+c,1);return false}
-  const v=ayarSurum,n=$("cfgNot").value.trim(),b=$("cfgBas").value||"",y=JSON.parse(JSON.stringify(pens)),fa=$("cfgFirma").value.trim(),te=$("cfgTel").value.trim(),hn=te.replace(/\D/g,"").length;if(te&&(hn<10||hn>15)){cfgMsg("Kaydedilmedi: telefon numarası eksik ya da hatalı.",1);return false}cfgMsg("Kaydediliyor…");
-  ayarIs=(async()=>{try{await db.collection("ayarlar").doc("sistem").update({pencereler:y,not:n,baslangic:b,firma:fa,telefon:te,guncelleme:nowIso()});genelNot=n;baslangic=b;firma=fa;telefon=te;firmaYaz();return true}
+  const v=ayarSurum,n=$("cfgNot").value.trim(),b=$("cfgBas").value||"",y=JSON.parse(JSON.stringify(pens)),fa=$("cfgFirma").value.trim(),te=$("cfgTel").value.trim(),ig=instaDuz($("cfgInsta").value),we=$("cfgWeb").value.trim().replace(/^https?:\/\//i,"").replace(/\/+$/,""),hn=te.replace(/\D/g,"").length;if(te&&(hn<10||hn>15)){cfgMsg("Kaydedilmedi: telefon numarası eksik ya da hatalı.",1);return false}cfgMsg("Kaydediliyor…");
+  ayarIs=(async()=>{try{await db.collection("ayarlar").doc("sistem").update({pencereler:y,not:n,baslangic:b,firma:fa,telefon:te,instagram:ig,web:we,guncelleme:nowIso()});genelNot=n;baslangic=b;firma=fa;telefon=te;insta=ig;web=we;firmaYaz();return true}
     catch(e){cfgMsg("Kaydedilemedi: "+errText(e),1);return false}})();
   const ok=await ayarIs;ayarIs=null;if(!ok)return false;
   if(v!==ayarSurum)return ayarKaydet(); // kaydederken yeni değişiklik geldiyse onu da yaz
   ayarKirli=false;const t=new Date();cfgMsg("Kaydedildi · "+pad(t.getHours())+":"+pad(t.getMinutes()));ozetCiz();renderAllSeri();return true}
 $("cfgKaydet").onclick=()=>{renkHemen();ayarKaydet()};
-["cfgNot","cfgBas","cfgFirma","cfgTel"].forEach(id=>$(id).addEventListener("input",kirli));
+["cfgNot","cfgBas","cfgFirma","cfgTel","cfgInsta","cfgWeb"].forEach(id=>$(id).addEventListener("input",kirli));
 function renderRules(){const box=$("cfgRules");box.textContent="";if(!rules.length){box.textContent="Henüz kural yok.";return}
   const ol=el("ol","kural-lst");
   rules.forEach((r,i)=>{const li=el("li"),d=el("details");d.append(el("summary","",r.baslik||r.metin||""));if(r.baslik&&r.metin)d.append(el("div","kural-metin",r.metin));
@@ -962,10 +968,10 @@ const TASLAK={rev:{}};
 const HOT=window.claude&&window.claude.hot;
 if(HOT&&HOT.snapshot)HOT.snapshot(()=>{const f={},rev={};Object.keys(FORM).forEach(a=>{const x=FORM[a];if(x.baslik.value||x.aciklama.value)f[a]=[x.baslik.value,x.aciklama.value]});
   document.querySelectorAll("#list .revbox.on textarea").forEach(t=>{if(t.value.trim())rev[t.id.slice(4)]=t.value});
-  return{gorunum,payGor,f,rev,ayar:ayarAcik(),kirli:ayarKirli?{pens,not:$("cfgNot").value,bas:$("cfgBas").value,fa:$("cfgFirma").value,te:$("cfgTel").value}:null,kural:$("yeniKural").value}});
+  return{gorunum,payGor,f,rev,ayar:ayarAcik(),kirli:ayarKirli?{pens,not:$("cfgNot").value,bas:$("cfgBas").value,fa:$("cfgFirma").value,te:$("cfgTel").value,ig:$("cfgInsta").value,we:$("cfgWeb").value}:null,kural:$("yeniKural").value}});
 function basla(d){d=d||{};payGor=!!d.payGor;if(payGor&&!perf)setTimeout(perfYukle,300);show(d.gorunum||location.hash.slice(1));
   Object.entries(d.f||{}).forEach(([a,[b,c]])=>{const x=FORM[a];if(x){x.baslik.value=b;x.aciklama.value=c;}});TASLAK.rev=d.rev||{};
-  if(d.kirli){pens=d.kirli.pens;$("cfgNot").value=d.kirli.not;$("cfgBas").value=d.kirli.bas;$("cfgFirma").value=d.kirli.fa||"";$("cfgTel").value=d.kirli.te||"";kirli()}if(d.kural)$("yeniKural").value=d.kural;if(d.ayar)ayarAc()}
+  if(d.kirli){pens=d.kirli.pens;$("cfgNot").value=d.kirli.not;$("cfgBas").value=d.kirli.bas;$("cfgFirma").value=d.kirli.fa||"";$("cfgTel").value=d.kirli.te||"";$("cfgInsta").value=d.kirli.ig||"";$("cfgWeb").value=d.kirli.we||"";kirli()}if(d.kural)$("yeniKural").value=d.kural;if(d.ayar)ayarAc()}
 ozetCiz();
 if(HOT&&HOT.ready)HOT.ready(basla);else basla((HOT&&HOT.data)||{});
 
@@ -980,7 +986,7 @@ use("db").then(d=>{
   if(!d){clearTimeout(timer);hata("Takvime erişilemedi (oturum açık değil).");return}
   d.collection("ayarlar").onSnapshot(snap=>{const b=belgeler(snap),sy=b.find(x=>x._id==="sistem"),kr=b.find(x=>x._id==="kurallar"),bg=b.find(x=>x._id==="begeni"),mk=b.find(x=>x._id==="marka");
     if(mk&&!markaKirli){const yeni=JSON.stringify([mk.renkler,mk.logolar,mk.maskotlar])!==JSON.stringify(marka&&[marka.renkler,marka.logolar,marka.maskotlar]);if(yeni){marka=JSON.parse(JSON.stringify(mk));ustLogo();if(ayarAcik()&&!$("mRenk").contains(document.activeElement))markaCiz()}}
-    let yeniPen=false;if(sy&&!ayarKirli&&!ayarIs&&!(ayarAcik()&&$("ayarKutu").contains(document.activeElement)&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))){const p=penNorm(sy.pencereler);if(p&&JSON.stringify(p)!==JSON.stringify(pens)){pens=p;yeniPen=true}genelNot=sy.not||"";baslangic=sy.baslangic||"";senkron=sy.senkron||"";firma=typeof sy.firma==="string"?sy.firma:"Nöbetik";telefon=sy.telefon||"";firmaYaz();yeniPen=true}
+    let yeniPen=false;if(sy&&!ayarKirli&&!ayarIs&&!(ayarAcik()&&$("ayarKutu").contains(document.activeElement)&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))){const p=penNorm(sy.pencereler);if(p&&JSON.stringify(p)!==JSON.stringify(pens)){pens=p;yeniPen=true}genelNot=sy.not||"";baslangic=sy.baslangic||"";senkron=sy.senkron||"";firma=typeof sy.firma==="string"?sy.firma:"Nöbetik";telefon=sy.telefon||"";insta=typeof sy.instagram==="string"?sy.instagram:"@nobetik";web=typeof sy.web==="string"?sy.web:"nobetik.com";firmaYaz();yeniPen=true}
     if(kr)rules=Array.isArray(kr.liste)?kr.liste:[];if(bg)begeniDoc=bg;
     if(ayarAcik()){if(yeniPen)renderWin();renderRules()}if(gorunum==="begeniler")begeniCiz()},()=>{});
   d.collection("seri").onSnapshot(snap=>{seriler=belgeler(snap);renderAllSeri();render()},()=>{});

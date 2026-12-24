@@ -98,7 +98,7 @@ Nasıl çalışır:
 
 ### 17. Mesajlar kısa olur, sonunda panel linki bulunur
 - Tarih: 24 Aralık 2026 · Kullanıcı kararı: "Her mesajın sonunda panel linki gönder ve açıklamaların uzun olmasın mesajlarda"
-- Kural: Kullanıcıya giden her mesaj kısa tutulur (ne değişti, gerekiyorsa kullanıcıdan ne bekleniyor). Son satır her zaman: Firma Yönetim Paneli: https://claude.ai/artifact/6aVjrvGnLgUtYimYbizT59
+- Kural: Kullanıcıya giden her mesaj kısa tutulur (ne değişti, gerekiyorsa kullanıcıdan ne bekleniyor). Son satır her zaman düğme gibi duran adlı bağlantıdır, adres açık yazılmaz (kullanıcı kararı 24 Aralık 16:08: "linki link olarak değil bir buton olarak gönder"): [**▶ Firma Yönetim Paneli**](https://claude.ai/artifact/6aVjrvGnLgUtYimYbizT59)
 - Uygulama: İçerik değişikliği raporundaki "📅 Paylaşım takvimi" listesi kalır; açıklama satırları kısadır. Değişiklik yoksa mesaj gönderilmez.
 
 ### 18. İçerik kalitesi: izlenen, gönderilen, kaydedilen içerik
