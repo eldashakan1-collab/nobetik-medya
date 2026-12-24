@@ -1,0 +1,10 @@
+[{"ad":"seri","balon":["Hemşire Sözlüğü"],"renk":"#FFFFFF","zemin":"#1E3A8A","kuyruk":"yok","en":310,"isik":0.25,"egim":[-4,0,0]},
+{"ad":"h1","satir":[["“Devirde bir şey yok”",0.9,"#FFFFFF","#1E3A8A"]],"en":960,"isik":0.3},
+{"ad":"h2","satir":[["SONRA NE ÇIKTI?",1.0,"#FBBF24","#8A3B00"]],"en":940,"kal":0.16,"isik":0.3},
+{"ad":"b1","balon":["Devirde bir şey yok.","Kolay gelsin!"],"renk":"#0C4A45","kuyruk":"sol","en":600},
+{"ad":"i1","balon":["3 yeni yatış"],"renk":"#3A2A00","zemin":"#FDE68A","kuyruk":"yok","en":440,"isik":0.2,"egim":[-6,4,0]},
+{"ad":"i2","balon":["Sayılmamış ilaçlar"],"renk":"#3A2A00","zemin":"#FDE68A","kuyruk":"yok","en":560,"isik":0.2,"egim":[-6,-4,0]},
+{"ad":"i3","balon":["Bir de konsültasyon"],"renk":"#3A2A00","zemin":"#FDE68A","kuyruk":"yok","en":580,"isik":0.2,"egim":[-6,4,0]},
+{"ad":"b2","balon":["Bir şey yok muydu?"],"renk":"#7A1633","kuyruk":"orta","en":560},
+{"ad":"k1","satir":[["Senin devrindeki",0.86,"#FFFFFF","#1E3A8A"],["“bir şey yok”",0.96,"#FBBF24","#8A3B00"],["neler çıkardı?",1.0,"#FBBF24","#8A3B00"]],"en":900,"isik":0.3},
+{"ad":"k2","balon":["Yoruma yaz"],"renk":"#FFFFFF","zemin":"#1E3A8A","kuyruk":"yok","en":400,"isik":0.25,"egim":[-4,0,0]}]

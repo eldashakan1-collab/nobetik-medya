@@ -77,4 +77,9 @@ def m():
     kontur(im,yukle('burak-ifade3',1650,470,2000,rot=-3),13,'#93C5FD')
     q=Sprite('e2/cay2.png').katman(880,1760,.95,kok=(.5,.93)); golge(im,q,0,14,14,.6); bas(im,q)
     yaz(im,'sc',540,262); yaz(im,'m1',540,385,1.0,-2); yaz(im,'m2',540,590,1.0,-2); return im
+def n():
+    im=isin('#3B82F6','#1E3A8A',cy=1150)
+    kontur(im,yukle('zeynep-ifade2',1250,520,2160,rot=-4),13)
+    for (d,x,y,r) in (('dosya1',830,1700,-8),('dosya2',850,1630,6),('dosya3',830,1560,-4)): q=Sprite('e2/'+d+'.png').katman(x,y,.8,rot=r); golge(im,q,0,14,14,.6); bas(im,q)
+    yaz(im,'sb',540,262); yaz(im,'n1',540,385,1.0,-3); yaz(im,'n2',540,640,.95,-3); return im
 if __name__=='__main__': cv2.imwrite(sys.argv[2],globals()[sys.argv[1]](),[1,93])
