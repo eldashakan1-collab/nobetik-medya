@@ -37,6 +37,7 @@ header{background:#1D4ED8;color:#fff;position:relative}
 h1{margin:0;font-size:clamp(14px,calc((100vw - 162px)/10.1),44px);white-space:nowrap;line-height:1.1;letter-spacing:-.02em;font-weight:900}
 .firma{font-size:15px;opacity:.88;margin:5px 0 0}
 .counts{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:360px){.counts{gap:6px}.counts .count{min-width:0;padding-left:9px;padding-right:9px}.counts .count b{font-size:22px}}
 .count{background:#1E3A8A;border-radius:14px;padding:11px 16px;min-width:100px;flex:1 0 auto}
 .count b{display:block;font-size:28px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}.count span{font-size:13px;opacity:.95}.count b{color:#fff}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
@@ -56,6 +57,7 @@ h1{margin:0;font-size:clamp(14px,calc((100vw - 162px)/10.1),44px);white-space:no
       <div class="count"><b id="cOk">–</b><span>sırada</span></div>
       <div class="count"><b id="cPub">–</b><span>yayınlandı</span></div>
       <div class="count" id="cRevK" hidden><b id="cRev">0</b><span>düzeltilecek</span></div>
+      <div class="count" id="cSonK" hidden><b id="cSon" style="white-space:nowrap">–</b><span>son içerik</span></div>
     </div>
   </div>
   <div class="wrap">
@@ -77,7 +79,7 @@ h1{margin:0;font-size:clamp(14px,calc((100vw - 162px)/10.1),44px);white-space:no
 .ozet{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin:0 0 18px}
 .ozet-satir{display:flex;justify-content:space-between;gap:16px;padding:4px 0}
 .ozet-satir b{font-weight:800;font-variant-numeric:tabular-nums}
-.ozet .yenile{width:100%;margin-top:12px}.yen-msg{font-size:14px;line-height:1.45;margin-top:10px;overflow-wrap:anywhere}
+.uret{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}.uret-b{font-weight:800;margin-bottom:8px}.uret-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.uret-g .btn{padding:11px 4px;white-space:nowrap}@media(max-width:360px){.uret-g{grid-template-columns:1fr 1fr}}.uret-a{display:flex;align-items:center;gap:16px;margin-top:10px}.yen-msg{font-size:14px;line-height:1.45;margin-top:10px;overflow-wrap:anywhere}
 .ozet-ana{font-weight:800;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
 .chip{font-weight:700;font-size:15px;border:1px solid transparent;background:color-mix(in srgb,#3b82f6 22%,transparent);color:light-dark(#1D4ED8,#bfd4ff);border-radius:999px;padding:10px 17px;min-height:46px;cursor:pointer}
@@ -532,14 +534,14 @@ $("fSira").onclick=()=>icSec(false);$("fPay").onclick=()=>icSec(true);
 function renderIc(){
   const today=iso(new Date());
   let list=items.slice().sort((a,b)=>(a.tarih+a.saat).localeCompare(b.tarih+b.saat));
-  const rev=list.filter(p=>p.durum==="revize").length;$("cOk").textContent=list.filter(p=>p.durum==="onaylandi"||p.durum==="bekliyor").length;$("cRev").textContent=rev;$("cRevK").hidden=!rev;
+  const rev=list.filter(p=>p.durum==="revize").length;$("cOk").textContent=list.filter(p=>p.durum==="onaylandi"||p.durum==="bekliyor").length;$("cRev").textContent=rev;$("cRevK").hidden=!rev;const sonIc=list.filter(p=>p.durum==="onaylandi"||p.durum==="bekliyor").pop();$("cSonK").hidden=!sonIc;if(sonIc)$("cSon").textContent=gunAy(sonIc.tarih);
   $("cPub").textContent=list.filter(p=>p.durum==="yayinlandi").length;
   const cikan=p=>p.durum==="yayinlandi",paylasilan=list.filter(cikan).reverse();list=list.filter(p=>!cikan(p));
   const box=$("list"),nt=$("planNot");box.textContent="";nt.hidden=true;
   $("fSira").setAttribute("aria-pressed",String(!payGor));$("fPay").setAttribute("aria-pressed",String(payGor));
   if(payGor){if(paylasilan.length)diz(paylasilan);else box.append(el("div","empty","Henüz paylaşılan içerik yok."));return}
   const plan=seriler.length?planHesapla(seriler,items,today,30):{tasima:[],bos:[]};
-  if(plan.tasima.length){nt.hidden=false;nt.textContent="Akış değişti: "+plan.tasima.length+" içerik yeni gününe taşınacak ("+plan.tasima.slice(0,4).map(t=>gunAy(t.eski.slice(0,10))+" → "+gunAy(t.tarih)).join(", ")+(plan.tasima.length>4?"…":"")+"). Akış bölümündeki düğmeyle hemen yenileyebilirsin; basmazsan en geç bir saat içinde kendiliğinden olur."}
+  if(plan.tasima.length){nt.hidden=false;nt.textContent="Akış değişti: "+plan.tasima.length+" içerik yeni gününe taşınacak ("+plan.tasima.slice(0,4).map(t=>gunAy(t.eski.slice(0,10))+" → "+gunAy(t.tarih)).join(", ")+(plan.tasima.length>4?"…":"")+"). En geç bir saat içinde kendiliğinden olur."}
   list=list.concat(plan.bos.map(b=>Object.assign({hazirlanacak:true,_id:"bos-"+b.tarih+b.saat+b.seri},b))).sort((a,b)=>(a.tarih+a.saat).localeCompare(b.tarih+b.saat));
   if(!list.length)box.append(el("div","empty","Sırada içerik yok. Yenileri çalışma saatlerinde gelir."));
   diz(list);
@@ -566,9 +568,42 @@ function ozetCiz(){
   const ara=x=>{const a=Math.floor(x+1e-9),b=Math.ceil(x-1e-9);return a===b?String(a):a+"–"+b};
   document.querySelectorAll("[data-ozet]").forEach(o=>{o.textContent="";
     [["Haftalık ortalama gönderi",(r+g+y).toLocaleString("tr-TR",{maximumFractionDigits:1})],["Reels (haftalık)",ara(r)],["Gönderi (haftalık)",ara(g)],["Story (haftalık)",ara(y)]].forEach(([ad,v],i)=>{const s=el("div","ozet-satir"+(i?"":" ozet-ana"));s.append(el("span","",ad),el("b","",v));o.append(s)});
-    const b=dug("btn yenile",yenile.is?"Yenileniyor…":"Paylaşım tarihlerini yenile",()=>takvimYenile());b.disabled=!!yenile.is;const m=el("div","yen-msg",yenile.msg);m.setAttribute("role","status");m.hidden=!yenile.msg;o.append(b,m)})}
+    o.append(uretKutu())})}
 
-// ===== Takvimi hemen yenile (düğme ve seri/sıklık değişince kendiliğinden) =====
+// ===== İçerik üret (1 hafta, 2 hafta, 3 hafta, 1 ay): istek ayarlar/istek belgesine yazılır, saatlik görev üretir =====
+const SURE=[[7,"1 hafta","1 haftalık"],[14,"2 hafta","2 haftalık"],[21,"3 hafta","3 haftalık"],[30,"1 ay","1 aylık"]];
+const uret={sec:0,is:false,msg:""};let istek=null;
+const istekAcik=()=>!!istek&&(istek.durum==="bekliyor"||istek.durum==="calisiyor");
+const gunSonra=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const bosYer=son=>seriler.length?planHesapla(seriler,items,iso(new Date()),31).bos.filter(b=>b.tarih<=son):[];
+const turSay=l=>["reels","gonderi","story"].map(a=>[l.filter(b=>b.akis===a).length,AKIS[a].ad]).filter(x=>x[0]).map(x=>x[0]+" "+x[1]).join(", ");
+const saatBasi=()=>{const d=new Date();if(d.getMinutes()>=2)d.setHours(d.getHours()+1);return pad(d.getHours())+":02"};
+function uretKutu(){
+  const k=el("div","uret"),g=el("div","uret-g");k.append(el("div","uret-b","İçerik üret"));
+  SURE.forEach(([n,ad])=>{const b=dug("btn",ad,()=>{uret.sec=uret.sec===n?0:n;uret.msg="";ozetCiz()});b.setAttribute("aria-pressed",String(uret.sec===n));b.disabled=uret.is;g.append(b)});k.append(g);
+  const m=(t)=>{const d=el("div","yen-msg",t);d.setAttribute("role","status");k.append(d)};
+  if(uret.sec){const s=SURE.find(x=>x[0]===uret.sec),L=bosYer(gunSonra(uret.sec));
+    if(!seriler.length)m("Seriler henüz yüklenmedi; biraz sonra yeniden dene.");
+    else if(!L.length)m(s[2]+" içerik zaten hazır; üretilecek boş yer yok.");
+    else{m(s[2]+" içerik için "+L.length+" boş yer var: "+turSay(L)+". Çalışma saati beklenmeden üretilir.");
+      const a=el("div","uret-a"),bas=dug("btn koyu",uret.is?"Kaydediliyor…":"Üretimi başlat",()=>uretBaslat(s));bas.disabled=uret.is;a.append(bas,dug("more","Vazgeç",()=>{uret.sec=0;ozetCiz()}));k.append(a)}}
+  else if(istekAcik()){const n=bosYer(istek.son).length,top=Math.max(istek.toplam||0,n);
+    m(istek.durum==="bekliyor"?istek.ad+" içerik istendi ("+top+" yer). Claude "+saatBasi()+" kontrolünde başlar.":istek.ad+" içerik hazırlanıyor: "+(top-n)+"/"+top+" hazır.");
+    const a=el("div","uret-a");a.append(dug("more","Üretimi durdur",uretDur));k.append(a)}
+  else if(istek&&istek.durum==="bitti")m(istek.ad+" içerik tamamlandı"+(istek.bitis?" ("+gunAy(iso(new Date(istek.bitis)))+")":"")+".");
+  if(uret.msg)m(uret.msg);if(yenile.msg)m(yenile.msg);
+  return k}
+async function uretBaslat(s){
+  if(uret.is)return;if(!db){uret.msg="Panel verilerine erişilemedi.";ozetCiz();return}
+  uret.is=true;uret.msg="";ozetCiz();
+  try{const t=nowIso(),son=gunSonra(s[0]),v={gun:s[0],ad:s[2],son,toplam:bosYer(son).length,durum:"bekliyor",t,guncelleme:t};
+    await db.collection("ayarlar").doc("istek").set(v);istek=v;uret.sec=0;bildir(s[2]+" içerik istendi");uret.is=false;ozetCiz();takvimYenile()}
+  catch(e){uret.is=false;uret.msg="Kaydedilemedi: "+errText(e)+". Tekrar dene.";ozetCiz()}}
+async function uretDur(){
+  try{await db.collection("ayarlar").doc("istek").update({durum:"iptal",guncelleme:nowIso()});istek=Object.assign({},istek,{durum:"iptal"});uret.msg="Durduruldu. Claude yeni içeriğe başlamaz; hazır olanlar sırada kalır."}
+  catch(e){uret.msg="Durdurulamadı: "+errText(e)}ozetCiz()}
+
+// ===== Takvimi hemen yenile (seri/sıklık değişince ve üretim istenince kendiliğinden) =====
 const yenile={is:false,tekrar:false,z:null,msg:""};
 function yenileSonra(){clearTimeout(yenile.z);yenile.msg="Değişiklik alındı, tarihler yenilenecek…";ozetCiz();yenile.z=setTimeout(takvimYenile,2500)}
 async function kuyruk(){
@@ -598,11 +633,8 @@ async function takvimYenile(){
     for(const t of T){const it=items.find(x=>x._id===t.id);if(!it)continue;
       try{await tasi(it,t,sira);ok++;yenile.msg=ok+"/"+T.length+" içerik taşındı…";ozetCiz()}catch(e){kalan++;hata=errText(e)}}
   }catch(e){hata=errText(e)}
-  const bos=planHesapla(seriler,items,iso(new Date()),30).bos,p=sonrakiPencere(),ilk=[];
-  bos.forEach(b=>{if(!ilk.some(x=>x.seri===b.seri))ilk.push(b)});
   yenile.is=false;
-  yenile.msg=(hata?(kalan?kalan+" içerik taşınamadı":"Yenilenemedi")+": "+hata+". Saat başı otomatik yeniden denenecek. ":"")+(ok?ok+" içerik yeni gününe alındı. ":hata?"":"Hazır içeriklerin tarihleri güncel. ")
-    +(bos.length?"30 günde hazırlanacak "+bos.length+" yer var; serilerin ilk boş günü: "+ilk.slice(0,4).map(b=>b.baslik+" "+gunAy(b.tarih)).join(", ")+(ilk.length>4?"…":"")+"."+(p?" Üretim: "+p+".":""):"");
+  yenile.msg=(hata?(kalan?kalan+" içerik taşınamadı":"Yenilenemedi")+": "+hata+". Saat başı otomatik yeniden denenecek. ":"")+(ok?ok+" içerik yeni gününe alındı.":hata?"":"Hazır içeriklerin tarihleri güncel.");
   ozetCiz();render();
   if(yenile.tekrar){yenile.tekrar=false;yenileSonra()}}
 async function ritimEsitle(){if(!db)return;const m={};seriler.forEach(s=>{m[s._id]=s.aktif===false?"0":String(s.haftalik||"1")});
@@ -1024,9 +1056,10 @@ let sonImza="";
 use("db").then(d=>{
   db=d;
   if(!d){clearTimeout(timer);hata("Takvime erişilemedi (oturum açık değil).");return}
-  d.collection("ayarlar").onSnapshot(snap=>{const b=belgeler(snap),sy=b.find(x=>x._id==="sistem"),kr=b.find(x=>x._id==="kurallar"),bg=b.find(x=>x._id==="begeni"),mk=b.find(x=>x._id==="marka");
+  d.collection("ayarlar").onSnapshot(snap=>{const b=belgeler(snap),sy=b.find(x=>x._id==="sistem"),kr=b.find(x=>x._id==="kurallar"),bg=b.find(x=>x._id==="begeni"),is=b.find(x=>x._id==="istek"),mk=b.find(x=>x._id==="marka");
     if(mk&&!markaKirli){const yeni=JSON.stringify([mk.renkler,mk.logolar,mk.maskotlar])!==JSON.stringify(marka&&[marka.renkler,marka.logolar,marka.maskotlar]);if(yeni){marka=JSON.parse(JSON.stringify(mk));ustLogo();if(ayarAcik()&&!$("mRenk").contains(document.activeElement))markaCiz()}}
     let yeniPen=false;if(sy&&!ayarKirli&&!ayarIs&&!(ayarAcik()&&$("ayarKutu").contains(document.activeElement)&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))){const p=penNorm(sy.pencereler);if(p&&JSON.stringify(p)!==JSON.stringify(pens)){pens=p;yeniPen=true}genelNot=sy.not||"";baslangic=sy.baslangic||"";senkron=sy.senkron||"";firma=typeof sy.firma==="string"?sy.firma:"Nöbetik";telefon=sy.telefon||"";insta=typeof sy.instagram==="string"?sy.instagram:"@nobetik";web=typeof sy.web==="string"?sy.web:"nobetik.com";firmaYaz();yeniPen=true}
+    if(JSON.stringify(is||null)!==JSON.stringify(istek)){istek=is||null;ozetCiz()}
     if(kr)rules=Array.isArray(kr.liste)?kr.liste:[];if(bg)begeniDoc=bg;
     if(ayarAcik()){if(yeniPen)renderWin();renderRules()}if(gorunum==="begeniler")begeniCiz()},()=>{});
   d.collection("seri").onSnapshot(snap=>{seriler=belgeler(snap);renderAllSeri();render()},()=>{});

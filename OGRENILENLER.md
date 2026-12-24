@@ -126,3 +126,8 @@ Nasıl çalışır:
 - Tarih: 24 Aralık 2026 · Kullanıcı kararı: "her iş bir önceki otomatik çalıştırmadan ya da benim işimden eksik kalan varsa önce onu tamamlasın, tüm kurallara bunu ekle"
 - Kural: Her çalışma penceresinde üretimden önce eksik iş listesine bakılır; eksik varsa yeni içerikten, seri işlemeden ve "zaten üretilmiş, bitir" kontrolünden ÖNCE tamamlanır. Pencere dışında üretim gerektiren eksik yapılmaz, sıradaki pencereyi bekler. "Tekrar deneme" kuralı aynı pencere içindir; yarım iş bir sonraki pencerede sürdürülür.
 - Uygulama: Liste panel veritabanında `ayarlar/yarim` = {isler:[{is, kaynak:"otomatik"|"kullanici", nerede (depo yolu ya da içerik kimliği), kaldigi, t}], guncelleme}. Uzun bir işe BAŞLARKEN satır eklenir, her adımda `kaldigi` güncellenir ve dosyalar push edilir, iş bitince satır silinir; böylece limit aniden bitse de sonraki çalışma nereden süreceğini bilir. Sohbette verilen bir iş tamamlanamadan kalırsa sohbetteki Claude da aynı listeye yazar. Listede yoksa da depoda yarım Reels klasörü ve "bekliyor"/"revize" kayıtları kontrol edilir. Eksik iş tamamlanınca raporda bir satırla söylenir.
+
+### 22. Panelden "İçerik üret" isteği çalışma saatini beklemez
+- Tarih: 24 Aralık 2026 · Kullanıcı kararı: "1 haftalık 2 haftalık 3 haftalık 1 aylık tıkladığımda ona göre içeriğini üretsin … ve günlerini düzenlesin"
+- Kural: Kullanıcı Akış'ta 1 hafta / 2 hafta / 3 hafta / 1 ay düğmesine basıp "Üretimi başlat" derse o süredeki boş yerler, çalışma saati dışında da olsa ilk saat başı kontrolünden itibaren üretilir. Düğmeye basılmadıkça saat dışında üretim yine yapılmaz (17:01 kararı sürer).
+- Uygulama: `ayarlar/istek`; ayrıntı OTOMASYON.md "Panelden içerik üretme isteği".
