@@ -1,13 +1,15 @@
 # Claude çalışma sistemi (Nöbetik; Eldaş'taki sistemle aynı, 22 Aralık 2026)
 
-Claude'un ne zaman ve hangi kurallarla çalıştığı yönetim panelinin **Ayarlar** sekmesinden yönetilir.
+Claude'un ne zaman ve hangi kurallarla çalıştığı yönetim panelinin sağ üstündeki dişliden (**Ayarlar** penceresi) yönetilir.
 
-## Paneldeki bölüm (Ayarlar sekmesi)
+## Paneldeki bölüm (Ayarlar penceresi, dişli)
 1. **Sistem çalışma günleri ve saatleri**: her satır bir pencere (gün, başlangıç, bitiş, ×) ve altında "Bu günün kuralları" kutusu; "+ Gün ekle" (aynı güne birden fazla pencere; çakışan saatler kaydedilmez).
 2. **Genel kurallar** kutusu: her çalışmanın başında okunur.
 3. **Hizmet başlangıç tarihi**: Performans sekmesindeki "öncesi ve sonrası" karşılaştırması için (boşsa paneldeki ilk içeriğin tarihi).
-4. **Kurallar** listesi: sistemin öğrendiği kurallar (OGRENILENLER.md'den) ve kullanıcının "Kural ekle" ile eklediği kurallar (kaynak "kullanici"; panelden silinebilir).
-Kaydet düğmesiyle kaydedilir; Ayarlar sekmesinden çıkarken kaydedilmemiş değişiklik varsa kendiliğinden kaydedilir.
+4. **Kampanya bilgileri**: kullanıcının yazdığı kampanya cümleleri ve tarih aralıkları; yalnızca "Kampanya" işaretli serilerde kullanılır (OTOMASYON.md).
+5. **Beğenilerin**: puan ortalamaları ve Claude'un çıkardığı notlar.
+6. **Kurallar** listesi: sistemin öğrendiği kurallar (OGRENILENLER.md'den) ve kullanıcının "Kural ekle" ile eklediği kurallar (kaynak "kullanici"; panelden silinebilir).
+Kaydet düğmesiyle kaydedilir; pencere kapatılırken kaydedilmemiş değişiklik varsa kendiliğinden kaydedilir.
 
 ## Veri: `ayarlar/sistem`
 `{pencereler:[{gun:"Cuma",bas:"04:00",bit:"05:00",kural:""},…], not:"", baslangic:"YYYY-MM-DD"|"", senkron:"gg Ay ss:dd", kilit:{oturum,bitis}}`
