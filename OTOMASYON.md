@@ -86,6 +86,11 @@ Her yeni içeriğe başlamadan önce saati `TZ=Europe/Istanbul date` ile kontrol
 - Gönderi, karusel ve Story'de karakter kullanımı: `karakterler/kesim/*.webp` saydam kesimleri `tools/kare.py` HTML'ine konur (örnek: tasarim/onay/2027-01-15-istekler.html, 2027-01-21-story.html). Kredi gerekmez; ai:true ve yapay zekâ cümlesi yine zorunlu.
 - Kling'e görsel verirken GitHub raw adresi kabul edilmez; file_upload ile yükle (adresler: karakterler/kling-urls.txt).
 
+## Üretim yalnızca çalışma saatlerinde (24 Aralık 2026 17:01, kullanıcı kararı; eski pencere ve kilit maddelerinin yerine geçer)
+- Kullanıcı: "o saatler dışında içerik üretmek için token harcamasın, diğer paylaşım saat gün revizesi için düzenlemeleri yapar." Pencere dışında yalnızca sıraya alma, yayın durumu, gün/saat taşıma ve puan okuma yapılır. Saatler paneldeki `ayarlar/sistem.pencereler`den okunur; belge okunamazsa üretim yapılmaz.
+- Kaç günlük içerik üretileceğini günün kuralı belirler (ufuk); yazmıyorsa 30 gün.
+- Kilit: `ayarlar/sistem.kilit` = {oturum, baslangic, bitis (şimdi + 90 dk, çalışırken yenilenir), durum:"calisiyor"|"bitti"}. "calisiyor" kalmış ve süresi geçmişse çalışma yarıda kesilmiştir: günün kuralı tekrar denemeyi yasaklıyorsa sonraki pencere beklenir, izin veriyorsa (Pazar 11:00–22:30) kaldığı yerden sürer.
+
 ## Takvim planı, kapak ve performanstan öğrenme (24 Aralık 2026, kullanıcı kararı; eski ritim/yerleşim maddeleriyle çelişirse BU geçerli)
 - **Plan**: `node tools/plan.js seri.json icerik.json <bugün> 30` → `tasima` (taşınacak içerikler) ve `bos` (üretilecek yerler, tarih sırasıyla). Repo yoksa betik: https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/tools/plan.js . Girdi dosyaları `[{"_id":…, …alanlar}]` dizileridir. Üretilecek slotlar yalnızca `bos` listesinden alınır, ilk tarihten başlanır.
 - **Taşıma**: `tasima`daki her içerik için önce Metricool'daki gönderi yeni tarih/saate alınır (updateScheduledPost, bütün alanlar korunur), sonra belgenin YALNIZCA `tarih` ve `saat` alanları değişir (belge kimliği aynı kalır), gecmis'e {olay:"takvim yeniden dizildi", not:"eski tarih"}. Yeni içerik kimliği çakışırsa sonuna "-b" eklenir. İçerik yayınına 2 saatten az kaldıysa taşınmaz. Metinde/görselde eski güne bağlı ifade varsa taşımak yerine `sabit:true` yazılır.
