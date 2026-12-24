@@ -38,7 +38,7 @@ h1{margin:0;font-size:clamp(14px,calc((100vw - 162px)/10.1),44px);white-space:no
 .firma{font-size:15px;opacity:.88;margin:5px 0 0}
 .counts{display:flex;gap:10px;flex-wrap:wrap}
 .count{background:#1E3A8A;border-radius:14px;padding:11px 16px;min-width:100px;flex:1 0 auto}
-.count b{display:block;font-size:28px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}.count span{font-size:13px;opacity:.95}.count:nth-child(1) b{color:#FBBF24}.count:nth-child(2) b{color:#6EE7B7}
+.count b{display:block;font-size:28px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}.count span{font-size:13px;opacity:.95}.count b{color:#fff}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
 .tab{color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:10px 18px;min-height:46px;font-weight:600;font-size:16px;cursor:pointer}
 .tab[aria-selected=true]{background:#FBBF24;color:#0B1430;border-color:#FBBF24;font-weight:800}
@@ -262,6 +262,7 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
 .kact select,.tek select{margin-bottom:4px}
 @media(max-width:480px){.tabs:not(.alt){flex-wrap:nowrap;gap:5px}.tabs:not(.alt) .tab{flex:1 1 auto;padding:10px 5px;font-size:13.5px;white-space:nowrap}.donem{flex-wrap:nowrap}.donem .chip{flex:1 1 auto;padding:9px 2px;white-space:nowrap}}
 #pRapor,#pRaporAy,#pRaporYil,#pYenile{background:linear-gradient(180deg,var(--y1),var(--y2));color:#fff}
+.ust-sira{position:relative}.logo-menu{position:absolute;z-index:4;top:64px;left:0;margin:0;gap:6px;flex-wrap:nowrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 6px 4px;box-shadow:0 8px 20px #0006}.logo-menu .btn{font-size:12.5px;padding:4px 10px;min-height:32px;border-radius:9px;margin-bottom:3px}.logo-menu .msg{color:var(--ink);font-size:12px;flex-basis:auto;max-width:130px;line-height:1.2}
 .ayar-ust{flex-wrap:wrap}.ayar-ust h2{flex:1}.ayar-ust .msg{flex-basis:100%}.ayar-ust .msg:empty{display:none}
 .ayar-iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ayar-sol{display:grid;gap:12px;align-content:start}
 .ayar-kutu .ayar-iki label,.ayar-iki .mbas{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--mute)}.ayar-iki input{-webkit-appearance:none;appearance:none;border:1px solid var(--line);border-radius:12px;background:var(--bg);width:100%;height:44px;min-height:44px;padding:4px 10px;font-size:16px;font-weight:500;color:var(--ink);text-align:left}.ayar-iki input::-webkit-date-and-time-value{text-align:left}
@@ -287,12 +288,8 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
     <div class="kucuk">Yeni içerikler bu renklerle hazırlanır. Renge dokunup değiştirebilir ya da kodunu yazabilirsin.</div>
     <div id="mRenk" class="pen-lst"></div>
     <span class="msg" id="mMsg" role="status"></span>
-    <h3>Logo</h3>
-    <div class="kucuk">İlk sıradaki logo içeriklerde kullanılır. Saydam zeminli PNG en iyisi.</div>
-    <div class="mgal" id="mLogo"></div>
-    <div class="actions"><button class="btn" id="mLogoEkle" type="button">+ Logo ekle</button><span class="msg" id="mLogoMsg" role="status"></span></div>
     <h3>Maskot pozları</h3>
-    <div class="kucuk">Uygun olduğunda gönderi ve Story'lerde kullanılır.</div>
+    <div class="kucuk">Uygun olduğunda içeriklerde kullanılır. "Hareketli" olanlar video ve Story içindir.</div>
     <div class="mgal" id="mMaskot"></div>
     <div class="actions"><button class="btn" id="mMaskotEkle" type="button">+ Maskot ekle</button><span class="msg" id="mMaskotMsg" role="status"></span></div>
   </section>
@@ -694,16 +691,16 @@ function ustLogo(){if(!marka)return;const m=(Array.isArray(marka.logolar)?marka.
 const logoMenu=ac=>{$("logoMenu").hidden=!ac;$("logoBtn").setAttribute("aria-expanded",String(ac));$("logoMsg").textContent=""};
 $("logoBtn").onclick=()=>logoMenu($("logoMenu").hidden);
 $("logoDegis").onclick=()=>{if(!marka){$("logoMsg").textContent="Ayarlar yükleniyor, birazdan dene.";return}mAlan=["logolar","mLogo","logoMsg",true];$("mDosya").value="";$("mDosya").click()};
-ikiDokun($("logoKaldir"),"Emin misin? Kaldır",async()=>{if(!marka)return;if(await markaYaz(()=>({logolar:(marka.logolar||[]).slice(1)}),$("logoMsg"))){marka.logolar=(marka.logolar||[]).slice(1);ustLogo();if(ayarAcik())galCiz("logolar","mLogo","mLogoMsg");logoMenu(false);bildir("Logo kaldırıldı")}},$("logoMsg"),"Kaldırmak için tekrar dokun.");
+ikiDokun($("logoKaldir"),"Emin misin?",async()=>{if(!marka)return;if(await markaYaz(()=>({logolar:(marka.logolar||[]).slice(1)}),$("logoMsg"))){marka.logolar=(marka.logolar||[]).slice(1);ustLogo();logoMenu(false);bildir("Logo kaldırıldı")}},$("logoMsg"),"Kaldırmak için tekrar dokun.");
 $("mUst").onclick=()=>{const g=$("mUstDug");g.hidden=!g.hidden;$("mUst").setAttribute("aria-expanded",String(!g.hidden))};
 $("mUstDegis").onclick=()=>{if(!marka)return;mAlan=["maskotlar","mMaskot","mUstMsg",true];$("mDosya").value="";$("mDosya").click()};
 ikiDokun($("mUstKaldir"),"Emin misin?",async()=>{if(marka&&await markaYaz(()=>({maskotlar:(marka.maskotlar||[]).slice(1)}),$("mUstMsg"))){marka.maskotlar=(marka.maskotlar||[]).slice(1);ustLogo();galCiz("maskotlar","mMaskot","mMaskotMsg")}},$("mUstMsg"),"Kaldırmak için tekrar dokun.");
-const markaCiz=()=>{renkCiz();galCiz("logolar","mLogo","mLogoMsg");galCiz("maskotlar","mMaskot","mMaskotMsg")};
-[["mLogoEkle",["logolar","mLogo","mLogoMsg"]],["mMaskotEkle",["maskotlar","mMaskot","mMaskotMsg"]]].forEach(([id,a])=>$(id).onclick=()=>{mAlan=a;$("mDosya").value="";$("mDosya").click()});
+const markaCiz=()=>{renkCiz();galCiz("maskotlar","mMaskot","mMaskotMsg")};
+[["mMaskotEkle",["maskotlar","mMaskot","mMaskotMsg"]]].forEach(([id,a])=>$(id).onclick=()=>{mAlan=a;$("mDosya").value="";$("mDosya").click()});
 $("mDosya").onchange=async()=>{const f=$("mDosya").files[0],a=mAlan;if(!f||!a)return;const msg=$(a[2]);if(f.size>10*1048576){msg.textContent="Dosya en fazla 10 MB olabilir.";return}msg.textContent="Yükleniyor…";
   try{const as=await use("assets");if(!as)throw{message:"bu görünümde dosya yüklenemiyor"};const y=await as.upload(f),m={id:y.id,ad:f.name.replace(/\.[^.]+$/,"").slice(0,40),kaynak:"kullanici",t:nowIso()};
     const yeniL=()=>{const l=(marka[a[0]]||[]).filter(x=>x.id!==m.id);return a[3]?[m].concat(l.slice(1)):l.concat([m])},L=yeniL();
-    if(await markaYaz(()=>({[a[0]]:L}),msg)){marka[a[0]]=L;ustLogo();if(ayarAcik())galCiz(a[0],a[1],a[0]==="logolar"?"mLogoMsg":a[2]);if(a[3]){if(a[0]==="logolar")logoMenu(false);bildir(a[0]==="logolar"?"Logo değiştirildi":"Maskot değiştirildi")}}}
+    if(await markaYaz(()=>({[a[0]]:L}),msg)){marka[a[0]]=L;ustLogo();if(ayarAcik()&&a[0]==="maskotlar")galCiz(a[0],a[1],a[2]==="mUstMsg"?"mMaskotMsg":a[2]);if(a[3]){if(a[0]==="logolar")logoMenu(false);bildir(a[0]==="logolar"?"Logo değiştirildi":"Maskot değiştirildi")}}}
   catch(e){msg.textContent="Eklenemedi: "+errText(e)}};
 // --- Beğeniler ---
 function begeniGrup(it){const s=seriAdi(it);if(it.tur==="REEL")return s?"Reels · "+s:"Reels";const k=kindOf(it)[0];return k==="STORY"?"Story":k==="CAROUSEL"?"Karusel":"Tek görsel gönderi"}

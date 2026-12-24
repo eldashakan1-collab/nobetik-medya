@@ -95,3 +95,8 @@ Nasıl çalışır:
 - Tarih: 24 Aralık 2026 · Kullanıcı kararı: "renk kodlarını sen seç bize uygun olanları … içerikler de bu kodlara uygun olarak üretilsin"; "maskot oluştur … kullanmak istersen bunlardan faydalan"
 - Kural: Yeni gönderi, karusel ve Story'ler paneldeki Marka renkleri kodlarıyla hazırlanır; bu renklerin açık ve koyu tonları da kullanılabilir, başka renk ailesi (mor, pembe, kırmızı gibi) kullanılmaz. Karakterlerin kendi görselleri ve emojiler bunun dışındadır. Reels'te yazı, etiket ve arka plan vurguları da aynı renklerden seçilir. Logo, paneldeki ilk logodur. Maskot Nöbi (kepli mavi yuvarlak karakter) uygun gönderi ve Story'lerde yardımcı olarak kullanılabilir; dört karakterin yerine geçmez ve her içeriğe konmaz.
 - Uygulama: Kaynak panelin `ayarlar/marka` belgesidir. Üretimden önce belgeyi oku, `veri/marka.json` ile farklıysa dosyayı eşitle. HTML hazır olunca `python3 tools/marka_renk.py kontrol dosya.html` çalıştır; "PALET DIŞI" çıkan renk değiştirilmeden içerik sıraya alınmaz. 24 Aralık'ta sıradaki 9 içeriğin görselleri palete çevrildi (`-m` ekli dosyalar).
+
+### 17. Mesajlar kısa olur, sonunda panel linki bulunur
+- Tarih: 24 Aralık 2026 · Kullanıcı kararı: "Her mesajın sonunda panel linki gönder ve açıklamaların uzun olmasın mesajlarda"
+- Kural: Kullanıcıya giden her mesaj kısa tutulur (ne değişti, gerekiyorsa kullanıcıdan ne bekleniyor). Son satır her zaman: Firma Yönetim Paneli: https://claude.ai/artifact/6aVjrvGnLgUtYimYbizT59
+- Uygulama: İçerik değişikliği raporundaki "📅 Paylaşım takvimi" listesi kalır; açıklama satırları kısadır. Değişiklik yoksa mesaj gönderilmez.
