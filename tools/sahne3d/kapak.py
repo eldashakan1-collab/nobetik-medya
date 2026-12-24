@@ -42,4 +42,9 @@ def d():
     for i in range(12): s=1+.014*i; im+=cv2.warpAffine(z,np.float32([[s,0,540*(1-s)],[0,s,900*(1-s)]]),(W,H))
     im=(im/12*1.08).clip(0,255).astype(np.uint8); kontur(im,yukle('mert-ifade2',1180,560,2010,rot=-7),13)
     k=Sprite('e2/saat-0324.png').katman(540,300,.78,rot=-2); golge(im,k,0,14,18,.6); bas(im,k); yaz(im,'d1',540,455,.86,-3); yaz(im,'d2',540,645,1.0,-3); return im
+def e():
+    im=isin('#3B82F6','#1E3A8A',cy=1150)
+    kontur(im,yukle('mert-ifade1',640,175,1880,rot=-8)); kontur(im,yukle('zeynep-ifade2',940,790,2120,rot=4),13)
+    q=Sprite('r4/yazi/not0.png').katman(800,1650,1.0,rot=-8,yaw=8); golge(im,q,0,20,24,.6); bas(im,q)
+    yaz(im,'se',540,262); yaz(im,'e1',540,390,1.0,-3); yaz(im,'e2',540,590,1.0,-3); return im
 if __name__=='__main__': cv2.imwrite(sys.argv[2],globals()[sys.argv[1]](),[1,93])
