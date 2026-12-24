@@ -57,4 +57,9 @@ def g():
     q=Sprite('e2/cay2.png').katman(870,1660,1.0,kok=(.5,.93)); golge(im,q,0,14,14,.6); bas(im,q)
     q=Sprite('r6/yazi/zil.png').katman(830,840,1.25,rot=10); golge(im,q,0,14,14,.6); bas(im,q)
     yaz(im,'sb',540,262); yaz(im,'g1',540,385,1.0,-3); yaz(im,'g2',540,570,1.0,-3); return im
+def h():
+    im=isin('#2563EB','#0B1430',cy=1120)
+    kontur(im,yukle('mert-ifade2',1060,470,2120,rot=-5),13)
+    q=Sprite('r7/e/telefon.png').katman(900,1640,.80,rot=14,yaw=-8); golge(im,q,0,20,24,.6); bas(im,q)
+    yaz(im,'sa',540,262); yaz(im,'h1',540,385,1.0,-3); yaz(im,'h2',540,590,1.0,-3); return im
 if __name__=='__main__': cv2.imwrite(sys.argv[2],globals()[sys.argv[1]](),[1,93])

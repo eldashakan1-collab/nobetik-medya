@@ -1,0 +1,13 @@
+[{"ad":"seri","balon":["Sorumlunun Masası"],"renk":"#FFFFFF","zemin":"#1E3A8A","kuyruk":"yok","en":300,"isik":0.25,"egim":[-4,0,0]},
+{"ad":"h1","satir":[["06:10'da telefon",0.9,"#FFFFFF","#1E3A8A"]],"en":940,"isik":0.3},
+{"ad":"h2","satir":[["TİTREDİ!",1.0,"#FBBF24","#8A3B00"]],"en":800,"kal":0.16,"isik":0.3},
+{"ad":"bz","balon":["Zeynep: Ateşim 39.","Çok özür dilerim…"],"renk":"#3A2A00","zemin":"#FDE68A","kuyruk":"yok","en":680,"isik":0.2},
+{"ad":"n1","balon":["Mert, bugün","gelebilir misin?"],"renk":"#3A2A00","zemin":"#FDE68A","kuyruk":"yok","en":560,"isik":0.2},
+{"ad":"b1","balon":["Gece nöbetinden","yeni çıktım…"],"renk":"#0C4A45","kuyruk":"sol","en":560},
+{"ad":"n2","balon":["Ela?"],"renk":"#3A2A00","zemin":"#FDE68A","kuyruk":"yok","en":260,"isik":0.2},
+{"ad":"b2","balon":["Gelirim ama öğlen","çıkmam lazım."],"renk":"#1E3A8A","kuyruk":"sag","en":600},
+{"ad":"n3","balon":["Burak?"],"renk":"#3A2A00","zemin":"#FDE68A","kuyruk":"yok","en":300,"isik":0.2},
+{"ad":"b3","balon":["Geliyorum. Zeynep’e","çorba da getiririm."],"renk":"#141F45","kuyruk":"sag","en":640},
+{"ad":"t1","satir":[["14 dakika.",1.0,"#FFFFFF","#1E3A8A"],["LİSTE TAMAM!",1.0,"#FBBF24","#8A3B00"]],"en":960,"kal":0.18,"isik":0.35,"aralik":0.9},
+{"ad":"k1","satir":[["Senin sabah",0.86,"#FFFFFF","#1E3A8A"],["telefonun",0.96,"#FBBF24","#8A3B00"],["kaçta çaldı?",1.0,"#FBBF24","#8A3B00"]],"en":900,"isik":0.3},
+{"ad":"k2","balon":["Saati yoruma yaz"],"renk":"#FFFFFF","zemin":"#1E3A8A","kuyruk":"yok","en":520,"isik":0.25,"egim":[-4,0,0]}]
