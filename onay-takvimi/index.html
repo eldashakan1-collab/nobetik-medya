@@ -79,6 +79,7 @@ h1{margin:0;font-size:clamp(14px,calc((100vw - 162px)/10.1),44px);white-space:no
 .ozet{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin:0 0 18px}
 .ozet-satir{display:flex;justify-content:space-between;gap:16px;padding:4px 0}
 .ozet-satir b{font-weight:800;font-variant-numeric:tabular-nums}
+.vhata{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;text-align:center;background:#0B1430;color:#fff;font-size:14px;border-radius:inherit}
 .uret{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}.uret-b{font-weight:800;margin-bottom:8px}.uret-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.uret-g .btn{padding:11px 4px;white-space:nowrap}@media(max-width:360px){.uret-g{grid-template-columns:1fr 1fr}}.uret-d{display:block;width:100%;margin-top:8px}.yen-msg{font-size:14px;line-height:1.45;margin-top:10px;overflow-wrap:anywhere}
 .ozet-ana{font-weight:800;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
@@ -443,6 +444,14 @@ function olcuCiz(it){
   if(p.izl!=null)v("Ort. süre (sn)",p.izl.toFixed(1).replace(".",","));if(p.gec!=null)v("İlk 3 sn geçen","%"+Math.round(p.gec));
   return g}
 
+// Video yüklenemezse kendiliğinden yeniden dener; yine olmazsa "Tekrar dene" düğmesi gösterir (yeni yüklenen video ya da uzun süre açık kalan panel)
+function videoKoru(v,box){
+  const src=v.src;let n=0,uy=null;
+  const yukle=()=>{if(uy){uy.remove();uy=null}v.removeAttribute("src");v.src=src;v.load()};
+  v.addEventListener("error",()=>{if(n<3){n++;setTimeout(yukle,1500*n);return}
+    if(uy)return;uy=el("div","vhata");uy.append(el("div","","Video açılamadı. Olmazsa paneli kapatıp yeniden aç."),dug("btn","Tekrar dene",()=>{n=2;yukle()}));box.append(uy)});
+  v.addEventListener("loadeddata",()=>{n=0;if(uy){uy.remove();uy=null}})}
+
 // ===== İçerik kartları =====
 function card(it){
   const [k,kname,ksub]=kindOf(it);
@@ -459,7 +468,7 @@ function card(it){
     const box=el("div",it.tur!=="POST"?"f-v":"f-p");
     if(m.tip==="video"){const v=document.createElement("video");v.src=u+(it.tur==="REEL"?"#t=1.5":"");v.controls=true;v.playsInline=true;v.preload="metadata";
       // durunca kapak karesi (1,5. sn) görünür, oynatınca baştan başlar
-      if(it.tur==="REEL")v.addEventListener("play",()=>{if(Math.abs(v.currentTime-1.5)<.4)v.currentTime=0},{once:true});box.append(v)}
+      if(it.tur==="REEL")v.addEventListener("play",()=>{if(Math.abs(v.currentTime-1.5)<.4)v.currentTime=0},{once:true});box.append(v);videoKoru(v,box)}
     else{const im=document.createElement("img");im.src=u;im.alt=m.alt||("Görsel "+(i+1));im.loading="lazy";box.append(im)}
     strip.append(box);
   });
