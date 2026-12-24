@@ -1,0 +1,15 @@
+{
+ "guncelleme": "2026-12-24T16:15:00Z",
+ "kaynak": "Metricool IGRE (yayından 48 saat geçmiş Reels)",
+ "reels": [
+  {"id": "2026-11-28-1000", "izlenme": 1379, "ort_sure_sn": 7.25, "ilk3_gecen_yuzde": 75.3, "paylasim": 1, "kaydetme": 3, "kanca": "Gece 03:17 açılış kartı + 'o kelimeyi söyledi'", "uzunluk_sn": 30},
+  {"id": "2026-12-05-1000", "izlenme": 1367, "ort_sure_sn": 8.56, "ilk3_gecen_yuzde": 67.4, "paylasim": 0, "kaydetme": 0, "kanca": "açılış kartı + yemek molası", "uzunluk_sn": 30},
+  {"id": "2026-12-05-1000-b", "izlenme": 1330, "ort_sure_sn": 8.43, "ilk3_gecen_yuzde": 68.6, "paylasim": 3, "kaydetme": 0, "kanca": "aynı video, ikinci gönderim", "uzunluk_sn": 30},
+  {"id": "2026-12-12-1000", "izlenme": 1247, "ort_sure_sn": 11.49, "ilk3_gecen_yuzde": 61.6, "paylasim": 0, "kaydetme": 0, "kanca": "saat saat ilerleyen gün (16:00 → 08:00)", "uzunluk_sn": 32}
+ ],
+ "dersler": [
+  "İlk 3 saniyede geçen hâlâ %60'ın üstünde: açılış kartı yok, ilk karede hareket ve yarım cümle.",
+  "Saatle ilerleyen hikâye en uzun izlendi (11,5 sn): somut saat/sayaç ilerlemesi kullan.",
+  "Ortalama izleme 7–11 sn: video 15–20 sn, cevap sonda, son kare başa bağlanır."
+ ]
+}
