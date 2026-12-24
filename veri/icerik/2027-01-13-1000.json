@@ -1,0 +1,44 @@
+{
+ "tarih": "2027-01-13",
+ "saat": "10:00",
+ "tur": "REEL",
+ "baslik": "Hemşire Sözlüğü: “Hemen geliyorum” kaç dakika? (hemen)",
+ "aciklama": "\"Hemen geliyorum\" kaç dakika sürer? Bunu \"hemen\" deyip 24 dakika sonra gelen nöbet arkadaşına gönder. 😄\n\nhemen (zarf)\n1. Sözlükte: beklemeden, şimdi.\n2. Serviste: sıradaki üç işten sonra. ⏱️\n\n03:17'de zil çaldı. Sonra ilaç, telefon, doktor… Ela 03:41'de geldi.\n\nSenin \"hemen\"in kaç dakika sürüyor? Yoruma yaz. 👇\n\nHemşire Sözlüğü 📚\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #hemşiresözlüğü #nöbet #nöbetik",
+ "medya": [
+  {
+   "id": "460bbb4183f533078e49cbbc61a40057",
+   "tip": "video",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/hemsire-sozlugu-3-3d.mp4",
+   "alt": "3D animasyon: Gece 03:17'de zil çalar, Ela \"Hemen geliyorum!\" der. Zeynep ilaç, Mert telefon, Burak doktor için seslenir; Ela her seferinde \"Hemen!\" der ve saat ilerledikçe yorulur. 03:41'de \"Geldim!\" der. Sözlük sayfası: hemen, serviste sıradaki üç işten sonra."
+  }
+ ],
+ "durum": "onaylandi",
+ "not": "",
+ "seri": "hemsire-sozlugu",
+ "gecmis": [
+  {
+   "olay": "üretildi",
+   "not": "panel isteği (1 aylık), 3D, ElevenLabs 159 kredi",
+   "t": "2026-12-24T18:27:00Z"
+  },
+  {
+   "olay": "sıraya alındı",
+   "not": "",
+   "t": "2026-12-24T18:27:30Z"
+  }
+ ],
+ "metricool": [
+  {
+   "uuid": "-4603989038859138520"
+  }
+ ],
+ "guncelleme": "2026-12-24T18:27:27Z",
+ "ai": true,
+ "kapak": {
+  "id": "c7f3b342af75a36a5473e00f104d13e4",
+  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2027-01-13-hemen-kac-dakika.jpg",
+  "alt": "“Hemen geliyorum” kaç dakika sürer?"
+ },
+ "begeni": null,
+ "begeniT": null
+}
