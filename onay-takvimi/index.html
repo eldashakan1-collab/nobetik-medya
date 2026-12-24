@@ -229,6 +229,11 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
 .pen{display:flex;gap:6px;align-items:center}.pen select{flex:1 1 112px}.pen input[type=time]{flex:0 1 96px;padding:9px 6px;text-align:center}
 @media(max-width:600px){.pen{gap:5px}.pen select{padding:9px 4px}.pen input[type=time]{flex:0 0 68px}.pen input[type=time]::-webkit-calendar-picker-indicator{display:none}.pen .btn{width:42px}.s12 .pen{flex-wrap:wrap}.s12 .pen input[type=time]{flex:1 1 104px;order:2}}.pen .btn{width:46px;padding:0;font-size:20px;flex:none}
 .pen-kural{min-height:56px}
+.rgrup{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px}.rgrup b{font-size:15px}
+.renk{display:flex;gap:8px;align-items:center}.renk input[type=color]{-webkit-appearance:none;appearance:none;width:46px;height:46px;padding:0;border:1px solid var(--mute);border-radius:12px;background:none;overflow:hidden;flex:none;cursor:pointer}.renk input[type=color]::-webkit-color-swatch-wrapper{padding:0}.renk input[type=color]::-webkit-color-swatch{border:0}
+.renk input[type=text]{flex:1 1 0;min-width:0;font-variant-numeric:tabular-nums;text-transform:uppercase}.renk input.yanlis{border-color:var(--red)}.renk .btn{width:46px;padding:0;font-size:20px;flex:none}
+.mgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.mgal figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid}.mgal .zem{background:#EFF6FF;height:130px;display:grid;place-items:center;padding:10px;min-height:0}.mgal img{max-width:100%;max-height:110px;object-fit:contain;display:block}
+.mgal figcaption{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 6px 6px 12px;font-size:14px;font-weight:600;overflow-wrap:anywhere}.mgal .kalem{width:40px;height:40px}
 .ayar-kayit{position:sticky;bottom:-24px;display:flex;gap:12px;align-items:center;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 32px;margin-bottom:-24px;z-index:2}.ayar-kayit .btn{flex:none}
 .tarihler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(max-width:420px){.tarihler{grid-template-columns:1fr}}
 .klist{display:grid;gap:10px}.klist>div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px;font-size:15px;overflow-wrap:anywhere}
@@ -247,6 +252,19 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
   <label for="cfgBas">Hizmet başlangıç tarihi</label>
   <input type="date" id="cfgBas">
   <div class="kucuk">PDF rapor bu tarihten önceki ve sonraki paylaşımları karşılaştırır. Boş bırakılırsa paneldeki ilk içeriğin tarihi kullanılır. </div>
+  <h3>Marka renkleri</h3>
+  <div class="kucuk">Yeni içerikler bu renklerle hazırlanır. Renge dokunup değiştirebilir ya da kodunu yazabilirsin.</div>
+  <div id="mRenk" class="pen-lst"></div>
+  <span class="msg" id="mMsg" role="status"></span>
+  <h3>Logo</h3>
+  <div class="kucuk">İlk sıradaki logo içeriklerde kullanılır. Saydam zeminli PNG en iyisi.</div>
+  <div class="mgal" id="mLogo"></div>
+  <div class="actions"><button class="btn rev" id="mLogoEkle" type="button">+ Logo ekle</button><span class="msg" id="mLogoMsg" role="status"></span></div>
+  <h3>Maskot</h3>
+  <div class="kucuk">Uygun olduğunda gönderi ve Story'lerde kullanılır.</div>
+  <div class="mgal" id="mMaskot"></div>
+  <div class="actions"><button class="btn rev" id="mMaskotEkle" type="button">+ Maskot ekle</button><span class="msg" id="mMaskotMsg" role="status"></span></div>
+  <input type="file" id="mDosya" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
   <h3>Beğenilerin</h3>
   <div class="kucuk">İçeriklerin altındaki çubukla puan ver. Claude yeni puanları her saat okur, buradaki notları günceller ve yeni içerikleri buna göre hazırlar. Yanlış bir not görürsen sil, bir daha yazmaz.</div>
   <div id="begeniKutu"></div>
@@ -606,6 +624,35 @@ $("kuralEkle").onclick=async()=>{const ta=$("yeniKural"),t=ta.value.trim(),m=$("
   try{const d=new Date(),y=rules.concat([{baslik:t.length>80?t.slice(0,80)+"…":t,metin:t.length>80?t:"",tarih:d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear(),kaynak:"kullanici"}]);
     await db.collection("ayarlar").doc("kurallar").update({liste:y,guncelleme:nowIso()});rules=y;ta.value="";renderRules();m.textContent="Eklendi. Claude her çalışmada bu kurala uyar."}
   catch(e){m.textContent="Eklenemedi: "+errText(e)}finally{b.disabled=false}};
+// --- Marka: renkler, logo, maskot ---
+const RGRUP=[["ana","Ana marka rengi (Primary)","Markanın kimliğini temsil eder. Logo ve tasarımlarda öne çıkar."],["ikincil","İkincil renk (Secondary)","Ana rengi tamamlar ve tasarıma uyum sağlar."],["yardimci","Yardımcı renk (Accent)","Dikkat çekmek ve önemli detayları vurgulamak için kullanılır."],["arkaplan","Arka plan rengi (Background)","Instagram gönderilerinin zemininde kullanılır."],["notr","Nötr renk (Neutral)","Yazılar, çizgiler ve sade tasarımlar için kullanılır."]];
+let marka=null,markaKirli=false,markaTm=null,markaSira=Promise.resolve(true);
+const HEX=/^#[0-9A-F]{6}$/;
+const markaYaz=(yama,msg)=>markaSira=markaSira.then(async()=>{if(!db){msg.textContent="Kaydedilemedi: bağlantı yok.";return false}
+  try{await db.collection("ayarlar").doc("marka").update(Object.assign(yama(),{guncelleme:nowIso()}));const t=new Date();msg.textContent="Kaydedildi · "+pad(t.getHours())+":"+pad(t.getMinutes());return true}
+  catch(e){msg.textContent="Kaydedilemedi: "+errText(e);return false}});
+let markaSurum=0;const renkYaz=()=>{clearTimeout(markaTm);const v=markaSurum;return markaYaz(()=>({renkler:JSON.parse(JSON.stringify(marka.renkler))}),$("mMsg")).then(ok=>{if(ok&&v===markaSurum)markaKirli=false})};
+const renkKirli=()=>{markaKirli=true;markaSurum++;$("mMsg").textContent="Kaydediliyor…";clearTimeout(markaTm);markaTm=setTimeout(renkYaz,700)};
+const renkHemen=()=>{if(markaKirli)renkYaz()};addEventListener("pagehide",renkHemen);document.addEventListener("visibilitychange",()=>{if(document.hidden)renkHemen()});
+function renkCiz(){const box=$("mRenk");box.textContent="";if(!marka){box.append(el("div","kucuk","Yükleniyor…"));return}const R=marka.renkler=marka.renkler||{};
+  RGRUP.forEach(([k,ad,acik])=>{const g=el("div","rgrup"),l=R[k]=Array.isArray(R[k])?R[k]:[];g.append(el("b","",ad),el("div","kucuk",acik));
+    l.forEach((h,i)=>{const r=el("div","renk"),c=document.createElement("input"),t=document.createElement("input");c.type="color";c.value=h.toLowerCase();t.type="text";t.value=h;t.maxLength=7;t.spellcheck=false;t.autocapitalize="characters";c.setAttribute("aria-label",ad+" "+(i+1)+" rengini seç");t.setAttribute("aria-label",ad+" "+(i+1)+" kodu");
+      c.oninput=()=>{l[i]=c.value.toUpperCase();t.value=l[i];t.classList.remove("yanlis");renkKirli()};
+      t.oninput=()=>{let v=t.value.trim().toUpperCase();if(v&&v[0]!=="#")v="#"+v;const ok=HEX.test(v);t.classList.toggle("yanlis",!ok);if(ok&&v!==l[i]){l[i]=v;c.value=v.toLowerCase();renkKirli()}};
+      t.onblur=()=>{t.value=l[i];t.classList.remove("yanlis")};
+      const x=dug("btn rev","×",()=>{l.splice(i,1);renkKirli();renkCiz()});x.setAttribute("aria-label",h+" rengini sil");r.append(c,t,x);g.append(r)});
+    const e=dug("btn rev","+ Renk ekle",()=>{l.push("#1D4ED8");renkKirli();renkCiz()});e.style.justifySelf="start";g.append(e);box.append(g)})}
+function galCiz(alan,kutuId,msgId){const box=$(kutuId);box.textContent="";const l=marka&&Array.isArray(marka[alan])?marka[alan]:[];if(!l.length){box.append(el("div","kucuk","Henüz eklenmedi."));return}
+  l.forEach(m=>{const f=el("figure"),z=el("div","zem"),im=document.createElement("img"),c=el("figcaption"),sil=dug("kalem cop","");im.src=blobUrl(m);im.alt=m.ad||"";z.append(im);sil.innerHTML=COP;sil.setAttribute("aria-label",(m.ad||"Görsel")+" sil");let tm=null;
+    sil.onclick=async()=>{if(!tm){sil.classList.add("on");$(msgId).textContent="Silmek için tekrar dokun.";tm=setTimeout(()=>{tm=null;sil.classList.remove("on");$(msgId).textContent=""},4000);return}clearTimeout(tm);sil.disabled=true;
+      if(await markaYaz(()=>({[alan]:(marka[alan]||[]).filter(x=>x.id!==m.id)}),$(msgId))){marka[alan]=(marka[alan]||[]).filter(x=>x.id!==m.id);galCiz(alan,kutuId,msgId)}else sil.disabled=false};
+    c.append(el("span","",m.ad||"Görsel"),sil);f.append(z,c);box.append(f)})}
+const markaCiz=()=>{renkCiz();galCiz("logolar","mLogo","mLogoMsg");galCiz("maskotlar","mMaskot","mMaskotMsg")};
+let mAlan=null;[["mLogoEkle",["logolar","mLogo","mLogoMsg"]],["mMaskotEkle",["maskotlar","mMaskot","mMaskotMsg"]]].forEach(([id,a])=>$(id).onclick=()=>{mAlan=a;$("mDosya").value="";$("mDosya").click()});
+$("mDosya").onchange=async()=>{const f=$("mDosya").files[0],a=mAlan;if(!f||!a)return;const msg=$(a[2]);if(f.size>10*1048576){msg.textContent="Dosya en fazla 10 MB olabilir.";return}msg.textContent="Yükleniyor…";
+  try{const as=await use("assets");if(!as)throw{message:"bu görünümde dosya yüklenemiyor"};const y=await as.upload(f),m={id:y.id,ad:f.name.replace(/\.[^.]+$/,"").slice(0,40),kaynak:"kullanici",t:nowIso()};
+    if(await markaYaz(()=>({[a[0]]:(marka[a[0]]||[]).concat([m])}),msg)){marka[a[0]]=(marka[a[0]]||[]).filter(x=>x.id!==m.id).concat([m]);galCiz(...a)}}
+  catch(e){msg.textContent="Eklenemedi: "+errText(e)}};
 // --- Beğeniler ---
 function begeniGrup(it){const s=seriAdi(it);if(it.tur==="REEL")return s?"Reels · "+s:"Reels";const k=kindOf(it)[0];return k==="STORY"?"Story":k==="CAROUSEL"?"Karusel":"Tek görsel gönderi"}
 function cubukSatir(ad,sag,yuzde){const r=el("div","bs"),z=el("div","bz"),i=el("i");i.style.width=Math.max(yuzde,1.5)+"%";z.append(i);r.append(el("span","",ad),el("b","",sag),z);return r}
@@ -622,7 +669,7 @@ function begeniCiz(){const box=$("begeniKutu");box.textContent="";const p=items.
       try{const y=nt.filter((_,j)=>j!==i),sl=((begeniDoc.silinen)||[]).concat([x.metin||""]).slice(-40);await db.collection("ayarlar").doc("begeni").update({notlar:y,silinen:sl,guncelleme:nowIso()});begeniDoc=Object.assign({},begeniDoc,{notlar:y,silinen:sl});begeniCiz()}
       catch(e){s.disabled=false;s.textContent="Silinemedi, tekrar dene"}});ul.append(li)});box.append(ul)}
 const ayarAcik=()=>!$("ayarPanel").hidden;
-function ayarAc(){$("ayarPanel").hidden=false;$("ayarBtn").setAttribute("aria-expanded","true");document.documentElement.classList.add("kilitli");if(!ayarKirli)cfgMsg("Değişiklikler kendiliğinden kaydedilir.");renderWin();renderRules();begeniCiz();$("ayarPanel").scrollTop=0;$("ayarKutu").focus({preventScroll:true})}
+function ayarAc(){$("ayarPanel").hidden=false;$("ayarBtn").setAttribute("aria-expanded","true");document.documentElement.classList.add("kilitli");if(!ayarKirli)cfgMsg("Değişiklikler kendiliğinden kaydedilir.");renderWin();renderRules();begeniCiz();markaCiz();$("ayarPanel").scrollTop=0;$("ayarKutu").focus({preventScroll:true})}
 let ayarKapaniyor=false;
 async function ayarKapat(){if(ayarKapaniyor||!ayarAcik())return;ayarKapaniyor=true;try{if(ayarKirli&&!(await ayarKaydet()))return}finally{ayarKapaniyor=false}
   $("ayarPanel").hidden=true;$("ayarBtn").setAttribute("aria-expanded","false");document.documentElement.classList.remove("kilitli");$("ayarBtn").focus({preventScroll:true})}
@@ -823,7 +870,8 @@ let sonImza="";
 use("db").then(d=>{
   db=d;
   if(!d){clearTimeout(timer);hata("Takvime erişilemedi (oturum açık değil).");return}
-  d.collection("ayarlar").onSnapshot(snap=>{const b=belgeler(snap),sy=b.find(x=>x._id==="sistem"),kr=b.find(x=>x._id==="kurallar"),bg=b.find(x=>x._id==="begeni");
+  d.collection("ayarlar").onSnapshot(snap=>{const b=belgeler(snap),sy=b.find(x=>x._id==="sistem"),kr=b.find(x=>x._id==="kurallar"),bg=b.find(x=>x._id==="begeni"),mk=b.find(x=>x._id==="marka");
+    if(mk&&!markaKirli){const yeni=JSON.stringify([mk.renkler,mk.logolar,mk.maskotlar])!==JSON.stringify(marka&&[marka.renkler,marka.logolar,marka.maskotlar]);if(yeni){marka=JSON.parse(JSON.stringify(mk));if(ayarAcik()&&!$("mRenk").contains(document.activeElement))markaCiz()}}
     let yeniPen=false;if(sy&&!ayarKirli&&!ayarIs&&!(ayarAcik()&&$("ayarKutu").contains(document.activeElement)&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))){const p=penNorm(sy.pencereler);if(p&&JSON.stringify(p)!==JSON.stringify(pens)){pens=p;yeniPen=true}genelNot=sy.not||"";baslangic=sy.baslangic||"";senkron=sy.senkron||""}
     if(kr)rules=Array.isArray(kr.liste)?kr.liste:[];if(bg)begeniDoc=bg;
     if(ayarAcik()){if(yeniPen)renderWin();renderRules();begeniCiz()}},()=>{});
