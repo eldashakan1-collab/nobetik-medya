@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-22T13:32:15Z",
+ "guncelleme": "2026-12-24T05:00:40Z",
  "liste": [
   {
    "baslik": "1. \"Gündüz/gece dengesi\" diye bir özellik YOK",
@@ -13,7 +13,7 @@
   },
   {
    "baslik": "3. Bütün içerikler FLAT (düz) çizim tarzında",
-   "metin": "Düz, tek renk dolgular; gradyan, parıltı ve gölge yok; sade geometrik şekiller. Reels'te render öncesi tools/flatten.py. (21 Aralık'tan itibaren Kling karakterli içeriklerde kural 11 geçerli.)",
+   "metin": "Düz, tek renk dolgular; gradyan, parıltı ve gölge yok; sade geometrik şekiller. Yalnızca karaktersiz gönderi, karusel ve Story için geçerli. Reels'ler 24 Aralık'tan beri 3D (kural 15); karakterli içeriklerde kural 11 geçerli.",
    "tarih": "6 Aralık 2026"
   },
   {
@@ -65,6 +65,16 @@
    "baslik": "13. Beğeni çubuğu: zevkin puanlardan öğrenilir",
    "metin": "Her içeriğin altındaki çubukla 0–10 puan verirsin. Claude yeni içerik hazırlamadan önce puanlarından çıkan notları okur: sevdiğin özellikleri kullanır, sevmediklerinden kaçınır, yaklaşık her dört içerikten birinde yeni bir şey dener. Kurallar, doğrulanmış iddialar ve seri ayarların puanlardan önce gelir. 0–3 puan verdiğin ve onaylamadığın içerik kendiliğinden yayına gitmez, sana sorulur.",
    "tarih": "22 Aralık 2026"
+  },
+  {
+   "baslik": "14. Bütün Reels'lerde ilk 3 saniye ve kapak merak uyandırır",
+   "metin": "Reels ilk 3 saniyede merak uyandıran bir kancayla başlar: yarım bırakılmış bilgi, beklenmedik bir soru ya da şaşırtıcı bir an. Seri adı kartıyla açılmaz; seri adı yalnızca küçük etikettir. Kapak çok önemlidir: büyük ve ifadeli yüz, dikkat çeken renk, en fazla 7 kelimelik iri kanca başlık. Başlık cevabı söylemez ama yanıltmaz; cevap videonun içinde verilir. Kapak karesi videonun 1,5. saniyesidir ve küçük boyda da okunmalıdır. Bütün Reels'ler için geçerlidir.",
+   "tarih": "24 Aralık 2026"
+  },
+  {
+   "baslik": "15. Reels'ler 3D üretilir",
+   "metin": "Bütün Reels'ler 3D animasyon tarzında olur: 3D karakterler (Ela, Burak, Zeynep, Mert), 3D mekân, eşya ve yazı. Reels'te düz çizim kullanılmaz. Takvimde bekleyen eski düz çizim Reels'ler 3D'ye çevrildi.",
+   "tarih": "24 Aralık 2026"
   }
  ]
 }

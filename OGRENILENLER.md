@@ -76,3 +76,17 @@ Nasıl çalışır:
 - Tarih: 22 Aralık 2026 · Kullanıcı kararı: "Her gönderinin altına ne kadar beğendiğini gösteren bir çubuk olsun, ben ona göre Claude öğretsin beğendiklerimi"
 - Kural: Panelde her içeriğin altında 0–10 beğeni çubuğu var (`icerik.begeni`, `begeniT`). Yeni içerik üretmeden önce `ayarlar/begeni.notlar` okunur: her yeni içerikte en az iki "seviyor" özelliği kullanılır, "sevmiyor" özelliklerinden kaçınılır, yaklaşık her dört içerikten birinde yeni bir şey denenir. Bu dosyadaki kurallar, doğrulanmış iddialar, seri ve sıklık ayarları beğeni notlarından önce gelir.
 - 0–3 puan verilen ve onaylanmamış içerik otomatik onaylanmaz (kural 9'un istisnası); kullanıcıya bildirilir. Onaylanmış içerik puana bakılarak kendiliğinden değiştirilmez.
+
+### 14. Bütün Reels'lerde ilk 3 saniye ve kapak merak uyandırır
+- Tarih: 24 Aralık 2026 · Kullanıcının notu: "Reels üretirken ilk 3 saniye merak uyandırsın, kapak fotoğrafı çok önemli, merak uyandıran dikkat çekici ve kanca başlıklar kullan, bu kurallar tüm Reels'ler için geçerli"
+- Kural:
+  - İlk 3 saniye bir kancadır: yarım bırakılmış bilgi, beklenmedik soru ya da şaşırtıcı an. Seri adı kartıyla AÇILMAZ; seri adı yalnızca küçük etikettir.
+  - Kapak = videonun 1,5. saniyesindeki kare. Büyük ve ifadeli yüz, dikkat çeken renk, en fazla 7 kelimelik iri kanca başlık (en az 110 px). Profil ızgarası 3:4 kırptığı için yüz ve başlık y 240–1680 arasında kalır; 200 px genişlikte küçültülünce de okunur.
+  - Başlık cevabı söylemez ama yanıltmaz: merakın cevabı videonun içinde verilir. Doğrulanmamış iddia, korku ve tık tuzağı yok.
+  - Kapanış yine bir yorum sorusudur.
+
+### 15. Reels'ler 3D üretilir
+- Tarih: 24 Aralık 2026 · Kullanıcının notu: "Reels'leri 3D olarak üret, şu ankileri 3D'ye çevir tarz olarak"
+- Kural: Bütün Reels'ler 3D animasyon tarzında: 3D karakterler (kural 11), 3D mekân, eşya ve yazı. Reels'te düz çizim kullanılmaz; kural 3 Reels için geçersizdir.
+- Uygulama: Takvimde bekleyen 26 Aralık, 2 Ocak ve 16 Ocak Reels'leri 3D'ye çevrildi; 9 Ocak zaten 3D'ydi, açılışı kural 14'e göre yenilendi.
+
