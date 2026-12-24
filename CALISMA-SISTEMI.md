@@ -6,7 +6,7 @@ Claude'un ne zaman ve hangi kurallarla çalıştığı yönetim panelinin sağ �
 1. **Sistem çalışma günleri ve saatleri**: her satır bir pencere (gün, başlangıç, bitiş, ×) ve altında "Bu günün kuralları" kutusu; "+ Gün ekle" (aynı güne birden fazla pencere; çakışan saatler kaydedilmez).
 2. **Genel kurallar** kutusu: her çalışmanın başında okunur.
 3. **Hizmet başlangıç tarihi**: Performans sekmesindeki "öncesi ve sonrası" karşılaştırması için (boşsa paneldeki ilk içeriğin tarihi).
-4. **Beğenilerin**: puan ortalamaları ve Claude'un çıkardığı notlar.
+4. **Beğeniler** artık Ayarlar'da değil, ana sekmelerde: puan ortalamaları ve Claude'un çıkardığı notlar.
 5. **Kurallar** listesi: sistemin öğrendiği kurallar (OGRENILENLER.md'den) ve kullanıcının "Kural ekle" ile eklediği kurallar (kaynak "kullanici"; panelden silinebilir).
 Her değişiklik yaklaşık bir saniye içinde kendiliğinden kaydedilir; altta Kaydet düğmesi ve sonuç yazısı da var (24 Aralık 2026).
 
