@@ -72,7 +72,7 @@ Her yeni içeriğe başlamadan önce saati `TZ=Europe/Istanbul date` ile kontrol
    - İlk satır: "✅ Şu yapıldı: <tarih · TÜR · başlık> — <yeni içerik eklendi | revize uygulandı: ne değişti | yayınlandı>"
    - Revizeyse: "📚 Öğrenilen kural: <OGRENILENLER.md'ye eklenen kural, tek cümle>"; kurala takılan başka içerik varsa listele.
    - Ardından "📅 Paylaşım takvimi" başlığıyla bugünden itibaren takvimdeki TÜM içerikler, tarih sırasıyla, her satır: "<gg Ay Gün ss:dd> · <TÜR> · <başlık> · <✅ sırada | ✏️ düzeltilecek | 📢 yayınlandı>"
-   - Son satır: [**▶ Firma Yönetim Paneli**](https://claude.ai/artifact/6aVjrvGnLgUtYimYbizT59) (adres açık yazılmaz)
+   - Son satır: bağlantı yok; panelin yapıt kartı gösterilir (OGRENILENLER kural 17)
    Pencere sonunda ayrıca özet gönderme (raporlar yeterli). Hiçbir değişiklik olmadıysa mesaj gönderme.
 7. Takvime yazılamazsa (araç yok/hata): dosyaları yine repoya koy, kullanıcıya görselleri ve açıklamayı mesajla gönder, sorunu kısaca bildir. Panele yazılamayan içeriği Metricool'a da gönderme.
 
