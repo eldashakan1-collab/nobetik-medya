@@ -1,0 +1,45 @@
+# Reels kapağı (1080x1920 JPG): videodan ayrı, kanca başlıklı. python3 kapak.py <ad> <çıktı.jpg>   Yazılar: yazi3d.py kp/yazi.json kp/yazi
+# Kurallar: yüz ve başlık y 240-1680 (profil ızgarası 3:4 kırpar); en fazla 7 kelime; beyaz + marka sarısı 3D yazı; karakterde beyaz kontur; 200 px'te okunmalı.
+import sys; sys.path.insert(0,'/home/claude/b3d')
+from kukla import *
+W,H=1080,1920; KS='/home/claude/nobetik-medya/karakterler/kesim/'
+hx=lambda s:tuple(int(s[i:i+2],16) for i in(5,3,1))
+def isin(ic,dis,cx=540,cy=1080,n=22,guc=.10,faz=.0):          # ışın demetli zemin (marka renkleri)
+    Y,X=np.mgrid[0:H,0:W].astype(np.float32); d=np.hypot(X-cx,(Y-cy)*.8)/1150; d=np.clip(d,0,1)[...,None]; z=np.float32(hx(ic))*(1-d)+np.float32(hx(dis))*d
+    a=np.arctan2(Y-cy,X-cx)+faz; s=np.clip(np.sin(a*n)*9,-1,1)[...,None]*guc*np.clip(1.15-d,0,1); return np.clip(z*(1+s)+s*26,0,255).astype(np.uint8)
+def yukle(ad,gen,cx,alt,rot=0,ayna=False,kaz=(1,1,1),kes=None):   # kesimi genişliğe göre büyüt, alt ortası (cx,alt)
+    a=cv2.imread(KS+ad+'.webp',-1)
+    if kes: a=a[:int(a.shape[0]*kes)]
+    a=a[:,::-1] if ayna else a; o=gen/a.shape[1]; a=np.float32(a); a[...,:3]*=a[...,3:]/255; h,w=a.shape[:2]
+    M=cv2.getRotationMatrix2D((w/2,h),rot,o); M[0,2]+=cx-w/2; M[1,2]+=alt-h; r=cv2.warpAffine(a,M,(W,H),flags=cv2.INTER_CUBIC,borderValue=0); r=np.clip(r,0,255)
+    y=cv2.GaussianBlur(r[...,:3],(0,0),2.2); r[...,:3]=np.clip(r[...,:3]*1.55-y*.55,0,255)*np.float32(kaz); r[...,:3]=np.minimum(r[...,:3],r[...,3:]); return 0,0,r.astype(np.uint8)
+def sil(k,x0=0,y0=None,x1=W,y1=H):
+    d=k[2].copy(); m=np.zeros((H,W),np.uint8); m[(y0 or 0):y1,x0:x1]=1; return 0,0,d*m[...,None]
+def kontur(im,k,kal=11,renk='#FFFFFF',g=.5):                    # gölge + çıkartma konturu + karakter
+    golge(im,k,0,26,44,g,renk=(48,20,8)); a=k[2][...,3]; a=np.where(a>110,255,0).astype(np.uint8); a=cv2.morphologyEx(a,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(41,41))); e=cv2.dilate(a,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*kal+1,)*2)); e=cv2.GaussianBlur(e,(0,0),1.6); hl=cv2.convertScaleAbs(cv2.GaussianBlur(e,(0,0),22),alpha=.55); e=cv2.max(e,hl)
+    c=np.float32(hx(renk)); l=np.dstack([np.float32(e)*c[i]/255 for i in range(3)]+[np.float32(e)]).astype(np.uint8); bas(im,(k[0],k[1],l)); bas(im,k)
+Yz=lambda n:Sprite('kp/yazi/'+n+'.png')
+def yaz(im,n,x,y,o=1.,rot=0): k=Yz(n).katman(x,y,o,rot=rot); golge(im,k,0,16,20,.6,renk=(40,14,4)); bas(im,k)
+def alt_koyu(im,y0=1500,renk='#0B1430',g=.85):
+    m=(np.clip((np.arange(H)-y0)/(H-y0),0,1)**1.2*g)[:,None,None]; im[:]=(im*(1-m)+np.float32(hx(renk))*m).astype(np.uint8)
+def a():
+    im=isin('#3B82F6','#1E3A8A',cy=1150); 
+    kontur(im,yukle('burak-ifade1',760,900,1990,rot=6)); kontur(im,yukle('mert-ifade2',800,205,2010,rot=-5,)); kontur(im,yukle('zeynep-ifade2',1040,555,2110),13)
+    yaz(im,'sa',540,262); yaz(im,'a1',540,380,1.05,-3); yaz(im,'a2',540,690,.86,-3); return im
+def b():
+    im=isin('#2563EB','#0B1430',cy=1120); k=Kukla('ela-ana',1.35,isle=yorgun('ela',3),agiz=yorgun_agiz('ela',3)).katman(.3,590,2560,.86,goz=0); kontur(im,k,13)
+    yaz(im,'sb',540,262); yaz(im,'b1',540,385,1.0,-2); yaz(im,'b2',540,590,1.0,-2)
+    for j in range(10): n='tasB' if j==0 else 'tasK' if j==9 else 'tasS'; q=Sprite('e2/'+n+'.png').katman(540+(j-4.5)*103,1590+1.2*(j-4.5)**2,.52,rot=(j-4.5)*1.8); golge(im,q,0,14,14,.6); bas(im,q)
+    return im
+def c():
+    sol=isin('#FBBF24','#F59E0B',cy=1150,guc=.08); sag=isin('#1E3A8A','#0B1430',cy=1150,guc=.05)
+    kontur(sol,yukle('zeynep-ifade1',1120,470,2010)); kontur(sag,yukle('zeynep-ifade3',1060,620,1980,ayna=True,kaz=(.82,.60,.50)),13,'#93C5FD')
+    X=np.arange(W)[None,:]; Y=np.arange(H)[:,None]; s=X-(540+(960-Y)*.10); m=np.clip(s+.5,0,1)[...,None]; im=(sol*(1-m)+sag*m).astype(np.uint8); l=np.clip(9-np.abs(s),0,1)[...,None]; im=(im*(1-l)+255*l).astype(np.uint8)
+    yaz(im,'sc',540,262); yaz(im,'c1',540,385,1.0,-2); yaz(im,'c2',540,1535,.93,-2); return im
+def d():
+    z=oku('p3/kos-04.png')[...,:3]; z=cv2.resize(z,(W,H),interpolation=cv2.INTER_AREA); h=cv2.cvtColor(z,cv2.COLOR_BGR2HSV); h[...,0]=np.where((h[...,0]>110)&(h[...,0]<160),110,h[...,0]); z=cv2.cvtColor(h,cv2.COLOR_HSV2BGR)
+    im=np.zeros((H,W,3),np.float32); 
+    for i in range(12): s=1+.014*i; im+=cv2.warpAffine(z,np.float32([[s,0,540*(1-s)],[0,s,900*(1-s)]]),(W,H))
+    im=(im/12*1.08).clip(0,255).astype(np.uint8); kontur(im,yukle('mert-ifade2',1180,560,2010,rot=-7),13)
+    k=Sprite('e2/saat-0324.png').katman(540,300,.78,rot=-2); golge(im,k,0,14,18,.6); bas(im,k); yaz(im,'d1',540,455,.86,-3); yaz(im,'d2',540,645,1.0,-3); return im
+if __name__=='__main__': cv2.imwrite(sys.argv[2],globals()[sys.argv[1]](),[1,93])
