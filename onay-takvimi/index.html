@@ -229,6 +229,7 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
 .pen{display:flex;gap:6px;align-items:center}.pen select{flex:1 1 112px}.pen input[type=time]{flex:0 1 96px;padding:9px 6px;text-align:center}
 @media(max-width:600px){.pen{gap:5px}.pen select{padding:9px 4px}.pen input[type=time]{flex:0 0 68px}.pen input[type=time]::-webkit-calendar-picker-indicator{display:none}.pen .btn{width:42px}.s12 .pen{flex-wrap:wrap}.s12 .pen input[type=time]{flex:1 1 104px;order:2}}.pen .btn{width:46px;padding:0;font-size:20px;flex:none}
 .pen-kural{min-height:56px}
+.ayar-kayit{position:sticky;bottom:-24px;display:flex;gap:12px;align-items:center;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 32px;margin-bottom:-24px;z-index:2}.ayar-kayit .btn{flex:none}
 .tarihler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(max-width:420px){.tarihler{grid-template-columns:1fr}}
 .klist{display:grid;gap:10px}.klist>div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px;font-size:15px;overflow-wrap:anywhere}
 .kural-lst{margin:0;padding:0;list-style:none;display:grid;gap:8px}.kural-lst summary{cursor:pointer;font-weight:600}
@@ -237,7 +238,6 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
 </style>
 <div class="ayar-arka" id="ayarPanel" hidden><div class="ayar-kutu" id="ayarKutu" role="dialog" aria-modal="true" aria-labelledby="ayarBaslik" tabindex="-1">
   <div class="ayar-ust"><h2 id="ayarBaslik">Ayarlar</h2><button class="btn rev kapat" id="ayarX" type="button" aria-label="Ayarları kapat">×</button></div>
-  <p class="msg" id="cfgMsg" role="status" style="margin:0"></p>
   <h3 class="ilk">Sistem çalışma günleri ve saatleri</h3>
   <div class="kucuk">Claude her saat başı bu saatleri okur; pencere dışındaysa içerik üretmez. Her pencerenin altına o güne özel kural yazabilirsin. Aynı gün çakışan saatler kaydedilmez. <span id="cfgSenk"></span></div>
   <div id="cfgWin" class="pen-lst"></div>
@@ -246,7 +246,7 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
   <div class="kucuk">Her çalışmanın başında okunur (ör. "bu hafta yeni içerik üretme, yalnızca revizeleri yap"). Günün kuralıyla çelişirse günün kuralı geçerli.</div>
   <label for="cfgBas">Hizmet başlangıç tarihi</label>
   <input type="date" id="cfgBas">
-  <div class="kucuk">PDF rapor bu tarihten önceki ve sonraki paylaşımları karşılaştırır. Boş bırakılırsa paneldeki ilk içeriğin tarihi kullanılır. Yukarıdaki ayarlar pencereyi kapatınca kendiliğinden kaydedilir.</div>
+  <div class="kucuk">PDF rapor bu tarihten önceki ve sonraki paylaşımları karşılaştırır. Boş bırakılırsa paneldeki ilk içeriğin tarihi kullanılır. </div>
   <h3>Beğenilerin</h3>
   <div class="kucuk">İçeriklerin altındaki çubukla puan ver. Claude yeni puanları her saat okur, buradaki notları günceller ve yeni içerikleri buna göre hazırlar. Yanlış bir not görürsen sil, bir daha yazmaz.</div>
   <div id="begeniKutu"></div>
@@ -255,6 +255,7 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
   <label for="yeniKural">Yeni kural</label>
   <textarea id="yeniKural" class="pen-kural"></textarea>
   <div class="actions"><button class="btn koyu" id="kuralEkle" type="button">Kural ekle</button><span class="msg" id="kuralMsg"></span></div>
+  <div class="ayar-kayit"><button class="btn koyu" id="cfgKaydet" type="button">Kaydet</button><span class="msg" id="cfgMsg" role="status"></span></div>
 </div></div>
 
 <script>
@@ -564,25 +565,35 @@ function penNorm(p){if(Array.isArray(p))return p.filter(x=>x&&x.gun).map(x=>({gu
   if(p&&typeof p==="object")return Object.keys(p).filter(k=>ESKI_ANAHTAR[k]).map(k=>({gun:ESKI_ANAHTAR[k],bas:p[k].bas||"02:00",bit:p[k].bit||"04:00",kural:p[k].kural||""}));return null}
 let pens=JSON.parse(JSON.stringify(DEFPEN)),genelNot="",baslangic="",senkron="",rules=[],ayarKirli=false,begeniDoc=null;
 const cfgMsg=(t,kotu)=>{const m=$("cfgMsg");m.textContent=t;m.classList.toggle("kotu",!!kotu)};
-const kirli=()=>{ayarKirli=true;cfgMsg("Kaydedilmemiş değişiklik var; pencereyi kapatınca kaydedilir.")};
+let ayarSurum=0,ayarTm=null,ayarIs=null;
+// her değişiklik kısa süre sonra kendiliğinden kaydedilir; uygulama kapatılırsa hemen
+const kirli=()=>{ayarKirli=true;ayarSurum++;cfgMsg("Kaydediliyor…");clearTimeout(ayarTm);ayarTm=setTimeout(ayarKaydet,700)};
+const hemenKaydet=()=>{if(ayarKirli){clearTimeout(ayarTm);ayarKaydet()}};
+addEventListener("pagehide",hemenKaydet);document.addEventListener("visibilitychange",()=>{if(document.hidden)hemenKaydet()});
 function renderWin(){const box=$("cfgWin");box.textContent="";
   pens.forEach((p,i)=>{const blk=el("div","pen-blok"),r=el("div","pen"),g=secici(GUN_AD.map(x=>[x,x]),p.gun,"Gün");
     const b1=document.createElement("input"),b2=document.createElement("input");b1.type=b2.type="time";b1.value=p.bas;b2.value=p.bit;b1.setAttribute("aria-label",p.gun+" başlangıç");b2.setAttribute("aria-label",p.gun+" bitiş");
     const sil=dug("btn rev","×",()=>{pens.splice(i,1);kirli();renderWin()});sil.setAttribute("aria-label",p.gun+" penceresini sil");
     const kr=document.createElement("textarea");kr.className="pen-kural";kr.value=p.kural||"";kr.placeholder="Bu günün kuralları";kr.setAttribute("aria-label",p.gun+" kuralları");
-    g.onchange=()=>{p.gun=g.value;kirli()};b1.onchange=()=>{p.bas=b1.value;kirli()};b2.onchange=()=>{p.bit=b2.value;kirli()};kr.oninput=()=>{p.kural=kr.value;kirli()};
+    g.oninput=g.onchange=()=>{if(p.gun!==g.value){p.gun=g.value;kirli()}};
+    // telefonda saat tekeri her adımda "input" gönderir; ikisini de dinle, boş saati yok say
+    [[b1,"bas"],[b2,"bit"]].forEach(([x,k])=>{x.oninput=x.onchange=()=>{if(x.value&&x.value!==p[k]){p[k]=x.value;kirli()}};x.onblur=()=>{if(!x.value)x.value=p[k]}});kr.oninput=()=>{p.kural=kr.value;kirli()};
     r.append(g,b1,b2,sil);blk.append(r,kr);box.append(blk)});
-  const ek=dug("btn rev","+ Gün ekle",()=>{pens.push({gun:"Cumartesi",bas:"02:00",bit:"04:00",kural:""});kirli();renderWin()});ek.style.justifySelf="start";box.append(ek);
+  const ek=dug("btn rev","+ Gün ekle",()=>{pens.push({gun:GUN_AD.find(x=>!pens.some(p=>p.gun===x))||"Cumartesi",bas:"02:00",bit:"04:00",kural:""});kirli();renderWin()});ek.style.justifySelf="start";box.append(ek);
   $("cfgSenk").textContent=senkron?"Son eşitleme: "+senkron:"";
   if(!ayarKirli){$("cfgNot").value=genelNot;$("cfgBas").value=baslangic}}
 function cakisma(){for(let i=0;i<pens.length;i++){const a=pens[i];if(dk(a.bit)<=dk(a.bas)&&a.bit!=="00:00")return a.gun+" penceresinde bitiş, başlangıçtan sonra olmalı.";
   for(let j=i+1;j<pens.length;j++){const b=pens[j];if(a.gun===b.gun&&dk(a.bas)<dk(b.bit||"24:00")&&dk(b.bas)<dk(a.bit||"24:00"))return a.gun+" günündeki iki pencerenin saatleri çakışıyor."}}return""}
 async function ayarKaydet(){
+  clearTimeout(ayarTm);if(ayarIs){await ayarIs;if(!ayarKirli)return true}
   if(!db){cfgMsg("Kaydedilemedi: bağlantı yok.",1);return false}const c=cakisma();if(c){cfgMsg("Kaydedilmedi: "+c,1);return false}
-  cfgMsg("Kaydediliyor…");
-  try{const n=$("cfgNot").value.trim(),b=$("cfgBas").value||"";await db.collection("ayarlar").doc("sistem").update({pencereler:JSON.parse(JSON.stringify(pens)),not:n,baslangic:b,guncelleme:nowIso()});
-    genelNot=n;baslangic=b;ayarKirli=false;cfgMsg("");bildir("Ayarlar kaydedildi");return true}
-  catch(e){cfgMsg("Kaydedilemedi: "+errText(e),1);return false}}
+  const v=ayarSurum,n=$("cfgNot").value.trim(),b=$("cfgBas").value||"",y=JSON.parse(JSON.stringify(pens));cfgMsg("Kaydediliyor…");
+  ayarIs=(async()=>{try{await db.collection("ayarlar").doc("sistem").update({pencereler:y,not:n,baslangic:b,guncelleme:nowIso()});genelNot=n;baslangic=b;return true}
+    catch(e){cfgMsg("Kaydedilemedi: "+errText(e),1);return false}})();
+  const ok=await ayarIs;ayarIs=null;if(!ok)return false;
+  if(v!==ayarSurum)return ayarKaydet(); // kaydederken yeni değişiklik geldiyse onu da yaz
+  ayarKirli=false;const t=new Date();cfgMsg("Kaydedildi · "+pad(t.getHours())+":"+pad(t.getMinutes()));ozetCiz();renderAllSeri();return true}
+$("cfgKaydet").onclick=ayarKaydet;
 ["cfgNot","cfgBas"].forEach(id=>$(id).addEventListener("input",kirli));
 function renderRules(){const box=$("cfgRules");box.textContent="";if(!rules.length){box.textContent="Henüz kural yok.";return}
   const ol=el("ol","kural-lst");
@@ -611,9 +622,9 @@ function begeniCiz(){const box=$("begeniKutu");box.textContent="";const p=items.
       try{const y=nt.filter((_,j)=>j!==i),sl=((begeniDoc.silinen)||[]).concat([x.metin||""]).slice(-40);await db.collection("ayarlar").doc("begeni").update({notlar:y,silinen:sl,guncelleme:nowIso()});begeniDoc=Object.assign({},begeniDoc,{notlar:y,silinen:sl});begeniCiz()}
       catch(e){s.disabled=false;s.textContent="Silinemedi, tekrar dene"}});ul.append(li)});box.append(ul)}
 const ayarAcik=()=>!$("ayarPanel").hidden;
-function ayarAc(){$("ayarPanel").hidden=false;$("ayarBtn").setAttribute("aria-expanded","true");document.documentElement.classList.add("kilitli");if(!ayarKirli)cfgMsg("");renderWin();renderRules();begeniCiz();$("ayarPanel").scrollTop=0;$("ayarKutu").focus({preventScroll:true})}
+function ayarAc(){$("ayarPanel").hidden=false;$("ayarBtn").setAttribute("aria-expanded","true");document.documentElement.classList.add("kilitli");if(!ayarKirli)cfgMsg("Değişiklikler kendiliğinden kaydedilir.");renderWin();renderRules();begeniCiz();$("ayarPanel").scrollTop=0;$("ayarKutu").focus({preventScroll:true})}
 let ayarKapaniyor=false;
-async function ayarKapat(){if(ayarKapaniyor||!ayarAcik())return;ayarKapaniyor=true;try{if(ayarKirli&&!(await ayarKaydet())){$("ayarPanel").scrollTop=0;return}}finally{ayarKapaniyor=false}
+async function ayarKapat(){if(ayarKapaniyor||!ayarAcik())return;ayarKapaniyor=true;try{if(ayarKirli&&!(await ayarKaydet()))return}finally{ayarKapaniyor=false}
   $("ayarPanel").hidden=true;$("ayarBtn").setAttribute("aria-expanded","false");document.documentElement.classList.remove("kilitli");$("ayarBtn").focus({preventScroll:true})}
 $("ayarBtn").onclick=ayarAc;$("ayarX").onclick=ayarKapat;$("ayarPanel").addEventListener("click",e=>{if(e.target.id==="ayarPanel")ayarKapat()});
 addEventListener("keydown",e=>{if(e.key==="Escape")ayarKapat()});
@@ -799,7 +810,7 @@ if(HOT&&HOT.snapshot)HOT.snapshot(()=>{const f={},rev={};Object.keys(FORM).forEa
   return{gorunum,f,rev,ayar:ayarAcik(),kirli:ayarKirli?{pens,not:$("cfgNot").value,bas:$("cfgBas").value}:null,kural:$("yeniKural").value}});
 function basla(d){d=d||{};show(d.gorunum||location.hash.slice(1));
   Object.entries(d.f||{}).forEach(([a,[b,c]])=>{const x=FORM[a];if(x){x.baslik.value=b;x.aciklama.value=c;}});TASLAK.rev=d.rev||{};
-  if(d.kirli){pens=d.kirli.pens;$("cfgNot").value=d.kirli.not;$("cfgBas").value=d.kirli.bas;ayarKirli=true}if(d.kural)$("yeniKural").value=d.kural;if(d.ayar)ayarAc()}
+  if(d.kirli){pens=d.kirli.pens;$("cfgNot").value=d.kirli.not;$("cfgBas").value=d.kirli.bas;kirli()}if(d.kural)$("yeniKural").value=d.kural;if(d.ayar)ayarAc()}
 ozetCiz();
 if(HOT&&HOT.ready)HOT.ready(basla);else basla((HOT&&HOT.data)||{});
 
@@ -813,9 +824,9 @@ use("db").then(d=>{
   db=d;
   if(!d){clearTimeout(timer);hata("Takvime erişilemedi (oturum açık değil).");return}
   d.collection("ayarlar").onSnapshot(snap=>{const b=belgeler(snap),sy=b.find(x=>x._id==="sistem"),kr=b.find(x=>x._id==="kurallar"),bg=b.find(x=>x._id==="begeni");
-    if(sy&&!ayarKirli){const p=penNorm(sy.pencereler);if(p)pens=p;genelNot=sy.not||"";baslangic=sy.baslangic||"";senkron=sy.senkron||""}
+    let yeniPen=false;if(sy&&!ayarKirli&&!ayarIs&&!(ayarAcik()&&$("ayarKutu").contains(document.activeElement)&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))){const p=penNorm(sy.pencereler);if(p&&JSON.stringify(p)!==JSON.stringify(pens)){pens=p;yeniPen=true}genelNot=sy.not||"";baslangic=sy.baslangic||"";senkron=sy.senkron||""}
     if(kr)rules=Array.isArray(kr.liste)?kr.liste:[];if(bg)begeniDoc=bg;
-    if(ayarAcik()){if(!ayarKirli)renderWin();renderRules();begeniCiz()}},()=>{});
+    if(ayarAcik()){if(yeniPen)renderWin();renderRules();begeniCiz()}},()=>{});
   d.collection("seri").onSnapshot(snap=>{seriler=belgeler(snap);renderAllSeri();render()},()=>{});
   d.collection("icerik").onSnapshot(snap=>{
     clearTimeout(timer);hata("");

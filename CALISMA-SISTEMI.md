@@ -8,7 +8,7 @@ Claude'un ne zaman ve hangi kurallarla çalıştığı yönetim panelinin sağ �
 3. **Hizmet başlangıç tarihi**: Performans sekmesindeki "öncesi ve sonrası" karşılaştırması için (boşsa paneldeki ilk içeriğin tarihi).
 4. **Beğenilerin**: puan ortalamaları ve Claude'un çıkardığı notlar.
 5. **Kurallar** listesi: sistemin öğrendiği kurallar (OGRENILENLER.md'den) ve kullanıcının "Kural ekle" ile eklediği kurallar (kaynak "kullanici"; panelden silinebilir).
-Kaydet düğmesiyle kaydedilir; pencere kapatılırken kaydedilmemiş değişiklik varsa kendiliğinden kaydedilir.
+Her değişiklik yaklaşık bir saniye içinde kendiliğinden kaydedilir; altta Kaydet düğmesi ve sonuç yazısı da var (24 Aralık 2026).
 
 ## Veri: `ayarlar/sistem`
 `{pencereler:[{gun:"Cuma",bas:"04:00",bit:"05:00",kural:""},…], not:"", baslangic:"YYYY-MM-DD"|"", senkron:"gg Ay ss:dd", kilit:{oturum,bitis}}`
