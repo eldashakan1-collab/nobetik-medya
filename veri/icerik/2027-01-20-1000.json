@@ -1,0 +1,44 @@
+{
+ "tarih": "2027-01-20",
+ "saat": "10:00",
+ "tur": "REEL",
+ "baslik": "Hemşire Sözlüğü: “Bir şey yok” dedi… sonra bunlar çıktı",
+ "aciklama": "\"Devirde bir şey yok\" dedi… Bunu devirde hep \"bir şey yok\" diyen arkadaşına gönder. 😅\n\nbir şey yok (deyim)\n1. Sözlükte: her şey yolunda.\n2. Serviste: henüz bakılmadı. 📂\n\n3 yeni yatış, sayılmamış ilaçlar, bir de konsültasyon. Saat daha 07:30.\n\nSenin devrindeki \"bir şey yok\" neler çıkardı? Yoruma yaz. 👇\n\nHemşire Sözlüğü 📚\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #hemşiresözlüğü #nöbetdevri #nöbetik",
+ "medya": [
+  {
+   "id": "65f137dbb6bc0f5ae7f4ac3403744a89",
+   "tip": "video",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/hemsire-sozlugu-4-3d.mp4",
+   "alt": "3D animasyon: Sabah 07:30 devrinde Mert \"Devirde bir şey yok, kolay gelsin!\" der. Zeynep'in masasına sırayla üç yeni yatış dosyası, sayılmamış ilaç kolisi ve bir konsültasyon panosu düşer; Zeynep yorulur ve \"Bir şey yok muydu?\" der. Sözlük sayfası: bir şey yok, serviste henüz bakılmadı."
+  }
+ ],
+ "durum": "onaylandi",
+ "not": "",
+ "seri": "hemsire-sozlugu",
+ "gecmis": [
+  {
+   "olay": "üretildi",
+   "not": "panel isteği (1 aylık), 3D, ElevenLabs 120 kredi",
+   "t": "2026-12-24T18:40:00Z"
+  },
+  {
+   "olay": "sıraya alındı",
+   "not": "",
+   "t": "2026-12-24T18:40:30Z"
+  }
+ ],
+ "metricool": [
+  {
+   "uuid": "-955183387842294364"
+  }
+ ],
+ "guncelleme": "2026-12-24T18:41:04Z",
+ "ai": true,
+ "kapak": {
+  "id": "b0ae7be953e499d0fda426afe0412d7a",
+  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2027-01-20-bir-sey-yok.jpg",
+  "alt": "“Bir şey yok” dedi… sonra bunlar çıktı!"
+ },
+ "begeni": null,
+ "begeniT": null
+}
