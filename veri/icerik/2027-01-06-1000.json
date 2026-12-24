@@ -1,0 +1,44 @@
+{
+ "aciklama": "Sözlük bu kelimede yanılıyor. 📖\n\nmola (isim)\n1. Sözlükte: işe verilen kısa ara.\n2. Serviste: oturduğun an çalan zil. 🔔\n\nBurak “Beş dakika molaya çıkıyorum” dedi. Serum bitti, telefon çaldı, doktor geldi. Çayı da soğudu. ☕\n\nBunu molası hep yarım kalan nöbet arkadaşına gönder. 😄\nSenin son molan kaç dakika sürdü? Yoruma yaz. 👇\n\nHemşire Sözlüğü 📚\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #hemşiresözlüğü #nöbet #nöbetik",
+ "ai": true,
+ "baslik": "Hemşire Sözlüğü: Sözlük bu kelimede yanılıyor (mola)",
+ "begeni": null,
+ "begeniT": null,
+ "durum": "onaylandi",
+ "tarih": "2027-01-06",
+ "saat": "10:00",
+ "tur": "REEL",
+ "seri": "hemsire-sozlugu",
+ "not": "",
+ "kapak": {
+  "alt": "Sözlük bu kelimede yanılıyor!",
+  "id": "cf04bd8367c8419b42e2c4bb286bfa84",
+  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2027-01-06-sozluk-yaniliyor.jpg"
+ },
+ "medya": [
+  {
+   "alt": "3D animasyon: Gece desko başında yorgun Burak “Beş dakika molaya çıkıyorum” deyip oturur. Her oturuşunda zil çalar: Zeynep serum için, Mert telefon için, Ela doktor için seslenir; Burak her seferinde kalkar ve biraz daha yorulur, çayı soğur. Sözlük sayfası: mola, serviste oturduğun an çalan zil.",
+   "id": "e443e9bc6dbe966e9fc0d7df4603e044",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/hemsire-sozlugu-2-3d.mp4",
+   "tip": "video"
+  }
+ ],
+ "gecmis": [
+  {
+   "olay": "üretildi",
+   "not": "panel isteği (1 aylık), 3D, ElevenLabs 182 kredi",
+   "t": "2026-12-24T17:25:00Z"
+  },
+  {
+   "olay": "sıraya alındı",
+   "not": "",
+   "t": "2026-12-24T17:27:00Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T17:25:00Z",
+ "metricool": [
+  {
+   "uuid": "2865350175045994415"
+  }
+ ]
+}
