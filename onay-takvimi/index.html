@@ -534,7 +534,7 @@ $("fSira").onclick=()=>icSec(false);$("fPay").onclick=()=>icSec(true);
 function renderIc(){
   const today=iso(new Date());
   let list=items.slice().sort((a,b)=>(a.tarih+a.saat).localeCompare(b.tarih+b.saat));
-  const rev=list.filter(p=>p.durum==="revize").length;$("cOk").textContent=list.filter(p=>p.durum==="onaylandi"||p.durum==="bekliyor").length;$("cRev").textContent=rev;$("cRevK").hidden=!rev;const sonIc=list.filter(p=>p.durum==="onaylandi"||p.durum==="bekliyor").pop();$("cSonK").hidden=!sonIc;if(sonIc)$("cSon").textContent=gunAy(sonIc.tarih);
+  const rev=list.filter(p=>p.durum==="revize").length;$("cOk").textContent=list.filter(p=>p.durum==="onaylandi"||p.durum==="bekliyor").length;$("cRev").textContent=rev;$("cRevK").hidden=!rev;const sonIc=list.filter(p=>p.durum==="onaylandi"||p.durum==="bekliyor").pop();$("cSonK").hidden=!sonIc;if(sonIc)$("cSon").textContent=sonIc.tarih.slice(8,10)+"."+sonIc.tarih.slice(5,7);
   $("cPub").textContent=list.filter(p=>p.durum==="yayinlandi").length;
   const cikan=p=>p.durum==="yayinlandi",paylasilan=list.filter(cikan).reverse();list=list.filter(p=>!cikan(p));
   const box=$("list"),nt=$("planNot");box.textContent="";nt.hidden=true;
