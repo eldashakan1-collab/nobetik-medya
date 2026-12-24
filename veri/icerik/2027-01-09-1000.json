@@ -2,14 +2,14 @@
  "tarih": "2027-01-09",
  "saat": "10:00",
  "tur": "REEL",
- "baslik": "Kimse Görmeden: Herkes duyar, kimse görmez (yeni seri)",
- "aciklama": "Herkes Burak’a yaslanır. Onun kime yaslandığını kimse sormaz. 💙\n\nYeni seri: Kimse Görmeden. Ela, Burak, Zeynep ve Mert; herkesin bildiği hâlleriyle ve kimsenin görmediği anlarıyla.\n\nBugün yanındaki nöbet arkadaşına bir sor: Sen nasılsın? Soracağın kişiyi yorumda etiketle. 👇\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #nöbet #nöbetarkadaşı #kimsegörmeden",
+ "baslik": "Kimse Görmeden: Bu 4 hemşire bir şey saklıyor (yeni seri)",
+ "aciklama": "Bu 4 hemşire bir şey saklıyor. Işıklar sönünce görünüyor. 💙\n\nHerkes Burak’a yaslanır. Onun kime yaslandığını kimse sormaz.\n\nYeni seri: Kimse Görmeden. Ela, Burak, Zeynep ve Mert; herkesin bildiği hâlleriyle ve kimsenin görmediği anlarıyla.\n\nBugün yanındaki nöbet arkadaşına bir sor: Sen nasılsın? Soracağın kişiyi yorumda etiketle. 👇\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #nöbet #nöbetarkadaşı #kimsegörmeden",
  "medya": [
   {
-   "id": "5c182d8664909fab4afa2e5a0a9881ae",
+   "id": "3d2f68c1cab732e6a202e364ca9c2dfc",
    "tip": "video",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/kimse-gormeden-1.mp4",
-   "alt": "Kimse Görmeden: Ela, Burak, Zeynep ve Mert önce herkesin bildiği hâlleriyle, ışık kapanınca kimsenin görmediği anlarıyla görünür. Zeynep’in çekmecesindeki çocuk resmi, Mert’in sessizliği, Burak’ın yalnızlığı, Ela’nın koridorda duruşu. Kapanış: Bugün nöbet arkadaşına bir sor: Sen nasılsın?"
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/kimse-gormeden-1-3d.mp4",
+   "alt": "3D animasyon: Ela, Burak, Zeynep ve Mert birbirine kaçamak bakar; başlık “Bu 4 hemşire bir şey saklıyor.” Işıklar sönünce kimsenin görmediği anlar görünür: Zeynep’in çekmecesindeki çocuk resmi, Mert’in sessizliği, Burak’ın yalnızlığı, Ela’nın koridorda duruşu. Kapanış: Bugün nöbet arkadaşına bir sor: Sen nasılsın?"
   }
  ],
  "durum": "bekliyor",
@@ -17,22 +17,27 @@
  "seri": "kimse-gormeden",
  "gecmis": [
   {
-   "t": "2026-12-11T01:15:00Z",
+   "not": "Gündüz 08:00 serisinin videosu eklendi.",
    "olay": "bekliyor",
-   "not": "Gündüz 08:00 serisinin videosu eklendi."
+   "t": "2026-12-11T01:15:00Z"
   },
   {
-   "t": "2026-12-13T21:40:55.324Z",
+   "not": "Bu seriyi bitir yeni seri yap bunun yerine",
    "olay": "revize",
-   "not": "Bu seriyi bitir yeni seri yap bunun yerine"
+   "t": "2026-12-13T21:40:55.324Z"
   },
   {
-   "t": "2026-12-22T13:11:54Z",
+   "not": "Gündüz 08:00 serisi kapatıldı. Yerine yeni seri Kimse Görmeden’in ilk videosu hazırlandı: Ela, Burak, Zeynep, Mert; ElevenLabs seslendirme. Kling kredisi olmadığı için karakterlerin kendi görsellerinden canlandırıldı.",
    "olay": "revize edildi",
-   "not": "Gündüz 08:00 serisi kapatıldı. Yerine yeni seri Kimse Görmeden’in ilk videosu hazırlandı: Ela, Burak, Zeynep, Mert; ElevenLabs seslendirme. Kling kredisi olmadığı için karakterlerin kendi görsellerinden canlandırıldı."
+   "t": "2026-12-22T13:11:54Z"
+  },
+  {
+   "t": "2026-12-24T08:56:04Z",
+   "olay": "revize edildi",
+   "not": "İlk 3 saniye ve kapak kanca oldu: “Bu 4 hemşire bir şey saklıyor.” Bütün yazılar 3D, açılışa yeni seslendirme eklendi."
   }
  ],
  "metricool": [],
- "guncelleme": "2026-12-22T13:11:54Z",
+ "guncelleme": "2026-12-24T08:56:04Z",
  "ai": true
 }

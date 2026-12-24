@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-24T05:00:40Z",
+ "guncelleme": "2026-12-24T08:56:04Z",
  "liste": [
   {
    "baslik": "1. \"Gündüz/gece dengesi\" diye bir özellik YOK",
@@ -53,7 +53,7 @@
   },
   {
    "baslik": "11. Karakterler: Ela, Burak, Zeynep, Mert; üretim Kling AI ile",
-   "metin": "Yeni her içerikte karakter olarak yalnızca bu dört karakter kullanılır (Kling'de kayıtlı). Eski Defne/Can/Selin çizimleri yeni içerikte kullanılmaz. Görsel ve video Kling AI ile üretilir; tarz referans sayfalarındaki 3B animasyon çizgi film tarzıdır, bu içeriklerde flat zorunluluğu uygulanmaz (marka şeridi, yazı katmanı ve diğer kurallar geçerli). Kural 6 uygulanır: yapay zekâ cümlesi + ai:true. Her karakter kişiliğine ve hikâyedeki rolüne uygun sahnede kullanılır. Kling kredisi 0 ise üretim yapılmaz; senaryo ve istem hazırlanıp içerik \"revize\" (not: Kling kredisi yok) olarak eklenir. Kredi varsa maliyet önce bildirilip onay alınır.",
+   "metin": "Yeni her içerikte karakter olarak yalnızca bu dört karakter kullanılır (Kling'de kayıtlı). Eski Defne/Can/Selin çizimleri yeni içerikte kullanılmaz. Görsel ve video Kling AI ile üretilir; tarz referans sayfalarındaki 3B animasyon çizgi film tarzıdır, bu içeriklerde flat zorunluluğu uygulanmaz (marka şeridi, yazı katmanı ve diğer kurallar geçerli). Kural 6 uygulanır: yapay zekâ cümlesi + ai:true. Her karakter kişiliğine ve hikâyedeki rolüne uygun sahnede kullanılır. Reels’ler Kling kredisi beklemez, 3D atölyesiyle üretilir (kural 15). Gönderi, karusel ve Story’de karakterlerin hazır görselleri kullanılır; Kling yalnızca kredi varsa ve maliyeti sen onaylarsan devreye girer.",
    "tarih": "21 Aralık 2026"
   },
   {
@@ -73,7 +73,7 @@
   },
   {
    "baslik": "15. Reels'ler 3D üretilir",
-   "metin": "Bütün Reels'ler 3D animasyon tarzında olur: 3D karakterler (Ela, Burak, Zeynep, Mert), 3D mekân, eşya ve yazı. Reels'te düz çizim kullanılmaz. Takvimde bekleyen eski düz çizim Reels'ler 3D'ye çevrildi.",
+   "metin": "Bütün Reels'ler 3D animasyon tarzında olur: 3D karakterler (Ela, Burak, Zeynep, Mert), 3D mekân, eşya ve yazı. Reels'te düz çizim kullanılmaz. Üretim için Kling kredisi gerekmez; ücretli tek kalem ElevenLabs seslendirmesidir (Reels başına yaklaşık 300 kredi) ve raporda yazılır. Uygulama: 26 Aralık, 2 Ocak ve 16 Ocak Reels'leri 3D'ye çevrildi; 9 Ocak'ın açılışı ve yazıları yenilendi.",
    "tarih": "24 Aralık 2026"
   }
  ]

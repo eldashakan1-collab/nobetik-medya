@@ -1,20 +1,8 @@
 {
- "tarih": "2026-12-26",
- "saat": "10:00",
- "tur": "REEL",
- "baslik": "Sorumlunun Masası: Bunu sordum, oda 3 saniyede boşaldı (yeni seri)",
  "aciklama": "Bunu sordum, oda 3 saniyede boşaldı. 😅\n\nYeni seri: Sorumlunun Masası. 🗂️ Aralık listesinde tek bir gün boştu: 31 Aralık gecesi. Ben bir kişi arıyordum, dört kişi geldi. 🎂\n\nSizin serviste yılbaşı gecesini kim tutuyor? Nöbet arkadaşını yorumda etiketle. 👇\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#sorumluhemşire #hemşire #yılbaşınöbeti #hemşirelik #nöbet",
- "medya": [
-  {
-   "id": "566cdae15a9047b63b721107c96a8d58",
-   "tip": "video",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/sorumlunun-masasi-1-3d.mp4",
-   "alt": "3D animasyon: Sorumlu hemşire 31 Aralık gecesi için gönüllü sorar. Mert, Zeynep, Ela ve Burak birer bahaneyle kaçar; sonra dördü birden tezgâhın arkasından pasta ve şapkalarla döner."
-  }
- ],
- "durum": "bekliyor",
- "not": "",
- "seri": "sorumlunun-masasi",
+ "ai": true,
+ "baslik": "Sorumlunun Masası: Bunu sordum, oda 3 saniyede boşaldı (yeni seri)",
+ "durum": "onaylandi",
  "gecmis": [
   {
    "not": "",
@@ -32,9 +20,23 @@
    "t": "2026-12-20T21:06:03.382Z"
   },
   {
-   "t": "2026-12-24T05:43:15Z",
+   "not": "3D sürüm: 3D mekân ve yazılar, Ela, Burak, Zeynep ve Mert, konuşan karakterler. Kanca başlık ilk karede. Metricool’da taslağa alındı, yeniden onay gerekli.",
    "olay": "revize edildi",
-   "not": "3D sürüm: 3D mekân ve yazılar, Ela, Burak, Zeynep ve Mert, konuşan karakterler. Kanca başlık ilk karede. Metricool’da taslağa alındı, yeniden onay gerekli."
+   "t": "2026-12-24T05:43:15Z"
+  },
+  {
+   "not": "",
+   "olay": "onaylandi",
+   "t": "2026-12-24T08:47:46.574Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T08:47:46.574Z",
+ "medya": [
+  {
+   "alt": "3D animasyon: Sorumlu hemşire 31 Aralık gecesi için gönüllü sorar. Mert, Zeynep, Ela ve Burak birer bahaneyle kaçar; sonra dördü birden tezgâhın arkasından pasta ve şapkalarla döner.",
+   "id": "566cdae15a9047b63b721107c96a8d58",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/sorumlunun-masasi-1-3d.mp4",
+   "tip": "video"
   }
  ],
  "metricool": [
@@ -42,6 +44,9 @@
    "uuid": "-9147805124346821688"
   }
  ],
- "guncelleme": "2026-12-24T05:43:15Z",
- "ai": true
+ "not": "",
+ "saat": "10:00",
+ "seri": "sorumlunun-masasi",
+ "tarih": "2026-12-26",
+ "tur": "REEL"
 }

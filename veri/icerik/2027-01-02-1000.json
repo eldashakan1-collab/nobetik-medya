@@ -1,20 +1,8 @@
 {
- "tarih": "2027-01-02",
- "saat": "10:00",
- "tur": "REEL",
- "baslik": "Hemşire Sözlüğü: Bu kelime 40 dakika sürüyor (yeni seri)",
  "aciklama": "Bu kelime 40 dakika sürüyor. Bildin mi? 📖\n\nYeni seri: Hemşire Sözlüğü\n\nbakıvermek (fiil)\n1. Sözlükte: kısa bir göz atmak.\n2. Serviste: en az 40 dakika süren iş.\n\nÖrnek: “Ela, bir bakıverir misin?” 03:17’de başladı, 03:57’de bitti. Çay da soğudu. ☕\n\nSizin serviste en uzun “bakıverme” kaç dakika sürdü? Rekoru yoruma yaz. 👇\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #hemşiresözlüğü #gecenöbeti #nöbet",
- "medya": [
-  {
-   "id": "d8fbe94307d8652f454e1a4141596edc",
-   "tip": "video",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/hemsire-sozlugu-1-3d.mp4",
-   "alt": "3D animasyon: Ela gece 03:17’de “Bir bakıverir misin?” sorusuna “Tabii, bir dakika.” der. İstekler ve dosyalar birikir, Ela adım adım yorulur, saat 03:57 olur. Sözlük sayfası: bakıvermek, serviste en az 40 dakika süren iş."
-  }
- ],
- "durum": "bekliyor",
- "not": "",
- "seri": "hemsire-sozlugu",
+ "ai": true,
+ "baslik": "Hemşire Sözlüğü: Bu kelime 40 dakika sürüyor (yeni seri)",
+ "durum": "onaylandi",
  "gecmis": [
   {
    "not": "",
@@ -32,9 +20,23 @@
    "t": "2026-12-20T21:06:41.582Z"
   },
   {
-   "t": "2026-12-24T05:57:41Z",
+   "not": "3D sürüm: gece deskosu, konuşan karakterler, adım adım yorulan Ela, 3D sözlük sayfası. Kanca başlık ilk karede. Metricool’da taslağa alındı, yeniden onay gerekli.",
    "olay": "revize edildi",
-   "not": "3D sürüm: gece deskosu, konuşan karakterler, adım adım yorulan Ela, 3D sözlük sayfası. Kanca başlık ilk karede. Metricool’da taslağa alındı, yeniden onay gerekli."
+   "t": "2026-12-24T05:57:41Z"
+  },
+  {
+   "not": "",
+   "olay": "onaylandi",
+   "t": "2026-12-24T08:47:57.463Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T08:47:57.463Z",
+ "medya": [
+  {
+   "alt": "3D animasyon: Ela gece 03:17’de “Bir bakıverir misin?” sorusuna “Tabii, bir dakika.” der. İstekler ve dosyalar birikir, Ela adım adım yorulur, saat 03:57 olur. Sözlük sayfası: bakıvermek, serviste en az 40 dakika süren iş.",
+   "id": "d8fbe94307d8652f454e1a4141596edc",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/hemsire-sozlugu-1-3d.mp4",
+   "tip": "video"
   }
  ],
  "metricool": [
@@ -42,6 +44,9 @@
    "uuid": "-6477689827786341063"
   }
  ],
- "guncelleme": "2026-12-24T05:57:41Z",
- "ai": true
+ "not": "",
+ "saat": "10:00",
+ "seri": "hemsire-sozlugu",
+ "tarih": "2027-01-02",
+ "tur": "REEL"
 }
