@@ -129,5 +129,5 @@ Nasıl çalışır:
 
 ### 22. Panelden "İçerik üret" isteği çalışma saatini beklemez
 - Tarih: 24 Aralık 2026 · Kullanıcı kararı: "1 haftalık 2 haftalık 3 haftalık 1 aylık tıkladığımda ona göre içeriğini üretsin … ve günlerini düzenlesin"
-- Kural: Kullanıcı Akış'ta 1 hafta / 2 hafta / 3 hafta / 1 ay düğmesine basıp "Üretimi başlat" derse o süredeki boş yerler, çalışma saati dışında da olsa ilk saat başı kontrolünden itibaren üretilir. Düğmeye basılmadıkça saat dışında üretim yine yapılmaz (17:01 kararı sürer).
+- Kural: Kullanıcı Akış'ta 1 hafta / 2 hafta / 3 hafta / 1 ay düğmesine basarsa o süredeki boş yerler, çalışma saati dışında da olsa ilk saat başı kontrolünden itibaren üretilir. Düğmeye basılmadıkça saat dışında üretim yine yapılmaz (17:01 kararı sürer).
 - Uygulama: `ayarlar/istek`; ayrıntı OTOMASYON.md "Panelden içerik üretme isteği".

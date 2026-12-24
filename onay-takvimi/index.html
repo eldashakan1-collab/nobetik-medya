@@ -572,32 +572,27 @@ function ozetCiz(){
 
 // ===== İçerik üret (1 hafta, 2 hafta, 3 hafta, 1 ay): istek ayarlar/istek belgesine yazılır, saatlik görev üretir =====
 const SURE=[[7,"1 hafta","1 haftalık"],[14,"2 hafta","2 haftalık"],[21,"3 hafta","3 haftalık"],[30,"1 ay","1 aylık"]];
-const uret={sec:0,is:false,msg:""};let istek=null;
+const uret={is:false,msg:""};let istek=null;
 const istekAcik=()=>!!istek&&(istek.durum==="bekliyor"||istek.durum==="calisiyor");
 const gunSonra=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
 const bosYer=son=>seriler.length?planHesapla(seriler,items,iso(new Date()),31).bos.filter(b=>b.tarih<=son):[];
-const turSay=l=>["reels","gonderi","story"].map(a=>[l.filter(b=>b.akis===a).length,AKIS[a].ad]).filter(x=>x[0]).map(x=>x[0]+" "+x[1]).join(", ");
 const saatBasi=()=>{const d=new Date();if(d.getMinutes()>=2)d.setHours(d.getHours()+1);return pad(d.getHours())+":02"};
 function uretKutu(){
   const k=el("div","uret"),g=el("div","uret-g");k.append(el("div","uret-b","İçerik üret"));
-  SURE.forEach(([n,ad])=>{const b=dug("btn",ad,()=>{uret.sec=uret.sec===n?0:n;uret.msg="";ozetCiz()});b.setAttribute("aria-pressed",String(uret.sec===n));b.disabled=uret.is;g.append(b)});k.append(g);
+  SURE.forEach(([n,ad])=>{const b=dug("btn",ad,()=>uretBaslat(SURE.find(x=>x[0]===n)));b.setAttribute("aria-pressed",String(istekAcik()&&istek.gun===n));b.disabled=uret.is;g.append(b)});k.append(g);
   const m=(t)=>{const d=el("div","yen-msg",t);d.setAttribute("role","status");k.append(d)};
-  if(uret.sec){const s=SURE.find(x=>x[0]===uret.sec),L=bosYer(gunSonra(uret.sec));
-    if(!seriler.length)m("Seriler henüz yüklenmedi; biraz sonra yeniden dene.");
-    else if(!L.length)m(s[2]+" içerik zaten hazır; üretilecek boş yer yok.");
-    else{m(s[2]+" içerik için "+L.length+" boş yer var: "+turSay(L)+". Çalışma saati beklenmeden üretilir.");
-      const a=el("div","uret-a"),bas=dug("btn koyu",uret.is?"Kaydediliyor…":"Üretimi başlat",()=>uretBaslat(s));bas.disabled=uret.is;a.append(bas,dug("more","Vazgeç",()=>{uret.sec=0;ozetCiz()}));k.append(a)}}
-  else if(istekAcik()){const n=bosYer(istek.son).length,top=Math.max(istek.toplam||0,n);
+  if(istekAcik()){const n=bosYer(istek.son).length,top=Math.max(istek.toplam||0,n);
     m(istek.durum==="bekliyor"?istek.ad+" içerik istendi ("+top+" yer). Claude "+saatBasi()+" kontrolünde başlar.":istek.ad+" içerik hazırlanıyor: "+(top-n)+"/"+top+" hazır.");
-    const a=el("div","uret-a");a.append(dug("more","Üretimi durdur",uretDur));k.append(a)}
+    const a=el("div","uret-a");a.append(dug("btn","Durdur",uretDur));k.append(a)}
   else if(istek&&istek.durum==="bitti")m(istek.ad+" içerik tamamlandı"+(istek.bitis?" ("+gunAy(iso(new Date(istek.bitis)))+")":"")+".");
   if(uret.msg)m(uret.msg);if(yenile.msg)m(yenile.msg);
   return k}
 async function uretBaslat(s){
-  if(uret.is)return;if(!db){uret.msg="Panel verilerine erişilemedi.";ozetCiz();return}
+  if(uret.is||(istekAcik()&&istek.gun===s[0]))return;if(!db||!seriler.length){uret.msg="Panel verileri henüz gelmedi; biraz sonra yeniden dene.";ozetCiz();return}
+  if(!bosYer(gunSonra(s[0])).length){uret.msg=s[2]+" içerik zaten hazır; üretilecek boş yer yok.";ozetCiz();takvimYenile();return}
   uret.is=true;uret.msg="";ozetCiz();
   try{const t=nowIso(),son=gunSonra(s[0]),v={gun:s[0],ad:s[2],son,toplam:bosYer(son).length,durum:"bekliyor",t,guncelleme:t};
-    await db.collection("ayarlar").doc("istek").set(v);istek=v;uret.sec=0;bildir(s[2]+" içerik istendi");uret.is=false;ozetCiz();takvimYenile()}
+    await db.collection("ayarlar").doc("istek").set(v);istek=v;bildir(s[2]+" içerik istendi");uret.is=false;ozetCiz();takvimYenile()}
   catch(e){uret.is=false;uret.msg="Kaydedilemedi: "+errText(e)+". Tekrar dene.";ozetCiz()}}
 async function uretDur(){
   try{await db.collection("ayarlar").doc("istek").update({durum:"iptal",guncelleme:nowIso()});istek=Object.assign({},istek,{durum:"iptal"});uret.msg="Durduruldu. Claude yeni içeriğe başlamaz; hazır olanlar sırada kalır."}
