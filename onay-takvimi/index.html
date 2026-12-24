@@ -169,11 +169,13 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
 .d-aktif{background:color-mix(in srgb,var(--green) 20%,transparent);color:light-dark(#065f46,#6ee7b7)}
 .d-bekler{background:color-mix(in srgb,var(--amber) 22%,transparent);color:light-dark(#8a5200,#fcd34d)}
 .d-pasif{background:var(--line);color:var(--mute)}
-.sayac{display:flex;flex-wrap:wrap;gap:6px}.sayac span{font-size:14px;font-weight:700;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--mute) 16%,transparent)}
+.sayac{display:flex;gap:6px}.sayac span{white-space:nowrap}
+@media(max-width:420px){.sayac{gap:5px}.sayac span{font-size:clamp(11px,3.3vw,13px)!important;padding:5px clamp(6px,2.2vw,9px)!important}}
+.sayac span{font-size:14px;font-weight:700;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--mute) 16%,transparent)}
 .sayac .pay{background:color-mix(in srgb,var(--blue) 18%,transparent);color:light-dark(#1d4ed8,#b3c9ff)}
 .metin{white-space:pre-wrap;overflow-wrap:anywhere}
 .cnot{background:var(--card);border-radius:14px;padding:12px 14px;font-size:15px;display:grid;overflow-wrap:anywhere}.cnot b{font-size:14px;color:var(--mute);margin-bottom:2px}
-.kact{gap:6px}.kact .btn{font-size:14px;padding:9px 11px;min-height:44px}.kact select{min-height:44px}
+.kact{gap:6px}.kact .btn{font-size:14px;padding:9px 11px;min-height:44px}.kact select{min-height:44px;height:44px}
 @media(max-width:420px){.kact{gap:5px}.kact .btn{padding:9px 9px}.kact select{width:114px;padding:9px 4px}}.kact .msg{flex-basis:100%}
 .duz{display:grid;gap:14px}
 </style>
@@ -563,7 +565,7 @@ function seriKart(akis,s){
   kl.innerHTML=KALEM;kl.setAttribute("aria-label","Seriyi düzenle: "+(s.baslik||""));ust.append(el("h3","",s.baslik||"Adsız seri"),el("span","sdur "+dc,dl),kl,sil);silMsg.setAttribute("role","status");c.append(ust,silMsg);
   sil.innerHTML=COP;sil.setAttribute("aria-label","Seriyi sil: "+(s.baslik||""));
   const ic=seriIc(s),say=d=>ic.filter(it=>d.includes(it.durum)).length,pu=ic.filter(puanli).map(it=>it.begeni),sy=el("div","sayac");
-  sy.append(el("span","pay","Paylaşılan: "+say(["yayinlandi"])),el("span","","Sırada: "+say(["onaylandi","bekliyor","revize"])),el("span","","Beğeni: "+(pu.length?(pu.reduce((a,b)=>a+b,0)/pu.length).toFixed(1).replace(".",",")+"/10":"–")));c.append(sy);
+  sy.append(el("span","pay","Paylaşılan: "+say(["yayinlandi"])),el("span","","Sırada: "+say(["onaylandi","bekliyor","revize"])),el("span","","Beğeni: "+(pu.length?(pu.reduce((a,b)=>a+b,0)/pu.length).toFixed(1).replace(".0","").replace(".",",")+"/10":"–")));c.append(sy);
   c.append(el("div","kucuk","Kullanım: "+(akis==="reels"?"Reels":akis==="story"?"Story":"Gönderi · "+({gonderi:"tek görsel",karusel:"karusel"}[s.tur]||"tek görsel ve karusel"))));
   if(s.aciklama){const m=el("div","metin",s.aciklama);c.append(m);kisaYap(m)}
   c.append(el("div","kucuk",seriTarih(s)+(s.aktif!==false&&s.durum==="guncellendi"?" · Değişiklik sıradaki çalışmada işlenir":"")));
