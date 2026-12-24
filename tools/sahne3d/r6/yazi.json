@@ -1,0 +1,12 @@
+[{"ad":"seri","balon":["Hemşire Sözlüğü"],"renk":"#FFFFFF","zemin":"#1E3A8A","kuyruk":"yok","en":310,"isik":0.25,"egim":[-4,0,0]},
+{"ad":"h1","satir":[["Sözlük bu kelimede",0.9,"#FFFFFF","#1E3A8A"]],"en":940,"isik":0.3},
+{"ad":"h2","satir":[["YANILIYOR!",1.0,"#FBBF24","#8A3B00"]],"en":960,"kal":0.16,"isik":0.3},
+{"ad":"b1","balon":["Beş dakika","molaya çıkıyorum."],"renk":"#141F45","kuyruk":"orta","en":600},
+{"ad":"b2","balon":["Burak, 12 numaranın","serumu bitti!"],"renk":"#7A1633","kuyruk":"sag","en":660},
+{"ad":"b3","balon":["Burak, telefon","seni istiyor!"],"renk":"#0C4A45","kuyruk":"sol","en":580},
+{"ad":"b4","balon":["Burak, doktor geldi!"],"renk":"#1E3A8A","kuyruk":"sag","en":620},
+{"ad":"b5","balon":["Mola bitti mi?"],"renk":"#141F45","kuyruk":"orta","en":480},
+{"ad":"zil","balon":["DIN DIN!"],"renk":"#3A2A00","zemin":"#FBBF24","kuyruk":"yok","en":330,"isik":0.25,"egim":[-6,4,0]},
+{"ad":"m0","satir":[["Mola: 0 dk",1.0,"#FFFFFF","#1E3A8A"]],"en":560,"isik":0.3},
+{"ad":"k1","satir":[["Senin son molan",0.86,"#FFFFFF","#1E3A8A"],["kaç dakika",0.96,"#FBBF24","#8A3B00"],["sürdü?",1.0,"#FBBF24","#8A3B00"]],"en":900,"isik":0.3},
+{"ad":"k2","balon":["Dakikayı yoruma yaz"],"renk":"#FFFFFF","zemin":"#1E3A8A","kuyruk":"yok","en":580,"isik":0.25,"egim":[-4,0,0]}]

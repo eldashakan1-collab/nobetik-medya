@@ -1,3 +1,4 @@
+import json,os
 # 2 Ocak (Bakivermek) ve 16 Ocak (Tek seferde) esyalari
 from esya import *
 def saatcihaz(z):                # masa ustu dijital saat, parlak rakam
@@ -57,6 +58,12 @@ def kitap(parca):
     def y(t,f,b,x,yy,on,yan,kal=.012):
         o=yazi(t,f,b,(0,0,0),None,kal,.0015,hiza='LEFT',rot=(0,0,0),ad='yz',seg=1); o=iki_renk(o,mat(on,.5,.1,isik=.06),mat(yan,.5)); o.location=(x,yy,Z); return o
     K_,KY='#1B2350','#8A9AE8'; G_,GY='#5B6477','#B9C0CF'; R_,RY='#DC2626','#F9A8A8'
+    KT=json.load(open(os.environ['NB_KITAP'])) if os.environ.get('NB_KITAP') else None
+    if KT:
+        if parca=='a': y(KT['a'][0],'Inter-Black',.292,X0,.84,K_,KY,.022); y(KT['a'][1],'Fraunces-Italic',.17,X0+.01,.585,G_,GY,.005); kutu((1.50,.020,.012),(X0+.74,.455,Z),mat(R_,.4,.2,isik=.08),.004,2,ad='yz')
+        if parca=='b': y('1. Sözlükte','Inter-ExtraBold',.150,X0,.265,G_,GY,.006); y(KT['b'][0],'Fraunces-Italic',.250,X0,.035,K_,KY); y(KT['b'][1],'Fraunces-Italic',.250,X0,-.195,K_,KY)
+        if parca=='c': y('2. Serviste','Inter-ExtraBold',.150,X0,-.475,R_,RY,.006); y(KT['c'][0],'Inter-Black',.200,X0,-.700,R_,RY,.020); y(KT['c'][1],'Inter-Black',.200,X0,-.930,R_,RY,.020)
+        return
     if parca=='a': y('bakıvermek','Inter-Black',.292,X0,.84,K_,KY,.022); y('fiil','Fraunces-Italic',.17,X0+.01,.585,G_,GY,.005); kutu((1.50,.020,.012),(X0+.74,.455,Z),mat(R_,.4,.2,isik=.08),.004,2,ad='yz')
     if parca=='b': y('1. Sözlükte','Inter-ExtraBold',.150,X0,.265,G_,GY,.006); y('Kısa bir göz','Fraunces-Italic',.250,X0,.035,K_,KY); y('atmak.','Fraunces-Italic',.250,X0,-.195,K_,KY)
     if parca=='c': y('2. Serviste','Inter-ExtraBold',.150,X0,-.475,R_,RY,.006); y('En az 40 dakika','Inter-Black',.200,X0,-.700,R_,RY,.020); y('süren iş.','Inter-Black',.200,X0,-.930,R_,RY,.020)

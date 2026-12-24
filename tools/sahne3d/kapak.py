@@ -52,4 +52,9 @@ def f():
     kontur(im,yukle('zeynep-ifade2',720,905,1900,rot=8,ayna=True)); kontur(im,yukle('mert-ifade2',920,390,2140,rot=-5),13)
     q=Sprite('e2/pano.png').katman(840,1640,.9,rot=10,yaw=-8); golge(im,q,0,20,24,.6); bas(im,q)
     yaz(im,'sa',540,262); yaz(im,'f1',540,385,1.0,-3); yaz(im,'f2',540,640,.95,-3); return im
+def g():
+    im=isin('#3B82F6','#1E3A8A',cy=1150); k=Kukla('burak-ana',1.35,isle=yorgun('burak',3),agiz=yorgun_agiz('burak',3),yan=(150,0),dik=.30).katman(.3,560,2560,.86,goz=0); kontur(im,k,13)
+    q=Sprite('e2/cay2.png').katman(870,1660,1.0,kok=(.5,.93)); golge(im,q,0,14,14,.6); bas(im,q)
+    q=Sprite('r6/yazi/zil.png').katman(830,840,1.25,rot=10); golge(im,q,0,14,14,.6); bas(im,q)
+    yaz(im,'sb',540,262); yaz(im,'g1',540,385,1.0,-3); yaz(im,'g2',540,570,1.0,-3); return im
 if __name__=='__main__': cv2.imwrite(sys.argv[2],globals()[sys.argv[1]](),[1,93])
