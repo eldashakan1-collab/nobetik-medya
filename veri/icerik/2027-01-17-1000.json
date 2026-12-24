@@ -1,0 +1,44 @@
+{
+ "tarih": "2027-01-17",
+ "saat": "10:00",
+ "tur": "REEL",
+ "baslik": "Kimse Görmeden: Herkese çay getirir… peki ya onun?",
+ "aciklama": "Herkese çay getirir… peki ya onun çayını kim getirir? Bunu servisin çaycısına gönder. ☕\n\nHerkes bilir: Burak her nöbette herkese çay getirir.\nKimse görmez: onun çayı hep soğur.\nBu gece biri gördü. 💙\n\nBu gece sen kime çay götürürsün? Onu yorumda etiketle. 👇\n\nKimse Görmeden 🌙\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #gecenöbeti #nöbet #nöbetik",
+ "medya": [
+  {
+   "id": "b034f5fba8a6ec752819fe386091d312",
+   "tip": "video",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/kimse-gormeden-2-3d.mp4",
+   "alt": "3D animasyon: Gece desko başında Burak Zeynep'e, Mert'e ve Ela'ya çay getirir. Işıklar söner; Burak'ın kendi çayı soğumuştur. Sonra masada dumanı tüten yeni bir çay ve \"Sıra sende. –Ela\" notu belirir, Burak gülümser."
+  }
+ ],
+ "durum": "onaylandi",
+ "not": "",
+ "seri": "kimse-gormeden",
+ "gecmis": [
+  {
+   "olay": "üretildi",
+   "not": "panel isteği (1 aylık), 3D, ElevenLabs 92 kredi",
+   "t": "2026-12-24T18:32:00Z"
+  },
+  {
+   "olay": "sıraya alındı",
+   "not": "",
+   "t": "2026-12-24T18:32:30Z"
+  }
+ ],
+ "metricool": [
+  {
+   "uuid": "-9093282764512802035"
+  }
+ ],
+ "guncelleme": "2026-12-24T18:33:00Z",
+ "ai": true,
+ "kapak": {
+  "id": "89a0467c072ee51630ae35cfe2723410",
+  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2027-01-17-peki-ya-onun.jpg",
+  "alt": "Herkese çay getirir… peki ya onun?"
+ },
+ "begeni": null,
+ "begeniT": null
+}
