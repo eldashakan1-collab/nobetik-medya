@@ -1,0 +1,44 @@
+{
+ "tarih": "2027-01-10",
+ "saat": "10:00",
+ "tur": "REEL",
+ "baslik": "Vardiya Devri: Sakin görünen Burak ne yazdı?",
+ "aciklama": "Orderda yazmıyor ama… Bunu devirde seni rahatlatan arkadaşına gönder. 💛\n\nBurak her nöbette sakin görünür. Devirde \"Hepsi orderda\" der.\nAma Ela'ya bıraktığı notta başka bir şey yazıyor:\n\"Sakin görünüyorum ama… sen gelince rahatladım.\" 📝\n\nNöbeti devralırken seni en çok ne rahatlatır? Yoruma yaz. 👇\n\nVardiya Devri 🔄\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #nöbetdevri #nöbet #nöbetik",
+ "medya": [
+  {
+   "id": "e37fb7019bca38384320b0b7b19b1238",
+   "tip": "video",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/vardiya-devri-2-3d.mp4",
+   "alt": "3D animasyon: Sabah devrinde yorgun Burak devir notunu bırakır. Ela \"Devirde bir şey var mı?\" diye sorar, Burak \"Hepsi orderda\" der. Notta \"Sakin görünüyorum ama… sen gelince rahatladım. –Burak\" yazar; Ela gözlerini kapatıp gülümser."
+  }
+ ],
+ "durum": "onaylandi",
+ "not": "",
+ "seri": "reels-my1bga7k",
+ "gecmis": [
+  {
+   "olay": "üretildi",
+   "not": "panel isteği (1 aylık), 3D, ElevenLabs 127 kredi",
+   "t": "2026-12-24T18:19:00Z"
+  },
+  {
+   "olay": "sıraya alındı",
+   "not": "",
+   "t": "2026-12-24T18:19:30Z"
+  }
+ ],
+ "metricool": [
+  {
+   "uuid": "-5976823573809707634"
+  }
+ ],
+ "guncelleme": "2026-12-24T18:19:19Z",
+ "ai": true,
+ "kapak": {
+  "id": "c078f8f9e28b6ac571ab7085bdec4b72",
+  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2027-01-10-burak-ne-yazdi.jpg",
+  "alt": "Sakin görünen Burak ne yazdı?"
+ },
+ "begeni": null,
+ "begeniT": null
+}
