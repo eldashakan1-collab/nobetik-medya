@@ -1,0 +1,45 @@
+{
+ "aciklama": "",
+ "baslik": "Bu yıl kaç nöbet tuttun? + analiz ekranı (2 kare)",
+ "durum": "onaylandi",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "bekliyor",
+   "t": "2026-12-11T01:20:00Z"
+  },
+  {
+   "not": "",
+   "olay": "onaylandi",
+   "t": "2026-12-20T21:06:47.846Z"
+  }
+ ],
+ "guncelleme": "2026-12-20T21:06:47.846Z",
+ "medya": [
+  {
+   "alt": "Story 1/2: 2026 kapandı. Şimdi dürüst ol: Bu yıl kaç nöbet tuttun? 12 aylık düz renkli takvim ızgarası. A) 60'tan az B) 60–90 C) 90'dan fazla D) Saymadım bile. Harfini mesaj olarak gönder.",
+   "id": "b2aeb716977ab549afb975be73ebfa0b",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-07-story-1.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Story 2/2: Tahmin etme, gör. 1, 3, 6 ve 12 ay için yükselen düz renkli sütunlar. Nöbetik'in analiz ekranında nöbetlerini 1, 3, 6 ve 12 aylık görünümde tek bakışta gör. Ücretsiz: nobetik.com (link profilde).",
+   "id": "34353173c54583be04e22295d903aee8",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-07-story-2.png",
+   "tip": "image"
+  }
+ ],
+ "metricool": [
+  {
+   "uuid": "-2148539137679865715"
+  },
+  {
+   "uuid": "-8100176734887065522"
+  }
+ ],
+ "not": "",
+ "saat": "19:00",
+ "tarih": "2027-01-07",
+ "tur": "STORY",
+ "sabit": true
+}

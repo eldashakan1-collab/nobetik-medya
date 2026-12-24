@@ -1,9 +1,40 @@
 {
- "tarih": "2027-01-22",
- "saat": "10:00",
- "tur": "POST",
- "baslik": "Karne günü: nöbet listen kaç aldı? 4 ders, 20 puan (karusel)",
  "aciklama": "Bugün karne günü. Çocuklar karnesini aldı, sıra nöbet listende. 📋\n\n4 ders, her biri 5 puan: mesai, hafta sonu ve bayram, istekler, değişimler. Kaydır, not ver, topla: 20 üzerinden kaç? Takdir mi, teşekkür mü, telafi mi? 😄\n\nGeçen ayları tahmin etmene gerek yok. Nöbetik'te listeler mesai adaletiyle kurulur; 1, 3, 6 ve 12 aylık analizle geriye dönüp bakarsın. Ücretsiz: nobetik.com (link profilde)\n\nSenin listen kaç aldı? Puanını yorumlara yaz, sorumlu hemşirene gönder. 👇\n\n#nöbetlistesi #nöbetçizelgesi #sorumluhemşire #hemşire #nöbetik",
+ "baslik": "Karne günü: nöbet listen kaç aldı? 4 ders, 20 puan (karusel)",
+ "durum": "onaylandi",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "onaylandi",
+   "t": "2026-12-10T13:41:15Z"
+  },
+  {
+   "not": "Yeni kurallar uygulandı (marka şeridi / bölüm numarası yerine seri adı). Metricool'da taslağa alındı, yeniden onay gerekli.",
+   "olay": "kurallar uygulandı",
+   "t": "2026-12-14T11:00:00Z"
+  },
+  {
+   "not": "2026-12-18 10:00",
+   "olay": "yeniden planlandı",
+   "t": "2026-12-20T21:04:00Z"
+  },
+  {
+   "not": "Yıl sonu ifadeleri kaldırıldı; 22 Ocak karne gününe taşındı ve karne konseptiyle yeniden tasarlandı.",
+   "olay": "revize uygulandı",
+   "t": "2026-12-22T12:39:55Z"
+  },
+  {
+   "not": "onay adımı kaldırıldı",
+   "olay": "sıraya alındı",
+   "t": "2026-12-24T10:43:08Z"
+  },
+  {
+   "not": "kullanıcı isteği",
+   "olay": "marka renkleri uygulandı",
+   "t": "2026-12-24T11:41:18Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T11:41:18Z",
  "medya": [
   {
    "alt": "Kapak: Çocuklar karnesini aldı, sıra nöbet listende. Boş notlarla bir karne: mesai, hafta sonu ve bayram, istekler, değişimler.",
@@ -42,45 +73,15 @@
    "tip": "image"
   }
  ],
- "durum": "onaylandi",
- "not": "",
- "seri": "karusel",
- "gecmis": [
-  {
-   "not": "",
-   "olay": "onaylandi",
-   "t": "2026-12-10T13:41:15Z"
-  },
-  {
-   "not": "Yeni kurallar uygulandı (marka şeridi / bölüm numarası yerine seri adı). Metricool'da taslağa alındı, yeniden onay gerekli.",
-   "olay": "kurallar uygulandı",
-   "t": "2026-12-14T11:00:00Z"
-  },
-  {
-   "not": "2026-12-18 10:00",
-   "olay": "yeniden planlandı",
-   "t": "2026-12-20T21:04:00Z"
-  },
-  {
-   "not": "Yıl sonu ifadeleri kaldırıldı; 22 Ocak karne gününe taşındı ve karne konseptiyle yeniden tasarlandı.",
-   "olay": "revize uygulandı",
-   "t": "2026-12-22T12:39:55Z"
-  },
-  {
-   "not": "onay adımı kaldırıldı",
-   "olay": "sıraya alındı",
-   "t": "2026-12-24T10:43:08Z"
-  },
-  {
-   "t": "2026-12-24T11:41:18Z",
-   "olay": "marka renkleri uygulandı",
-   "not": "kullanıcı isteği"
-  }
- ],
  "metricool": [
   {
    "uuid": "269224582818843373"
   }
  ],
- "guncelleme": "2026-12-24T11:41:18Z"
+ "not": "",
+ "saat": "10:00",
+ "seri": "karusel",
+ "tarih": "2027-01-22",
+ "tur": "POST",
+ "sabit": true
 }

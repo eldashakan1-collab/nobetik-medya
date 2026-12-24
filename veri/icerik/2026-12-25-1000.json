@@ -1,0 +1,76 @@
+{
+ "aciklama": "Yıl biterken nöbet listesinin görünmeyen kahramanlarına 4 küçük kart. 💌\n\nListeyi her ay yeniden kuran sorumlu hemşirelere, yılbaşı ve bayramda nöbette olanlara, son dakika takasına \"tamam\" diyenlere ve her gece biraz daha öğrenen stajyerlere: teşekkürler.\n\nNöbet listesi sadece bir plan değildir. Bir servisin huzurudur.\n\nKartını bul, sahibini yorumlarda etiketle ya da ona gönder. 👇\n\n#hemşire #hemşirelik #sorumluhemşire #nöbetlistesi #nöbetik",
+ "baslik": "2026'nın teşekkür kartları: bu yıl listeyi taşıyanlara (karusel)",
+ "durum": "onaylandi",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "onaylandi",
+   "t": "2026-12-10T13:41:40Z"
+  },
+  {
+   "not": "Yeni kurallar uygulandı (marka şeridi / bölüm numarası yerine seri adı). Metricool'da taslağa alındı, yeniden onay gerekli.",
+   "olay": "kurallar uygulandı",
+   "t": "2026-12-14T11:00:00Z"
+  },
+  {
+   "not": "",
+   "olay": "onaylandi",
+   "t": "2026-12-19T15:52:14.485Z"
+  },
+  {
+   "not": "kullanıcı isteği",
+   "olay": "marka renkleri uygulandı",
+   "t": "2026-12-24T11:41:18Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T11:41:18Z",
+ "medya": [
+  {
+   "alt": "Kapak: 2026 teşekkür kartları.",
+   "id": "22685ba8ff8b85a224142f596d7dc0ea",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-25-tesekkur-1-m-s.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Kart 1: Sorumlu hemşireye.",
+   "id": "5e21c2c65ac2c25d0f583184db22d9ea",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-25-tesekkur-2-m-s.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Kart 2: Yılbaşı ve bayramda nöbette olana.",
+   "id": "71c3404136adb3dbc5ab6b09f0e669c8",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-25-tesekkur-3-m-s.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Kart 3: Ben gelirim diyene.",
+   "id": "a96562c5f7fa5670ce7294a408315f1d",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-25-tesekkur-4-m-s.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Kart 4: Stajyere.",
+   "id": "c4ec4cc925308fc8ddc9609db195feda",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-25-tesekkur-5-m-s.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Nöbet listesi sadece bir plan değildir. Bir servisin huzurudur.",
+   "id": "8d57b41d7d758f44b259c8afdd99e4b4",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-25-tesekkur-6-m-s.png",
+   "tip": "image"
+  }
+ ],
+ "metricool": [
+  {
+   "uuid": "-4094656159967326571"
+  }
+ ],
+ "not": "",
+ "saat": "10:00",
+ "tarih": "2026-12-25",
+ "tur": "POST",
+ "sabit": true
+}

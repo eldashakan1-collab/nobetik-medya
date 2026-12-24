@@ -1,0 +1,57 @@
+{
+ "aciklama": "",
+ "baslik": "Yılbaşı gecesi nöbette olan? + Sorumlunun Masası duyurusu (2 kare)",
+ "begeni": 5,
+ "begeniT": "2026-12-22T13:32:10.985Z",
+ "durum": "onaylandi",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "onaylandi",
+   "t": "2026-12-05T16:49:58Z"
+  },
+  {
+   "not": "Yeni kurallar uygulandı (marka şeridi / bölüm numarası yerine seri adı). Metricool'da taslağa alındı, yeniden onay gerekli.",
+   "olay": "kurallar uygulandı",
+   "t": "2026-12-14T11:00:00Z"
+  },
+  {
+   "not": "",
+   "olay": "onaylandi",
+   "t": "2026-12-19T15:52:12.424Z"
+  },
+  {
+   "not": "kullanıcı isteği",
+   "olay": "marka renkleri uygulandı",
+   "t": "2026-12-24T11:41:18Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T11:41:18Z",
+ "medya": [
+  {
+   "alt": "Story 1/2: Yılbaşı gecesi nöbette olan?",
+   "id": "41a6fe168beebe53ccf6081ae7820158",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-24-story-1-m.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Story 2/2: Yeni seri Sorumlunun Masası. Yılbaşı gönüllüsü aranıyor.",
+   "id": "fbdde316a5d81f570d9a561862ada048",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-24-story-2-v2-m.png",
+   "tip": "image"
+  }
+ ],
+ "metricool": [
+  {
+   "uuid": "8739004850288412446"
+  },
+  {
+   "uuid": "-7926754553886192675"
+  }
+ ],
+ "not": "",
+ "saat": "19:00",
+ "tarih": "2026-12-24",
+ "tur": "STORY",
+ "sabit": true
+}

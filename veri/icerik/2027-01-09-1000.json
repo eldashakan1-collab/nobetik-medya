@@ -1,20 +1,10 @@
 {
- "tarih": "2027-01-09",
- "saat": "10:00",
- "tur": "REEL",
+ "aciklama": "Bu 4 hemşire bir şey saklıyor. Işıklar sönünce görünüyor. 💙\n\nHerkes Burak’a yaslanır. Onun kime yaslandığını kimse sormaz.\n\nBunu nöbette hep gülen, ama hiç anlatmayan arkadaşına gönder. Yanına da şunu yaz: “Sen nasılsın?”\n\nServisinde herkesin yaslandığı kişi kim? Yorumda etiketle. 👇\n\nYeni seri: Kimse Görmeden\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #nöbet #nöbetarkadaşı #kimsegörmeden",
+ "ai": true,
  "baslik": "Kimse Görmeden: Bu 4 hemşire bir şey saklıyor (yeni seri)",
- "aciklama": "Bu 4 hemşire bir şey saklıyor. Işıklar sönünce görünüyor. 💙\n\nHerkes Burak’a yaslanır. Onun kime yaslandığını kimse sormaz.\n\nYeni seri: Kimse Görmeden. Ela, Burak, Zeynep ve Mert; herkesin bildiği hâlleriyle ve kimsenin görmediği anlarıyla.\n\nBugün yanındaki nöbet arkadaşına bir sor: Sen nasılsın? Soracağın kişiyi yorumda etiketle. 👇\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #nöbet #nöbetarkadaşı #kimsegörmeden",
- "medya": [
-  {
-   "id": "3d2f68c1cab732e6a202e364ca9c2dfc",
-   "tip": "video",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/kimse-gormeden-1-3d.mp4",
-   "alt": "3D animasyon: Ela, Burak, Zeynep ve Mert birbirine kaçamak bakar; başlık “Bu 4 hemşire bir şey saklıyor.” Işıklar sönünce kimsenin görmediği anlar görünür: Zeynep’in çekmecesindeki çocuk resmi, Mert’in sessizliği, Burak’ın yalnızlığı, Ela’nın koridorda duruşu. Kapanış: Bugün nöbet arkadaşına bir sor: Sen nasılsın?"
-  }
- ],
+ "begeni": 7,
+ "begeniT": "2026-12-24T09:14:56.252Z",
  "durum": "onaylandi",
- "not": "",
- "seri": "kimse-gormeden",
  "gecmis": [
   {
    "not": "Gündüz 08:00 serisinin videosu eklendi.",
@@ -37,9 +27,23 @@
    "t": "2026-12-24T08:56:04Z"
   },
   {
-   "t": "2026-12-24T10:43:08Z",
+   "not": "onay adımı kaldırıldı",
    "olay": "sıraya alındı",
-   "not": "onay adımı kaldırıldı"
+   "t": "2026-12-24T10:43:08Z"
+  },
+  {
+   "t": "2026-12-24T12:38:17Z",
+   "olay": "kapak ve açıklama yenilendi, yeni sıklığa göre öne alındı",
+   "not": "2027-01-09"
+  }
+ ],
+ "guncelleme": "2026-12-24T12:38:17Z",
+ "medya": [
+  {
+   "alt": "3D animasyon: Ela, Burak, Zeynep ve Mert birbirine kaçamak bakar; başlık “Bu 4 hemşire bir şey saklıyor.” Işıklar sönünce kimsenin görmediği anlar görünür: Zeynep’in çekmecesindeki çocuk resmi, Mert’in sessizliği, Burak’ın yalnızlığı, Ela’nın koridorda duruşu. Kapanış: Bugün nöbet arkadaşına bir sor: Sen nasılsın?",
+   "id": "3d2f68c1cab732e6a202e364ca9c2dfc",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/kimse-gormeden-1-3d.mp4",
+   "tip": "video"
   }
  ],
  "metricool": [
@@ -47,6 +51,15 @@
    "uuid": "6863771466764733471"
   }
  ],
- "guncelleme": "2026-12-24T10:43:08Z",
- "ai": true
+ "not": "",
+ "saat": "10:00",
+ "seri": "kimse-gormeden",
+ "tarih": "2027-01-03",
+ "tur": "REEL",
+ "sabit": false,
+ "kapak": {
+  "id": "166b9692effc993698cc354b9fce291d",
+  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2027-01-03-guluyor-ama.jpg",
+  "alt": "Gülüyor… ama bir şey saklıyor"
+ }
 }

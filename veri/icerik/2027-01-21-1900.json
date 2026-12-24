@@ -1,9 +1,26 @@
 {
- "tarih": "2027-01-21",
- "saat": "19:00",
- "tur": "STORY",
- "baslik": "Şubat 2027 tam dört hafta + Şubat listen ne durumda? (2 kare)",
  "aciklama": "",
+ "ai": true,
+ "baslik": "Şubat 2027 tam dört hafta + Şubat listen ne durumda? (2 kare)",
+ "durum": "onaylandi",
+ "gecmis": [
+  {
+   "not": "Boş Story günü dolduruldu.",
+   "olay": "oluşturuldu",
+   "t": "2026-12-22T12:56:57Z"
+  },
+  {
+   "not": "onay adımı kaldırıldı",
+   "olay": "sıraya alındı",
+   "t": "2026-12-24T10:43:08Z"
+  },
+  {
+   "not": "kullanıcı isteği",
+   "olay": "marka renkleri uygulandı",
+   "t": "2026-12-24T11:41:18Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T11:41:18Z",
  "medya": [
   {
    "alt": "Story 1/2: Şubat 2027 tam dört hafta. 1’i Pazartesi, 28’i Pazar; bir sonraki 2038’de.",
@@ -18,26 +35,6 @@
    "tip": "image"
   }
  ],
- "durum": "onaylandi",
- "not": "",
- "seri": "story",
- "gecmis": [
-  {
-   "not": "Boş Story günü dolduruldu.",
-   "olay": "oluşturuldu",
-   "t": "2026-12-22T12:56:57Z"
-  },
-  {
-   "not": "onay adımı kaldırıldı",
-   "olay": "sıraya alındı",
-   "t": "2026-12-24T10:43:08Z"
-  },
-  {
-   "t": "2026-12-24T11:41:18Z",
-   "olay": "marka renkleri uygulandı",
-   "not": "kullanıcı isteği"
-  }
- ],
  "metricool": [
   {
    "uuid": "7421438185309947878"
@@ -46,6 +43,10 @@
    "uuid": "4696271391889574156"
   }
  ],
- "guncelleme": "2026-12-24T11:41:18Z",
- "ai": true
+ "not": "",
+ "saat": "19:00",
+ "seri": "story",
+ "tarih": "2027-01-21",
+ "tur": "STORY",
+ "sabit": true
 }

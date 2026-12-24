@@ -1,7 +1,9 @@
 {
- "aciklama": "Bunu sordum, oda 3 saniyede boşaldı. 😅\n\nYeni seri: Sorumlunun Masası. 🗂️ Aralık listesinde tek bir gün boştu: 31 Aralık gecesi. Ben bir kişi arıyordum, dört kişi geldi. 🎂\n\nSizin serviste yılbaşı gecesini kim tutuyor? Nöbet arkadaşını yorumda etiketle. 👇\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#sorumluhemşire #hemşire #yılbaşınöbeti #hemşirelik #nöbet",
+ "aciklama": "Bunu sordum, oda 3 saniyede boşaldı. 😅\n\nAralık listesinde tek bir gün boştu: 31 Aralık gecesi. Ben bir kişi arıyordum, dört kişi geldi. 🎂\n\nBunu yılbaşı gecesi yan yana nöbet tuttuğun kişiye gönder. 💙\nSizin serviste o geceyi kim tutuyor? Yoruma yaz. 👇\n\nYeni seri: Sorumlunun Masası 🗂️\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#sorumluhemşire #hemşire #yılbaşınöbeti #hemşirelik #nöbet",
  "ai": true,
  "baslik": "Sorumlunun Masası: Bunu sordum, oda 3 saniyede boşaldı (yeni seri)",
+ "begeni": 10,
+ "begeniT": "2026-12-24T09:14:36.948Z",
  "durum": "onaylandi",
  "gecmis": [
   {
@@ -28,9 +30,14 @@
    "not": "",
    "olay": "onaylandi",
    "t": "2026-12-24T08:47:46.574Z"
+  },
+  {
+   "t": "2026-12-24T12:38:17Z",
+   "olay": "kapak ve açıklama yenilendi",
+   "not": ""
   }
  ],
- "guncelleme": "2026-12-24T08:47:46.574Z",
+ "guncelleme": "2026-12-24T12:38:17Z",
  "medya": [
   {
    "alt": "3D animasyon: Sorumlu hemşire 31 Aralık gecesi için gönüllü sorar. Mert, Zeynep, Ela ve Burak birer bahaneyle kaçar; sonra dördü birden tezgâhın arkasından pasta ve şapkalarla döner.",
@@ -48,5 +55,11 @@
  "saat": "10:00",
  "seri": "sorumlunun-masasi",
  "tarih": "2026-12-26",
- "tur": "REEL"
+ "tur": "REEL",
+ "sabit": true,
+ "kapak": {
+  "id": "a5f10e75cb93a98df6b144a3c37135ec",
+  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2026-12-26-sordum-herkes-kacti.jpg",
+  "alt": "Sordum. Herkes kaçtı!"
+ }
 }

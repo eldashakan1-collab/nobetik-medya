@@ -1,20 +1,10 @@
 {
- "tarih": "2027-01-16",
- "saat": "10:00",
- "tur": "REEL",
+ "aciklama": "Saat 03:24. Mert koridorda koşuyor. Neden? 🏃\n\n7 dakika önce: 4 numaraya damar yolu lazım. Burak: “Sen dene, ben yanındayım.” 🩺\nSonrası: tek seferde! Bu hikâyeyi sabaha kadar 14 kez anlattı, 07:30 devrinde bir kez daha. 😄\n\nSana ilk kez “sen dene, ben yanındayım” diyen kişiye gönder. 💙\nSenin ilk “tek seferde” anın hangi nöbetteydi? Yoruma yaz. 👇\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #gecenöbeti #stajyerhemşire #nöbet",
+ "ai": true,
  "baslik": "Gece 03:17: Mert neden koşuyor?",
- "aciklama": "Saat 03:24. Mert koridorda koşuyor. Neden? 🏃\n\n7 dakika önce: 4 numaraya damar yolu lazım. Burak: “Sen dene, ben yanındayım.” 🩺\nSonrası: tek seferde! Bu hikâyeyi sabaha kadar 14 kez anlattı, 07:30 devrinde bir kez daha. 😄\n\nSenin ilk “tek seferde” anın hangi nöbetteydi? O nöbeti yoruma yaz. 👇\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #gecenöbeti #stajyerhemşire #nöbet",
- "medya": [
-  {
-   "id": "2ea83102c5a4dfe2d7e133f3a1344847",
-   "tip": "video",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/gece-0317-tek-seferde-3d.mp4",
-   "alt": "3D animasyon: Mert gece 03:24’te koridorda koşar. 7 dakika önce 4 numaraya damar yolu lazımdır, Burak “Sen dene, ben yanındayım.” der. Kapı açılır: tek seferde! Mert hikâyeyi sabaha kadar 14 kez anlatır, Ela ile Zeynep yorulur. Kapanış: Senin ilk “tek seferde” anın hangi nöbetteydi?"
-  }
- ],
+ "begeni": 9,
+ "begeniT": "2026-12-24T09:15:35.607Z",
  "durum": "onaylandi",
- "not": "",
- "seri": "gece-0317",
  "gecmis": [
   {
    "not": "",
@@ -37,9 +27,23 @@
    "t": "2026-12-24T08:53:31Z"
   },
   {
-   "t": "2026-12-24T10:43:08Z",
+   "not": "onay adımı kaldırıldı",
    "olay": "sıraya alındı",
-   "not": "onay adımı kaldırıldı"
+   "t": "2026-12-24T10:43:08Z"
+  },
+  {
+   "t": "2026-12-24T12:38:17Z",
+   "olay": "kapak ve açıklama yenilendi",
+   "not": ""
+  }
+ ],
+ "guncelleme": "2026-12-24T12:38:17Z",
+ "medya": [
+  {
+   "alt": "3D animasyon: Mert gece 03:24’te koridorda koşar. 7 dakika önce 4 numaraya damar yolu lazımdır, Burak “Sen dene, ben yanındayım.” der. Kapı açılır: tek seferde! Mert hikâyeyi sabaha kadar 14 kez anlatır, Ela ile Zeynep yorulur. Kapanış: Senin ilk “tek seferde” anın hangi nöbetteydi?",
+   "id": "2ea83102c5a4dfe2d7e133f3a1344847",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/gece-0317-tek-seferde-3d.mp4",
+   "tip": "video"
   }
  ],
  "metricool": [
@@ -47,6 +51,15 @@
    "uuid": "5074096628680706952"
   }
  ],
- "guncelleme": "2026-12-24T10:43:08Z",
- "ai": true
+ "not": "",
+ "saat": "10:00",
+ "seri": "gece-0317",
+ "tarih": "2027-01-16",
+ "tur": "REEL",
+ "sabit": true,
+ "kapak": {
+  "id": "37298633e13adc78775bfb54f588d485",
+  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2027-01-16-neden-kosuyor.jpg",
+  "alt": "03:24. Neden koşuyor?"
+ }
 }

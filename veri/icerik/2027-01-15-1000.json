@@ -1,9 +1,31 @@
 {
- "tarih": "2027-01-15",
- "saat": "10:00",
- "tur": "POST",
- "baslik": "İstekler geldi: servisin dört hâli (karusel)",
  "aciklama": "Şubat listesi için istekler toplanıyor. Ve her serviste bu dört kişiden en az biri var. 😅\n\nZeynep “bana fark etmez” der, 3 dakika sonra 6 mesaj atar. Mert eksik günlerin peşindedir. Burak’ın isteği yoktur, doğum günü vardır. Ela hep kalanı alır. 💙\n\nSen hangisisin? Kendini bulduysan yaz, arkadaşını bulduysan etiketle. 👇\n\nİstekleri tek yerde toplamak isteyen sorumlular için: Nöbetik’te ekip izin, rapor ve boş gün isteğini telefondan gönderir, unutana hatırlatma gider. Ücretsiz: nobetik.com (link profilde)\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #nöbet #nöbetlistesi #sorumluhemşire",
+ "ai": true,
+ "baslik": "İstekler geldi: servisin dört hâli (karusel)",
+ "durum": "onaylandi",
+ "gecmis": [
+  {
+   "not": "2026-12-18 10:00",
+   "olay": "yeniden planlandı",
+   "t": "2026-12-20T21:04:00Z"
+  },
+  {
+   "not": "Yıl sonuna bağlı eski karne içeriği karne gününe (22 Ocak) taşındı. Yerine şubat isteklerini anlatan, Ela, Burak, Zeynep ve Mert’li yeni karusel hazırlandı.",
+   "olay": "revize edildi",
+   "t": "2026-12-22T12:56:57Z"
+  },
+  {
+   "not": "onay adımı kaldırıldı",
+   "olay": "sıraya alındı",
+   "t": "2026-12-24T10:43:08Z"
+  },
+  {
+   "not": "kullanıcı isteği",
+   "olay": "marka renkleri uygulandı",
+   "t": "2026-12-24T11:41:18Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T11:41:18Z",
  "medya": [
   {
    "alt": "Kapak: İstekler geldi. Servisin dört hâli. Zeynep, Mert, Burak ve Ela yan yana.",
@@ -42,36 +64,15 @@
    "tip": "image"
   }
  ],
- "durum": "onaylandi",
- "not": "",
- "seri": "karusel",
- "gecmis": [
-  {
-   "not": "2026-12-18 10:00",
-   "olay": "yeniden planlandı",
-   "t": "2026-12-20T21:04:00Z"
-  },
-  {
-   "not": "Yıl sonuna bağlı eski karne içeriği karne gününe (22 Ocak) taşındı. Yerine şubat isteklerini anlatan, Ela, Burak, Zeynep ve Mert’li yeni karusel hazırlandı.",
-   "olay": "revize edildi",
-   "t": "2026-12-22T12:56:57Z"
-  },
-  {
-   "not": "onay adımı kaldırıldı",
-   "olay": "sıraya alındı",
-   "t": "2026-12-24T10:43:08Z"
-  },
-  {
-   "t": "2026-12-24T11:41:18Z",
-   "olay": "marka renkleri uygulandı",
-   "not": "kullanıcı isteği"
-  }
- ],
  "metricool": [
   {
    "uuid": "-4016461595563700766"
   }
  ],
- "guncelleme": "2026-12-24T11:41:18Z",
- "ai": true
+ "not": "",
+ "saat": "10:00",
+ "seri": "karusel",
+ "tarih": "2027-01-15",
+ "tur": "POST",
+ "sabit": true
 }

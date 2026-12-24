@@ -430,8 +430,8 @@ function olcuCiz(it){
   if(!perf)return el("div","kucuk",perfHata||"Veriler okunuyor…");
   const p=olcum(it);if(!p)return el("div","kucuk","Bu içeriğin verisi henüz gelmedi; birkaç saat sürebilir.");
   const g=el("div","olcu"),v=(a,x)=>{if(x==null)return;const d=el("div");d.append(el("b","",x),document.createTextNode(a));g.append(d)};
-  v("Görüntülenme",tamS(p.views));v("Erişim",tamS(p.reach));v("Beğeni",tamS(p.likes));v("Yorum",tamS(p.com));v("Paylaşım",tamS(p.share));v("Kaydetme",tamS(p.save));
-  if(p.izl!=null)v("Ort. izleme",p.izl.toFixed(1).replace(".",",")+" sn");if(p.gec!=null)v("İlk 3 sn’de geçen","%"+Math.round(p.gec));
+  v("İzlenme",tamS(p.views));v("Erişim",tamS(p.reach));v("Beğeni",tamS(p.likes));v("Yorum",tamS(p.com));v("Paylaşım",tamS(p.share));v("Kaydetme",tamS(p.save));
+  if(p.izl!=null)v("Ort. süre (sn)",p.izl.toFixed(1).replace(".",","));if(p.gec!=null)v("İlk 3 sn geçen","%"+Math.round(p.gec));
   return g}
 
 // ===== İçerik kartları =====

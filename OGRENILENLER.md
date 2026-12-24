@@ -100,3 +100,24 @@ Nasıl çalışır:
 - Tarih: 24 Aralık 2026 · Kullanıcı kararı: "Her mesajın sonunda panel linki gönder ve açıklamaların uzun olmasın mesajlarda"
 - Kural: Kullanıcıya giden her mesaj kısa tutulur (ne değişti, gerekiyorsa kullanıcıdan ne bekleniyor). Son satır her zaman: Firma Yönetim Paneli: https://claude.ai/artifact/6aVjrvGnLgUtYimYbizT59
 - Uygulama: İçerik değişikliği raporundaki "📅 Paylaşım takvimi" listesi kalır; açıklama satırları kısadır. Değişiklik yoksa mesaj gönderilmez.
+
+### 18. İçerik kalitesi: izlenen, gönderilen, kaydedilen içerik
+- Tarih: 24 Aralık 2026 · Kullanıcı kararı: "İçeriklerin kalitesini arttır, izlenmeler az, dikkatli yap, içerikleri keşfete düşmesini sağla, daha çok incele"
+- Ölçüm (24 Aralık, Metricool): 4 Reels'in izlenmesi 1.247–1.379; gönderi ve karuseller yalnızca 3–12. Reels'te izleyenlerin %62–75'i ilk 3 saniyede geçti, ortalama izleme 7–11 saniye (videolar 30–32 sn), paylaşım 0–3. En iyi yayın saati 10:00 (değişmedi). Keşfet garanti edilemez; hedef bu ölçüleri düzeltmektir.
+- Kural (yeni Reels):
+  - Uzunluk 15–20 saniye (en fazla 22). Tek fikir, tek hikâye. Kanca başlığın TAMAMI ilk 0,5 saniyede okunur; ilk karede hareket ya da beklenmedik durum vardır.
+  - Her 2–3 saniyede yeni bir olay (yeni söz, kişi, dönüş). Cevap son 3 saniyede verilir; son kare ilk kareye bağlanır (döngü).
+  - "Bunu … arkadaşına gönder" denecek kadar tanıdık bir servis anı seçilir. Açıklamada somut bir gönderme çağrısı (kime ve neden) + tek yorum sorusu bulunur. İlk satır kancadır.
+  - Aynı kanca kalıbı art arda iki Reels'te kullanılmaz.
+- Kural (gönderi, karusel): ilk kare bir soru ya da servis cümlesidir, ürün tanıtımı değildir; son karede "kaydet" ya da "gönder" çağrısı olur. Karakterli ve mizahi olan tercih edilir.
+- Uygulama: Her çalışma penceresinde üretimden ÖNCE son yayınlanan içeriklerin ölçüleri okunur (OTOMASYON.md "Performanstan öğrenme"); iyi giden kanca, konu ve uzunluk tekrarlanır, kötü giden bırakılır.
+
+### 19. Her Reels'in ayrı kapağı olur
+- Tarih: 24 Aralık 2026 · Kullanıcı kararı: "Her reels için bir kapak düzenle … dikkat çekici, keşfette tıklamaya sevk eden, merak uyandıran kapak olsun, kanca başlıklar da kullan her kapak için"
+- Kural: Kapak videodan ayrı bir 1080×1920 JPG'dir (`tools/sahne3d/kapak.py`; yazılar `yazi3d.py kp/yazi.json`). Tek büyük ve ifadeli yüz, marka renginde ışın demetli ya da ikiye bölünmüş zemin, beyaz + sarı iri 3D kanca (en fazla 7 kelime), küçük seri etiketi. Yüz ve başlık y 240–1680 arasında kalır; 200 px'te okunur. Başlık cevabı söylemez, yanıltmaz. Videonun açılış yazısının aynısı olmak zorunda değildir ama aynı hikâyeyi anlatır.
+- Uygulama: Dosya `kapaklar/<tarih>-<kisa-ad>.jpg`; içerik belgesinde `kapak:{id, raw, alt}` (asset + raw). Metricool'da `videoThumbnailUrl` = kapak raw (`videoCoverMilliseconds` verilmez). Panelde Reels sola kaydırılınca görünür. Kural 14'teki "kapak = 1,5. saniye" maddesi yerine bu geçer; ilk 3 saniye kuralı sürer.
+
+### 20. Akış değişince takvim yeniden dizilir
+- Tarih: 24 Aralık 2026 · Kullanıcı kararı: "gönderi paylaşma sıklığını değiştirdiğimde ya da yeni seri eklediğimde paylaşım takvimini tekrardan güncelle, paylaşılmayanlar güncellensin, yeni eklenen ya da güncellenenleri sıralamaya al"
+- Kural: Seri ekleme, silme, aktif/pasif ve sıklık değişikliğinden sonra paylaşılmamış içerikler yeni sıklığa göre taşınır, yeni seriler sıraya girer. Tarihe bağlı içerik (`sabit:true`: yılbaşı, ay başı, karne günü, duyurusu yapılmış gün) taşınmaz. Pasif ya da silinmiş serinin hazır içeriği yerinde kalır ve paylaşılır; yenisi üretilmez.
+- Uygulama: Tek plan kaynağı `tools/plan.js` (panel de aynı işlevi kullanır). Yeni içerik üretirken tarihe bağlıysa belgeye `sabit:true` yazılır.

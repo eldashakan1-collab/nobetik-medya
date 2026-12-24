@@ -1,0 +1,41 @@
+{
+ "aciklama": "Ocak'ın ilk haftası, ilk rapor geldi. Pazartesi boş kaldı… ve sanki bütün nöbet listesi domino gibi devrilecek. 🁢\n\nDevrilmesin. Bir gün boşaldı diye bütün haftayı baştan yazmak zorunda değilsin; o boşluğu kapatan küçük bir düzeltme çoğu zaman yeter.\n\nNöbetik'te izin, rapor ve boş gün istekleri tek yerde toplanır; nöbet listesi revize edilir, nöbet değişimi ve boşa çıkar da var. Ücretsiz: nobetik.com (link profilde)\n\nSenin serviste ilk rapor genelde ayın kaçında gelir? Yorumlara yaz, sorumlu hemşirene gönder. 👇\n\n#nöbetlistesi #sorumluhemşire #hemşire #hemşirelik #nöbetik",
+ "baslik": "Bir rapor, bütün ayı devirmesin (domino)",
+ "durum": "onaylandi",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "onaylandi",
+   "t": "2026-12-10T13:43:26Z"
+  },
+  {
+   "not": "Yeni kurallar uygulandı (marka şeridi / bölüm numarası yerine seri adı). Metricool'da taslağa alındı, yeniden onay gerekli.",
+   "olay": "kurallar uygulandı",
+   "t": "2026-12-14T11:00:00Z"
+  },
+  {
+   "not": "",
+   "olay": "onaylandi",
+   "t": "2026-12-20T21:06:49.695Z"
+  }
+ ],
+ "guncelleme": "2026-12-20T21:06:49.695Z",
+ "medya": [
+  {
+   "alt": "Bir rapor, bütün ayı devirmesin: domino taşları ve liste revize direği.",
+   "id": "081498e63bff404e6661cb1011954f34",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-05-domino-s.png",
+   "tip": "image"
+  }
+ ],
+ "metricool": [
+  {
+   "uuid": "-7313384030629838415"
+  }
+ ],
+ "not": "",
+ "saat": "10:00",
+ "tarih": "2027-01-05",
+ "tur": "POST",
+ "sabit": true
+}

@@ -1,0 +1,41 @@
+{
+ "aciklama": "50 nöbet listesi yazıldı. Sahneye yalnızca 3'ü çıktı. 🏆\n\nŞubat listesi yaklaşırken bir düşün: tek bir taslakla mı başlıyorsun, yoksa elenmiş en iyi seçeneklerle mi?\n\nNöbetik'in Otomatik Planlayıcısı en az 50 liste dener, 40'tan fazla kurala göre puanlar ve en iyi 3 nöbet listesini sunar. Hangisiyle yola çıkacağına sen karar verirsin. Ücretsiz: nobetik.com (link profilde)\n\nSenin nöbet çizelgende en zor tutturulan kural hangisi? Yorumlara yaz, sorumlu hemşirene gönder. 👇\n\n#nöbetlistesi #nöbetçizelgesi #sorumluhemşire #hemşirelik #nöbetik",
+ "baslik": "50 liste denendi, sahneye 3'ü çıktı (podyum)",
+ "durum": "onaylandi",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "bekliyor",
+   "t": "2026-12-13T00:00:00Z"
+  },
+  {
+   "not": "Yeni kurallar uygulandı (marka şeridi / bölüm numarası yerine seri adı). Metricool'da taslağa alındı, yeniden onay gerekli.",
+   "olay": "kurallar uygulandı",
+   "t": "2026-12-14T11:00:00Z"
+  },
+  {
+   "not": "onay adımı kaldırıldı",
+   "olay": "sıraya alındı",
+   "t": "2026-12-24T10:43:08Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T10:43:08Z",
+ "medya": [
+  {
+   "alt": "50 liste denendi, sahneye 3'ü çıktı: podyum.",
+   "id": "58cb87c50427084da6d3ae5c067ff578",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-12-podyum-s.png",
+   "tip": "image"
+  }
+ ],
+ "metricool": [
+  {
+   "uuid": "-5262658292205990007"
+  }
+ ],
+ "not": "",
+ "saat": "10:00",
+ "tarih": "2027-01-12",
+ "tur": "POST",
+ "sabit": false
+}

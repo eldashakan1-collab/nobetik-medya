@@ -1,0 +1,65 @@
+{
+ "aciklama": "Mutlu yıllar! 🎉 Yeni yılın ilk nöbet listesi için yol haritası: kaydır, çizgiyi takip et.\n\n1️⃣ İstekleri topla: izin, rapor ve boş gün istekleri telefondan gelir, unutana hatırlatma gider.\n2️⃣ Listeyi planla: Otomatik Planlayıcı en az 50 liste dener, 40'tan fazla kurala göre puanlar, en iyi 3 listeyi sunar. İstersen Kontrollü Çizelge ile kalem sende.\n3️⃣ Gerekirse revize et: nöbet değişimi, boşa çıkar, liste revize.\n4️⃣ Yayınla: çalışan panelinde, Excel'de ya da WhatsApp'ta herkes aynı güncel listeyi görür.\n\nÜcretsiz: nobetik.com (link profilde)\n\nSenin servisinde Ocak listesi hangi adımda? Yorumlara adım numarasını yaz, sorumlu hemşirene gönder. 👇\n\n#nöbetlistesi #nöbetçizelgesi #sorumluhemşire #hemşire #nöbetik",
+ "baslik": "Yeni yılın ilk listesi, 4 adımda (panorama karusel)",
+ "durum": "onaylandi",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "onaylandi",
+   "t": "2026-12-10T13:43:21Z"
+  },
+  {
+   "not": "Yeni kurallar uygulandı (marka şeridi / bölüm numarası yerine seri adı). Metricool'da taslağa alındı, yeniden onay gerekli.",
+   "olay": "kurallar uygulandı",
+   "t": "2026-12-14T11:00:00Z"
+  },
+  {
+   "not": "",
+   "olay": "onaylandi",
+   "t": "2026-12-20T21:06:31.946Z"
+  }
+ ],
+ "guncelleme": "2026-12-20T21:06:31.946Z",
+ "medya": [
+  {
+   "alt": "Kapak: Yeni yılın ilk listesi, 4 adımda.",
+   "id": "c425fdf6acb2f10e0f01acc954285c95",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-01-ilk-liste-1-s.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Adım 1: İstekleri topla.",
+   "id": "d4d36bec4d1ffdda7efe1e4abf02f419",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-01-ilk-liste-2-s.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Adım 2: Listeyi planla.",
+   "id": "4a6588aefa31fda04038e425b0bef1fc",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-01-ilk-liste-3-s.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Adım 3: Gerekirse revize et.",
+   "id": "2b14cbe4fa7242d33e693638ff23868b",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-01-ilk-liste-4-s.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Adım 4: Yayınla, herkes görsün.",
+   "id": "47d53291a287c425b8f49fd1255616a8",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-01-ilk-liste-5-s.png",
+   "tip": "image"
+  }
+ ],
+ "metricool": [
+  {
+   "uuid": "850975779553428074"
+  }
+ ],
+ "not": "",
+ "saat": "10:00",
+ "tarih": "2027-01-01",
+ "tur": "POST",
+ "sabit": true
+}

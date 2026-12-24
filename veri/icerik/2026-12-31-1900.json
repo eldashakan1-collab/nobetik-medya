@@ -1,0 +1,50 @@
+{
+ "aciklama": "",
+ "baslik": "Yılbaşı gecesi nöbette olanlara + 2027 dileği (2 kare)",
+ "durum": "onaylandi",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "bekliyor",
+   "t": "2026-12-04T23:35:00Z"
+  },
+  {
+   "not": "",
+   "olay": "onaylandi",
+   "t": "2026-12-10T13:42:39.454Z"
+  },
+  {
+   "not": "kullanıcı isteği",
+   "olay": "marka renkleri uygulandı",
+   "t": "2026-12-24T11:41:18Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T11:41:18Z",
+ "medya": [
+  {
+   "alt": "Story 1/2: 31 Aralık, serviste, 23:59. Bu gece nöbette olan herkese: bir dakika, bir dilim, bir çay. Yeni yılı hastaların için karşılayan sen, iyi ki varsın.",
+   "id": "59c0a3d96da750dd533097a227d38d4d",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-31-story-1-m.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Story 2/2: 2027. Listen adil, nöbetin sakin geçsin. Herkese mutlu yıllar. Bu kareyi nöbetteki arkadaşına gönder.",
+   "id": "84c422d37252a227ef0e9e3541793abf",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-31-story-2.png",
+   "tip": "image"
+  }
+ ],
+ "metricool": [
+  {
+   "uuid": "-2770464498446286195"
+  },
+  {
+   "uuid": "1798491316383009534"
+  }
+ ],
+ "not": "",
+ "saat": "19:00",
+ "tarih": "2026-12-31",
+ "tur": "STORY",
+ "sabit": true
+}
