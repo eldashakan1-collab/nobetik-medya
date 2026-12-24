@@ -37,7 +37,7 @@ def devir(t,i):
     if f>0:
         if f<1: x=420+(760-420)*f; y=1380-420*math.sin(math.pi*f)+(1320-1380)*f; im=spr(im,S['not0'],x,y,.55+.10*math.sin(math.pi*f),rot=-8+360*eio(f))
         else: s=max(.05,yay((t-8.25)/.3,1.6,1.4)); im=spr(im,S['not0'],760,1320,.55*s,rot=4)
-    im=pop(S['b1'],im,t-3.55,640,560,1.0,cik=1.45); im=pop(S['b2'],im,t-5.1,420,560,1.0,cik=1.40); return pop(S['b3'],im,t-6.6,400,560,1.7,cik=1.6)
+    im=pop(S['b1'],im,t-3.55,640,560,1.0,cik=1.45); im=pop(S['b2'],im,t-5.1,420,560,1.0,cik=1.40); return pop(S['b3'],im,t-6.6,470,570,1.0,cik=1.6)
 # ---------- not yakindan
 def notum(t,i):
     a=t-8.7; km=Kam(1.04+.03*a/3.9,0,0); im=zemin(SB,km,.8); im=(im*.78).astype(np.uint8)
@@ -50,7 +50,7 @@ def tepki(t,i):
     koy(im,ZG,t,560,1230+525*s,s*1.15,1,yaw=.1*math.sin(t*2),pit=-.05,egim=2.4*math.sin(t*11)*(12.9<t<14.4))
     X,Yy,q=km.nok(150,1640); koy(im,MM,t,X-260*(1-eo((a-.6)/.4)),Yy,.40*q,1,yaw=.7,pit=.05,goz=2)
     ST.ciz(im,km,1.05); im=spr(im,S['not0'],840,1600,.62,rot=8+3*math.sin(t*2))
-    return pop(S['b4'],im,t-12.85,720,860,1.8)
+    return pop(S['b4'],im,t-12.85,600,850,1.05)
 # ---------- kapanis: Zeynep kendi notunu yazar (basa baglanir)
 def bitis(t,i):
     a=t-15.2; km=Kam(1.03+.03*a/3.4,0,-60); im=zemin(SB,km,.8); X,Yy,q=km.nok(560,1640); koy(im,Z0,t,X,Yy+40*q,.44*q,-1,yaw=.3,pit=.35,goz=kirpma(t,(16.1,17.6)),egim=1.2*math.sin(a*1.6))

@@ -104,6 +104,6 @@ KURAL: Bu tabloda tarihi o haftanın cumartesisine denk gelen bir bölüm varsa 
 # "Vardiya Devri" — kullanıcı serisi (24 Aralık 2026, `seri/reels-my1bga7k`, haftada 0,5)
 Kullanıcının açıklaması (aynen): Her bölümde nöbeti devreden karakter, devralana tek cümlelik bir not bırakır; not hem mizahi hem içten. Devir tesliminin görünmeyen kısmı: 'raporda yazmayan' meslektaş şefkati. İzleyici notu kendi arkadaşına gönderir, kaydeder, kendi 'devir notunu' yorumda yazar. Seri adı ürünü anlatmaz, mesleğin ritmini anlatır.
 - Biçim: 3D Reels (OKU.md), 15–20 sn. Servis kapısı/tezgâh, sabah devri. Giden karakter yapışkan notu bırakır; devralan okur, tepki verir. Not yazısı 3D sarı yapışkan not olarak kameraya yaklaşır. Ses: anlatıcı Nergis yok; notu yazan karakter fısıltıyla okur.
-- Kanca: ilk karede "Raporda yazmıyor ama…" yarım cümle + not elden ele geçer. Kapanış: "Sen ne yazardın?" + küçük logo.
+- Kanca: ilk karede "Orderda yazmıyor ama…" (kullanıcı kararı: rapor değil order) yarım cümle + not elden ele geçer. Kapanış: "Sen ne yazardın?" + küçük logo.
 - Karakterler: Ela, Burak, Zeynep, Mert. Yapay zekâ cümlesi + ai:true.
 - Fikirler: 1) Mert → Zeynep: "Dolabın üstüne çikolata sakladım. Moral için." 2) Ela → Burak: "Yatak 3'ün sesine hâlâ bakıyorum, sen de bir bak." 3) Burak → Ela: "Sakin görünüyorum. Sen gelince rahatladım." 4) Zeynep → Mert: "Hasta yakınına gülümse, bugün ona en çok o lazım." 5) Dördü tek not: her biri bir satır ekler, son satır izleyiciye.

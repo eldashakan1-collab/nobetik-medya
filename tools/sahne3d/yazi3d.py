@@ -36,6 +36,7 @@ def uret(g,yol,ornek=40):
             o=yazi(t,g.get('font','Inter-ExtraBold'),b,(0,0,0),R,.03,.006,aralik=.98,seg=2); x0,x1,z0,z1=olcu(o); o.location.x=-(x0+x1)/2; o.location.z=y-b*.5; X=max(X,x1-x0); y-=b*1.08; T.append(o)
         Z=mat(g.get('zemin','#FFFFFF'),.32,.45,isik=g.get('isik',.42)); hh=-y+.0; cz=y/2+.04; kx,kz=.62,.42; bw,bh=X+2*kx,hh+2*kz; r=min(.62,bh*.42)
         k=g.get('kuyruk','orta'); kx0,yon={'sol':(-bw*.30,-.55),'sag':(bw*.30,.55),'orta':(0,.12)}.get(k,(0,0)) if isinstance(k,str) else (k*bw/2,g.get('yon',0)*.55); up=g.get('yukari',False)
+        sn=max(0,bw/2-r-.40); kx0=min(max(kx0,-sn),sn)      # kisa balonda kuyruk koseye tasmasin (ince cizgi hatasi)
         N=[]; n=14
         def kose(cx,cz_,a0):
             for i in range(n+1): q=math.radians(a0+90*i/n); N.append((cx+r*math.cos(q),cz_+r*math.sin(q)))

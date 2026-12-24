@@ -48,7 +48,7 @@ def gelir(t,i):
     km=Kam(1.06-.03*eio((t-5)/4),0,0); im=zemin(SD,km,.8); gz=eo((t-5.05)/.3); ge=eo((t-6.6)/.3); gb=eo((t-7.5)/.3)
     kisiler(im,km,t,i,{'zeynep':gz,'ela':ge,'burak':gb}); masa(im,km,t)
     for (b,x,s_) in ((5.05,420,0),(6.6,690,1),(7.5,935,2)): im=dumanla(im,DU,t-b,x,1350,.8,s_)
-    im=pop(S['b2'],im,t-5.25,600,600,1.05,cik=1.5); im=pop(S['b3'],im,t-6.78,520,820,1.3,cik=.95); im=pop(S['b4'],im,t-7.7,700,620,1.05,cik=1.65)
+    im=pop(S['b2'],im,t-5.25,600,600,1.05,cik=1.5); im=pop(S['b3'],im,t-6.78,660,500,1.15,cik=.95); im=pop(S['b4'],im,t-7.7,700,620,1.05,cik=1.65)
     return pop(S['s4'],im,t-8.1,540,330,1.0)
 # ---------- degisim
 def degis(t,i):
