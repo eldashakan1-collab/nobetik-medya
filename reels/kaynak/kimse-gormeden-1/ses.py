@@ -20,7 +20,7 @@ def koy(y,t,g,pan=0.):
 KAP=[6.55,12.62,17.86,23.36]; AC=[3.95,10.20,15.90,20.82]
 for t in KAP: koy(klik(),t-.012,.30); koy(floresan(.26,.9,.0),t+.01,.10)
 for t in AC: koy(klik(1,1.12),t-.012,.24); koy(floresan(.18,.2,.7,100),t+.01,.06)
-for t,p in ((1.76,-.5),(2.16,.5),(2.56,-.5),(2.96,.5)): koy(klik(1,1.05),t-.012,.21,p)
+for t,p in ((2.24,-.5),(2.58,.5),(2.92,-.5),(3.26,.5)): koy(klik(1,1.05),t-.012,.21,p)
 for t,p in ((27.78,-.5),(28.18,.5),(28.58,-.5),(28.98,.5)): koy(klik(1,1.18),t-.012,.21,p); koy(floresan(.16,.2,.6),t+.01,.04,p)
 # kagit hisirtisi (resim cekmeceden cikarken)
 n=int(.55*SR); t=np.arange(n)/SR; k=filt(rng.standard_normal(n),1400,7800)*np.exp(-((t-.2)/.13)**2)*(.6+.4*np.sin(2*np.pi*23*t)**2); koy(k/np.abs(k).max(),7.24,.055,.4)
@@ -34,6 +34,7 @@ ort=hava*(10**(-55/20))*(1-.6*kar)+der*(10**(-41/20))*kar
 # piyano: karanlikta tizleri kis, konusmada hafif geri cek
 pk=np.stack([filt(pi[:,c],20,1250) for c in (0,1)],1); pi2=pi*(1-kar[:,None])+pk*1.15*kar[:,None]
 V=np.zeros(N); i=int(.2*SR); V[i:i+len(vo)]=vo[:N-i]
+V[:int(4.0*SR)]=0; yeni=al(['ffmpeg','-v','error','-i','kanca.wav','-af','highpass=f=75,atempo=1.05,acompressor=threshold=-20dB:ratio=2.4:attack=8:release=140:makeup=1,equalizer=f=3200:t=q:w=1.1:g=1.6','-ac','1','-ar',str(SR),'-f','f32le','-']); r0=np.sqrt(np.mean(vo[np.abs(vo)>.02]**2)); yeni=yeni*(r0/np.sqrt(np.mean(yeni[np.abs(yeni)>.02]**2))); i=int(.12*SR); V[i:i+len(yeni)]+=yeni   # 24 Aralik: yeni ilk cumle
 def lufs(x):
     x=np.atleast_2d(x.T).T.astype(np.float32); p=subprocess.run(['ffmpeg','-hide_banner','-f','f32le','-ar',str(SR),'-ac',str(x.shape[1]),'-i','-','-af','ebur128=framelog=quiet','-f','null','-'],input=x.tobytes(),capture_output=True); import re; return float(re.findall(rb'I:\s+(-?[\d.]+) LUFS',p.stderr)[-1])
 V*=10**((-16.2-lufs(V))/20); zarf=np.sqrt(np.convolve(V*V,np.ones(4800)/4800,'same')); zarf=np.clip(zarf/.05,0,1); zarf=np.convolve(zarf,np.hanning(9600)/np.hanning(9600).sum(),'same')

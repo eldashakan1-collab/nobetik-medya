@@ -1,0 +1,47 @@
+{
+ "tarih": "2027-01-16",
+ "saat": "10:00",
+ "tur": "REEL",
+ "baslik": "Gece 03:17: Mert neden koşuyor?",
+ "aciklama": "Saat 03:24. Mert koridorda koşuyor. Neden? 🏃\n\n7 dakika önce: 4 numaraya damar yolu lazım. Burak: “Sen dene, ben yanındayım.” 🩺\nSonrası: tek seferde! Bu hikâyeyi sabaha kadar 14 kez anlattı, 07:30 devrinde bir kez daha. 😄\n\nSenin ilk “tek seferde” anın hangi nöbetteydi? O nöbeti yoruma yaz. 👇\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #gecenöbeti #stajyerhemşire #nöbet",
+ "medya": [
+  {
+   "id": "2ea83102c5a4dfe2d7e133f3a1344847",
+   "tip": "video",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/gece-0317-tek-seferde-3d.mp4",
+   "alt": "3D animasyon: Mert gece 03:24’te koridorda koşar. 7 dakika önce 4 numaraya damar yolu lazımdır, Burak “Sen dene, ben yanındayım.” der. Kapı açılır: tek seferde! Mert hikâyeyi sabaha kadar 14 kez anlatır, Ela ile Zeynep yorulur. Kapanış: Senin ilk “tek seferde” anın hangi nöbetteydi?"
+  }
+ ],
+ "durum": "bekliyor",
+ "not": "",
+ "seri": "gece-0317",
+ "gecmis": [
+  {
+   "not": "",
+   "olay": "onaylandi",
+   "t": "2026-12-10T13:42:20Z"
+  },
+  {
+   "not": "Yeni kurallar uygulandı (marka şeridi / bölüm numarası yerine seri adı). Metricool'da taslağa alındı, yeniden onay gerekli.",
+   "olay": "kurallar uygulandı",
+   "t": "2026-12-14T11:00:00Z"
+  },
+  {
+   "not": "2026-12-19 10:00",
+   "olay": "yeniden planlandı",
+   "t": "2026-12-20T21:04:00Z"
+  },
+  {
+   "t": "2026-12-24T08:53:31Z",
+   "olay": "revize edildi",
+   "not": "3D sürüm: gece koridoru, konuşan karakterler (Mert, Burak, Zeynep, Ela), kanca başlık “Mert neden koşuyor?”. Metricool’da taslakta, onay bekliyor."
+  }
+ ],
+ "metricool": [
+  {
+   "uuid": "5074096628680706952"
+  }
+ ],
+ "guncelleme": "2026-12-24T08:53:31Z",
+ "ai": true
+}

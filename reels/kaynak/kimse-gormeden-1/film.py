@@ -1,8 +1,10 @@
-# Kimse Görmeden · 1. video (9 Ocak 2027)
+# Kimse Görmeden · 1. video (9 Ocak 2027) — 24 Aralık: kanca açılış, 3D yazılar, bakışan karakterler (kural 14 ve 15)
 # python3 film.py --kare 1.5,5.0,... kontrol.png  |  python3 film.py --video sessiz.mp4  |  ses: python3 ses.py (ses.wav), sonra ffmpeg ile birlestir
 import os,sys
 BU=os.path.dirname(os.path.abspath(__file__))+'/'; sys.path.insert(0,BU+'../../../tools/canlandir')
 from motor import *
+sys.path.insert(0,next(p for p in(BU+'../../../tools/sahne3d','/home/claude/b3d') if os.path.isdir(p)))
+import filmort as F3
 Y=BU+'yazi/'
 SON=33.0; N=int(SON*FPS)
 LAC=(48,20,11); GECE=(30,14,7)
@@ -116,7 +118,13 @@ class Hucre:
             o,x,y=s.p; f=s.k.ciz(t,o,x,y,z=z,cx=270,cy=420,src=src,w=w,h=h); b=s.bg
         return cv2.add(cv2.multiply(b,cv2.merge([255-f[...,3]]*3),scale=1/255),f[...,:3])
 HC={n:Hucre(n) for n in HB}
-SOND={'zeynep':1.76,'mert':2.16,'burak':2.56,'ela':2.96}       # acilista isiklarin sonme anlari
+# ---------- kanca: dort hemsire birbirine kacamak bakar (3B bas donusu), sonra isiklar tek tek soner
+KU={n:F3.Kukla(n+'-ana',.66,faz=A[n].k.faz) for n in HB}
+BK={'zeynep':((0,.1,0),(.55,.9,.05),(1.35,-.5,.1),(1.85,.7,0)),'mert':((0,.5,0),(.75,-.9,.05),(1.55,.5,0),(2.2,-.8,.1)),'burak':((0,-.3,0),(.65,.8,-.1),(1.45,-.6,-.1),(2.3,.6,0)),'ela':((0,.2,0),(.5,-.9,-.05),(1.3,.5,-.1),(2.0,-.9,0))}
+def kanca_hucre(n,t,z,anlar):
+    c=HC[n]; o,x,y=c.p; o*=c.q; ya,pi=F3.bakis(t,BK[n]); g=F3.kirpma(t,anlar); b=c.bg.copy(); k=KU[n].katman(t,270+z*(x-270),420+z*(y-420),o*z,yaw=ya*1.15,pit=pi,goz=g,kok=(0,0),w=540,h=c.h); F3.golge(b,k,18,14,14,.25); return F3.bas(b,k)
+SB={k:F3.Sprite(Y+k+'.png') for k in('seri','h1','h2','h3')}
+SOND={'zeynep':2.24,'mert':2.58,'burak':2.92,'ela':3.26}       # acilista isiklarin sonme anlari
 YAN={'zeynep':27.78,'mert':28.18,'burak':28.58,'ela':28.98}      # finalde yanma anlari
 KIRPG={'zeynep':(.75,31.1),'mert':(1.25,30.7),'burak':(.42,31.6),'ela':(1.05,30.35,32.2)}
 def izgara(t,acilis):
@@ -124,7 +132,7 @@ def izgara(t,acilis):
     for n,(x,y,h) in HB.items():
         T=SOND[n] if acilis else YAN[n]; f=int(math.floor((t-T)*FPS+1e-6)); koyu=(t>=T) if acilis else (t<T)
         z=1.0+.03*eio(t/3.95) if acilis else 1.03-.03*eio((t-27.05)/5.9)
-        c=HC[n].ciz(t,koyu,z,KIRPG[n]); 
+        c=kanca_hucre(n,t,z,KIRPG[n]) if acilis and not koyu else HC[n].ciz(t,koyu,z,KIRPG[n]); 
         if t>=T: c=poz(c,sonus(f) if acilis else yanis(f))
         im[y:y+h,x:x+540]=c
     im[:,537:543]=LAC; return im
@@ -142,7 +150,7 @@ TZ=[Toz(17,i) for i in range(5)]
 C=[0,3.95,6.55,10.20,12.62,15.90,17.86,20.82,23.36,25.52,27.05,SON]
 def kare(i):
     t=i/FPS; s=max(k for k in range(len(C)-1) if t>=C[k]-1e-6); a,b=C[s],C[s+1]; u=(t-a)/(b-a); f=int(round((t-a)*FPS))
-    if s==0: im=izgara(t,True); im=Yz['baslik'].ciz(im)
+    if s==0: im=izgara(t,True); im=Yz['baslik'].ciz(im); v=min(1,max(0,(t-2.2)/.3)); im=F3.pop(SB['seri'],im,t+1,540,250,.94); im=F3.pop(SB['h1'],im,t+.30,540,888-34*F3.eio(v),.90); im=F3.pop(SB['h2'],im,t-.62,540,1034-52*F3.eio(v),1.0,faz=1); im=F3.pop(SB['h3'],im,t-2.30,540,1092,.94,faz=2)
     elif s==1:
         gul=max(0,math.sin((t-4.2)*2*math.pi*3.6))*4.2*eio((t-4.3)/.3)*eio((6.3-t)/.5); im=A['zeynep'].ciz(t,u,(4.75,),sarsi=gul); im=poz(im,yanis(f)); im=yaz_a(im,'z1a',t,4.12); im=yaz_b(im,'z1b',t,5.46)
     elif s==2: im=resim(PK(Z2.ciz(t,u,TZ[0])),t); im=poz(im,sonus(f)); im=yaz_a(im,'z2a',t,6.78); im=yaz_b(im,'z2b',t,8.94)

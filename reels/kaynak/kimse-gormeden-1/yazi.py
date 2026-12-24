@@ -1,3 +1,4 @@
+# ESKI (duz yazi). 24 Aralik 2026'dan itibaren yazi/ klasorundeki PNG'ler 3D'dir ve tools/sahne3d/r9.py ile uretilir; bunu calistirma.
 # Yazi katmanlari: saydam PNG
 import json
 from playwright.sync_api import sync_playwright

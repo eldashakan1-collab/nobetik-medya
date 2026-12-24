@@ -1,0 +1,320 @@
+[
+{
+"ad": "seri",
+"balon": [
+"Sorumlunun Masası"
+],
+"renk": "#FFFFFF",
+"zemin": "#3A2A9E",
+"kuyruk": "yok",
+"en": 330,
+"isik": 0.25,
+"egim": [
+-4,
+0,
+0
+]
+},
+{
+"ad": "h1",
+"satir": [
+[
+"Bunu sordum,",
+1.0,
+"#FFFFFF",
+"#3B2A9A"
+]
+],
+"en": 820,
+"isik": 0.3
+},
+{
+"ad": "h2",
+"satir": [
+[
+"oda 3 saniyede",
+1.0,
+"#FFC72E",
+"#A83A00"
+]
+],
+"en": 960,
+"isik": 0.3
+},
+{
+"ad": "h3",
+"satir": [
+[
+"boşaldı.",
+1.0,
+"#FFC72E",
+"#A83A00"
+]
+],
+"en": 800,
+"kal": 0.16,
+"isik": 0.3
+},
+{
+"ad": "s1a",
+"satir": [
+[
+"Aralık listesinde",
+0.86,
+"#FFFFFF",
+"#3B2A9A"
+],
+[
+"tek bir gün boştu:",
+1.0,
+"#FFFFFF",
+"#3B2A9A"
+]
+],
+"en": 900,
+"isik": 0.3
+},
+{
+"ad": "s1b",
+"satir": [
+[
+"31 Aralık gecesi",
+1.0,
+"#FFC72E",
+"#A83A00"
+]
+],
+"en": 960,
+"isik": 0.3
+},
+{
+"ad": "n2",
+"balon": [
+"Arkadaşlar,",
+"gönüllü var mı?"
+],
+"renk": "#2A1E6B",
+"zemin": "#FFD34D",
+"kuyruk": "orta",
+"en": 640,
+"isik": 0.2
+},
+{
+"ad": "b1",
+"balon": [
+"Telefonum çalıyor!"
+],
+"renk": "#0C4A45",
+"kuyruk": "sol",
+"en": 620
+},
+{
+"ad": "b2",
+"balon": [
+"İlaç saati geldi!"
+],
+"renk": "#7A1633",
+"kuyruk": "sol",
+"en": 590
+},
+{
+"ad": "b3",
+"balon": [
+"Ben bir ses duydum!"
+],
+"renk": "#1B2F78",
+"kuyruk": "sag",
+"en": 660
+},
+{
+"ad": "b4",
+"balon": [
+"Ben de… şeye",
+"bakayım."
+],
+"renk": "#141F45",
+"kuyruk": "sag",
+"en": 500
+},
+{
+"ad": "n4",
+"balon": [
+"Peki.",
+"Kura çekeriz."
+],
+"renk": "#2A1E6B",
+"zemin": "#FFD34D",
+"kuyruk": "orta",
+"en": 560,
+"isik": 0.2
+},
+{
+"ad": "c1",
+"balon": [
+"Beni yaz."
+],
+"renk": "#1B2F78",
+"kuyruk": "orta",
+"en": 420
+},
+{
+"ad": "c2",
+"balon": [
+"Tek başına olmaz.",
+"Beni de yaz."
+],
+"renk": "#141F45",
+"kuyruk": "sag",
+"en": 600
+},
+{
+"ad": "c3",
+"balon": [
+"Pasta benden!"
+],
+"renk": "#7A1633",
+"kuyruk": "sol",
+"en": 520
+},
+{
+"ad": "c4",
+"balon": [
+"Şapkalar da benden!"
+],
+"renk": "#0C4A45",
+"kuyruk": "orta",
+"en": 650
+},
+{
+"ad": "g1",
+"satir": [
+[
+"1 kişi arıyordum.",
+1.0,
+"#FFFFFF",
+"#3B2A9A"
+]
+],
+"en": 900,
+"isik": 0.3
+},
+{
+"ad": "g2",
+"satir": [
+[
+"4 kişi geldi.",
+1.0,
+"#FFC72E",
+"#A83A00"
+]
+],
+"en": 900,
+"kal": 0.16,
+"isik": 0.3
+},
+{
+"ad": "k1",
+"satir": [
+[
+"Sizin serviste",
+0.8,
+"#FFFFFF",
+"#3B2A9A"
+],
+[
+"yılbaşı gecesini",
+1.0,
+"#FFC72E",
+"#A83A00"
+],
+[
+"kim tutuyor?",
+1.18,
+"#FFC72E",
+"#A83A00"
+]
+],
+"en": 960,
+"isik": 0.3
+},
+{
+"ad": "k2",
+"balon": [
+"Nöbet arkadaşını etiketle"
+],
+"renk": "#FFFFFF",
+"zemin": "#3A2A9E",
+"kuyruk": "yok",
+"en": 620,
+"isik": 0.25,
+"egim": [
+-4,
+0,
+0
+]
+},
+{
+"ad": "t1",
+"balon": [
+"Ela"
+],
+"renk": "#FFFFFF",
+"zemin": "#3B82F6",
+"kuyruk": "yok",
+"en": 250,
+"isik": 0.25,
+"egim": [
+-4,
+0,
+0
+]
+},
+{
+"ad": "t2",
+"balon": [
+"Burak"
+],
+"renk": "#FFFFFF",
+"zemin": "#8B5CF6",
+"kuyruk": "yok",
+"en": 250,
+"isik": 0.25,
+"egim": [
+-4,
+0,
+0
+]
+},
+{
+"ad": "t3",
+"balon": [
+"Zeynep"
+],
+"renk": "#FFFFFF",
+"zemin": "#EC4899",
+"kuyruk": "yok",
+"en": 250,
+"isik": 0.25,
+"egim": [
+-4,
+0,
+0
+]
+},
+{
+"ad": "t4",
+"balon": [
+"Mert"
+],
+"renk": "#FFFFFF",
+"zemin": "#10B981",
+"kuyruk": "yok",
+"en": 250,
+"isik": 0.25,
+"egim": [
+-4,
+0,
+0
+]
+}
+]

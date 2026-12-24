@@ -1,5 +1,11 @@
 # Reels dizileri — rehber
 
+> **24 Aralık 2026 (kural 14 ve 15; aşağıdaki eski satırlarla çelişirse burası geçerli):**
+> - Bütün Reels'ler 3D üretilir: `tools/sahne3d/OKU.md`. Flat çizim, characters.py ve flatten.py Reels'te kullanılmaz. Karakterler yalnızca Ela, Burak, Zeynep, Mert.
+> - Açılış kartı yok. İlk 3 saniye kanca; 1,5. saniyedeki kare kapaktır: büyük ifadeli yüzler, canlı renk, en fazla 7 kelimelik 3D kanca başlık. Seri adı yalnızca küçük etiket. "Bölüm N / No N" yazılmaz.
+> - Anlatım konuşma balonları ve 3D başlıklarla; sesi kapalı izleyen de anlar. Kapanış yorum sorusu + küçük logo.
+> - Sorumlunun Masası'nda sorumlu hemşire ekranda görünmez: olayları onun gözünden izleriz, sesi anlatıcı Nergis, balonu sarıdır.
+
 ## Seri planı (kullanıcı kararı, 24 Kasım)
 - **Bölüm 1–4 (28 Kas – 19 Ara 2026): yalnızca "Gece 03:17".** Takip alışkanlığı kurmak için.
 - **26 Aralık 2026'dan itibaren dönüşümlü:** her cumartesi sıradaki seri, şu döngüyle (sıra: 1 → 5 → 2 → 3 → 4 → başa dön; yani Gece 03:17'den sonra Sorumlunun Masası gelir):
@@ -39,10 +45,11 @@ KURAL: Bu tabloda tarihi o haftanın cumartesisine denk gelen bir bölüm varsa 
 | 2 | 5 Ara 2026 (kullanıcıya önceden gönderildi; Metricool'a KONMADI, kullanıcı kendisi paylaşacak; iki sürüm: çizim "Gece yemeği" ve görselli "Aynı gece, iki masa" — reels/gece-0317-bolum-2-iki-masa.mp4) | Gece yemeği | 03:17'de yemek molası; her ilk lokmada bir zil; 06:52'de soğuk sarma, sıcak muhabbet | Senin serviste gece yemeği saat kaçta? | reels/gece-0317-bolum-2-v2.mp4 |
 | 3 | 12 Ara 2026 | Gece 03:17 · 16:00 → 08:00 | Zaman damgalı bir gece nöbeti: devirde "bir şey yok", 23:00 "bir bakıverir misin", 04:40 üç zil, 07:55 yeni yatış; 08:00'de Defne de "Serviste bir şey yok" der | Senin nöbetinde en uzun saat hangisi? | reels/gece-0317-bolum-3-r2.mp4 (revize 6 Ara: saat ilerledikçe 4 aşamalı yorgunluk; ses aynı, Speko) |
 | 4 | 19 Ara 2026 | Gece 03:17 · Tek seferde | Stajyer Can ilk kez damar yolunu tek seferde açar; çağrı paneli alkış gibi yeşil yanar, hikâye sabaha kadar anlatılır | Senin ilk "tek seferde" anın hangi nöbetteydi? | reels/gece-0317-bolum-4.mp4 (Speko) |
-| SM-1 | 26 Ara 2026 | Sorumlunun Masası · No 1 · Yılbaşı gönüllüsü (Yılbaşı haftası özel) | Selin 31 Aralık gecesi için gönüllü sorar, oda 3 saniyede boşalır; "Plan B: kura" derken Can ve Defne geri gelir: üç kişi, bir pasta | Senin serviste yılbaşı nöbeti nasıl belirleniyor? | reels/sorumlunun-masasi-no-1.mp4 (Speko) |
-| HS-1 | 2 Oca 2027 | Hemşire Sözlüğü · No 1 · Bakıvermek | Sözlük maddesi: "bakıvermek" (sözlükte kısa bir göz atmak, serviste en az 40 dakika süren iş) + Can/Defne mini sahne 03:17→03:57 | Sizin serviste en uzun "bakıverme" kaç dakika? | reels/hemsire-sozlugu-no-1.mp4 (Speko; anlatıcı Aylin) |
+| SM-1 | 26 Ara 2026 | Sorumlunun Masası · Bunu sordum, oda 3 saniyede boşaldı | Sorumlu hemşire 31 Aralık gecesi için gönüllü sorar; Mert, Zeynep, Ela, Burak bahaneyle kaçar; kura çekilecekken dördü birden pasta ve şapkalarla döner: 1 kişi arıyordum, 4 kişi geldi | Sizin serviste yılbaşı gecesini kim tutuyor? | reels/sorumlunun-masasi-1-3d.mp4 (3D; kaynak tools/sahne3d/r1) |
+| HS-1 | 2 Oca 2027 | Hemşire Sözlüğü · Bu kelime 40 dakika sürüyor (bakıvermek) | Gizli kelime taşlarıyla kanca; 03:17'de "Bir bakıverir misin?", istekler birikir, Ela adım adım yorulur, 03:57; 3D sözlük maddesi | Sizin serviste en uzun "bakıverme" kaç dakika sürdü? | reels/hemsire-sozlugu-1-3d.mp4 (3D; kaynak tools/sahne3d/r2) |
 | GD-1 | YAYINLANMADI (seri 13 Aralık'ta kullanıcı isteğiyle bitirildi) | Gündüz 08:00 · No 1 · Vizit yürüyüşü | 08:00 devir biter, Defne "Çayını iç, vizit 08:30'da" der; vizit 4 dakikada 12 hastayı bitirir, Can daha ilk dosyayı açmıştır; 08:35'te çay soğumuştur: "Normal." | Senin serviste vizit kaç dakika sürüyor? | reels/gunduz-0800-no-1.mp4 (Speko; Defne Azra, Can Aykut) |
-| KG-1 | 9 Oca 2027 | Kimse Görmeden · Herkes duyar, kimse görmez | Dört karakterin herkesin bildiği hâli ve ışık kapanınca kimsenin görmediği anı: Zeynep'in çekmecesindeki çocuk resmi, Mert'in sessizliği, Burak'ın yalnızlığı, Ela'nın koridorda duruşu | Bugün nöbet arkadaşına bir sor: Sen nasılsın? | reels/kimse-gormeden-1.mp4 (ElevenLabs Nergis; kaynak: reels/kaynak/kimse-gormeden-1/) |
+| G4-3D | 16 Oca 2027 | Gece 03:17 · Mert neden koşuyor? (Tek seferde) | 03:24'te Mert koridorda koşar; 7 dakika önce: 4 numaraya damar yolu lazım, Burak "Sen dene, ben yanındayım"; kapı açılır, "Tek seferde!"; hikâye sabaha kadar 14 kez anlatılır, 07:30 devirde bir kez daha | Senin ilk "tek seferde" anın hangi nöbetteydi? | reels/gece-0317-tek-seferde-3d.mp4 (3D; kaynak tools/sahne3d/r3; 4. satırın yeni hâli) |
+| KG-1 | 9 Oca 2027 | Kimse Görmeden · Bu 4 hemşire bir şey saklıyor | Dört karakterin herkesin bildiği hâli ve ışık kapanınca kimsenin görmediği anı: Zeynep'in çekmecesindeki çocuk resmi, Mert'in sessizliği, Burak'ın yalnızlığı, Ela'nın koridorda duruşu | Bugün nöbet arkadaşına bir sor: Sen nasılsın? | reels/kimse-gormeden-1-3d.mp4 (ElevenLabs Nergis; kaynak: reels/kaynak/kimse-gormeden-1/; 24 Aralık'ta kanca açılış ve 3D yazılar) |
 
 ## Fikir havuzu (kullanıldıkça listeden düş)
 - 12 saat sonra ayakkabıyı çıkarma anı
@@ -67,7 +74,10 @@ KURAL: Bu tabloda tarihi o haftanın cumartesisine denk gelen bir bölüm varsa 
 - Görsellerdeki yabancı dilde yazılar cv2.inpaint ile silinip Türkçe yazılır.
 - Aynı görseller art arda bölümlerde tekrar kullanılmaz; yeni görsel yoksa çizim stiline (tools/characters.py) dönülür.
 
-## Seslendirme (24 Kas 2026)
+## Seslendirme (24 Aralık 2026: geçerli kadro)
+- ElevenLabs eleven_v4: anlatıcı Nergis, Mert Piko, Zeynep Elif, Burak Lodos, Ela Deniz (kimlikler tools/sahne3d/OKU.md). İndirme çalışıyor. Aşağıdaki Can/Defne/Selin satırları eskidir.
+
+### Eski notlar (24 Kas 2026)
 - Sıra: 1) ElevenLabs (Can = Duygu, Defne = Esin, anlatıcı = Nergis) → 2) Speko/Cartesia (Can = Aykut, Defne = Azra, anlatıcı = Aylin) → 3) yalnızca efekt sesi.
 - Bir bölümde tek sağlayıcı. Bölüm 1 (28 Kas): Speko. Bölüm 2 (5 Ara, kullanıcıda): ElevenLabs. Bölüm 3 (12 Ara): Speko. Selin sesi: Speko/Cartesia Aylin "bb2347fe-69e9-4810-873f-ffd759fe8420" (Cartesia'da Türkçe kadın ses yalnızca Azra ve Aylin; Sorumlunun Masası'nda anlatıcı kullanılmaz). ElevenLabs'te Selin için ses seçilmedi (CDN indirilemiyor). Sıradaki seri sırası: 2 Oca Hemşire Sözlüğü No 1, 9 Oca Kimse Görmeden (yapıldı), 16 Oca Gece 03:17 (yapıldı), 23 Oca Sorumlunun Masası, 30 Oca Hemşire Sözlüğü, 6 Şub Kimse Görmeden, 13 Şub Gece 03:17 (POV kapalı). Yeni bölümlerde yalnızca Ela, Burak, Zeynep, Mert. Not: ElevenLabs CDN bu ortamdan indirilemiyor (curl 000), bu yüzden Bölüm 3'ten itibaren Speko kullanıldı.
 
@@ -81,7 +91,7 @@ KURAL: Bu tabloda tarihi o haftanın cumartesisine denk gelen bir bölüm varsa 
 
 ## "Kimse Görmeden" — dizi rehberi (22 Aralık 2026)
 - **Fikir:** Hemşirenin herkesin bildiği hâli aydınlıkta, kimsenin görmediği anı ışık kapanınca. "Herkes …" sarı, "kimse …" açık mavi yazılır.
-- **Yapı (30–35 sn):** 0–4 sn dört karakterli açılış karesi, ortada "Kimse görmeden" şeridi (kapak 1,5. saniye; o ana kadar bütün ışıklar açık). Sonra ışıklar tek tek söner. Orta: karakter başına bir aydınlık + bir karanlık sahne, arada anahtar sesi. Kapanış: ışıklar geri gelir, izleyiciye bir soru, küçük logo. Son kare ilk kareyle aynı olduğu için video döngüde kesintisiz akar.
+- **Yapı (30–35 sn):** 0–4 sn dört karakter birbirine kaçamak bakar, ortada 3D kanca başlık (kapak 1,5. saniye; 2,2. saniyeye kadar bütün ışıklar açık), üstte küçük "Kimse Görmeden" etiketi. Sonra ışıklar tek tek söner. Orta: karakter başına bir aydınlık + bir karanlık sahne, arada anahtar sesi. Kapanış: ışıklar geri gelir, izleyiciye bir soru, küçük logo. Son kare ilk kareyle aynı olduğu için video döngüde kesintisiz akar.
 - **Ton:** Sıcak, sade, umutla biter. Hasta kimliği, ölüm ayrıntısı, kurum eleştirisi, kendine zarar yok. Ürün tanıtımı yok, yalnızca son karede küçük logo.
 - **Ses:** ElevenLabs "Nergis" (hALSUJsnqdqp1bY0quM2, eleven_v4), 270 krediye 32 sn. Fon: tools/piyano.py.
 - **Üretim:** Kling kredisi varsa image_to_video; yoksa tools/canlandir/motor.py (karakterlerin kendi görsellerinden, kredisiz).

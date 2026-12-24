@@ -1,0 +1,258 @@
+[
+{
+"ad": "seri",
+"balon": [
+"Gece 03:17"
+],
+"renk": "#FFFFFF",
+"zemin": "#241F6B",
+"kuyruk": "yok",
+"en": 240,
+"isik": 0.25,
+"egim": [
+-4,
+0,
+0
+]
+},
+{
+"ad": "h1",
+"satir": [
+[
+"Mert neden",
+1.0,
+"#FFFFFF",
+"#2A2580"
+]
+],
+"en": 800,
+"isik": 0.3
+},
+{
+"ad": "h2",
+"satir": [
+[
+"koşuyor?",
+1.0,
+"#FFC72E",
+"#A83A00"
+]
+],
+"en": 900,
+"kal": 0.16,
+"isik": 0.3
+},
+{
+"ad": "s1",
+"satir": [
+[
+"7 dakika önce",
+1.0,
+"#FFC72E",
+"#A83A00"
+]
+],
+"en": 860,
+"isik": 0.3
+},
+{
+"ad": "b1",
+"balon": [
+"4 numaraya",
+"damar yolu lazım."
+],
+"renk": "#7A1633",
+"kuyruk": "sol",
+"en": 620
+},
+{
+"ad": "b2",
+"balon": [
+"Ben mi?"
+],
+"renk": "#0C4A45",
+"kuyruk": "orta",
+"en": 380
+},
+{
+"ad": "b3",
+"balon": [
+"Sen dene.",
+"Ben yanındayım."
+],
+"renk": "#141F45",
+"kuyruk": "sag",
+"en": 580
+},
+{
+"ad": "t1",
+"satir": [
+[
+"TEK",
+1.0,
+"#FFC72E",
+"#A83A00"
+],
+[
+"SEFERDE!",
+1.0,
+"#FFC72E",
+"#A83A00"
+]
+],
+"en": 960,
+"kal": 0.18,
+"isik": 0.35,
+"aralik": 0.86
+},
+{
+"ad": "b4",
+"balon": [
+"Gördüm.",
+"Elin hafifmiş."
+],
+"renk": "#141F45",
+"kuyruk": "sag",
+"en": 520
+},
+{
+"ad": "b5",
+"balon": [
+"Işığı ayarladım…"
+],
+"renk": "#0C4A45",
+"kuyruk": "orta",
+"en": 560
+},
+{
+"ad": "b6",
+"balon": [
+"Derin bir nefes aldım…"
+],
+"renk": "#0C4A45",
+"kuyruk": "orta",
+"en": 700
+},
+{
+"ad": "b7",
+"balon": [
+"Ve… tek seferde!"
+],
+"renk": "#0C4A45",
+"kuyruk": "orta",
+"en": 560
+},
+{
+"ad": "n1",
+"satir": [
+[
+"1. kez",
+1.0,
+"#FFFFFF",
+"#2A2580"
+]
+],
+"en": 420,
+"isik": 0.3
+},
+{
+"ad": "n6",
+"satir": [
+[
+"6. kez",
+1.0,
+"#FFFFFF",
+"#2A2580"
+]
+],
+"en": 440,
+"isik": 0.3
+},
+{
+"ad": "n11",
+"satir": [
+[
+"11. kez",
+1.0,
+"#FFFFFF",
+"#2A2580"
+]
+],
+"en": 480,
+"isik": 0.3
+},
+{
+"ad": "n14",
+"satir": [
+[
+"14. kez",
+1.0,
+"#FFC72E",
+"#A83A00"
+]
+],
+"en": 760,
+"kal": 0.17,
+"isik": 0.35
+},
+{
+"ad": "b8",
+"balon": [
+"Biliyoruz Mert."
+],
+"renk": "#7A1633",
+"kuyruk": "sag",
+"en": 520
+},
+{
+"ad": "b9",
+"balon": [
+"Bu arada…",
+"tek seferde açtım."
+],
+"renk": "#0C4A45",
+"kuyruk": "orta",
+"en": 620
+},
+{
+"ad": "k1",
+"satir": [
+[
+"Senin ilk",
+0.82,
+"#FFFFFF",
+"#2A3E8C"
+],
+[
+"“tek seferde” anın",
+0.96,
+"#FFC72E",
+"#A83A00"
+],
+[
+"hangi nöbetteydi?",
+1.0,
+"#FFC72E",
+"#A83A00"
+]
+],
+"en": 980,
+"isik": 0.3
+},
+{
+"ad": "k2",
+"balon": [
+"O nöbeti yoruma yaz"
+],
+"renk": "#FFFFFF",
+"zemin": "#241F6B",
+"kuyruk": "yok",
+"en": 560,
+"isik": 0.25,
+"egim": [
+-4,
+0,
+0
+]
+}
+]

@@ -10,6 +10,7 @@ cv2.setNumThreads(2)
 TINT={'ela':(255,217,199),'burak':(222,196,184),'zeynep':(208,198,249),'mert':(220,227,181)}   # BGR acik
 DERIN={'ela':(138,58,30),'burak':(77,31,15),'zeynep':(58,29,127),'mert':(74,79,15)}             # BGR koyu
 def oku(p):
+    if p.endswith('.png') and not os.path.exists(p) and os.path.exists(p[:-4]+'.webp'): p=p[:-4]+'.webp'
     d=cv2.imread(p,-1); assert d is not None,p; return d
 def kesim(ad): return oku(KR+f'kesim/{ad}.webp')
 def arkaplan(n): return oku(KR+f'arkaplan/{n}.jpg')

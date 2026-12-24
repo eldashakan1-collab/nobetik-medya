@@ -88,5 +88,5 @@ Nasıl çalışır:
 ### 15. Reels'ler 3D üretilir
 - Tarih: 24 Aralık 2026 · Kullanıcının notu: "Reels'leri 3D olarak üret, şu ankileri 3D'ye çevir tarz olarak"
 - Kural: Bütün Reels'ler 3D animasyon tarzında: 3D karakterler (kural 11), 3D mekân, eşya ve yazı. Reels'te düz çizim kullanılmaz; kural 3 Reels için geçersizdir.
-- Uygulama: Takvimde bekleyen 26 Aralık, 2 Ocak ve 16 Ocak Reels'leri 3D'ye çevrildi; 9 Ocak zaten 3D'ydi, açılışı kural 14'e göre yenilendi.
+- Uygulama: Takvimdeki 26 Aralık, 2 Ocak ve 16 Ocak Reels'leri 3D'ye çevrildi; 9 Ocak'ın açılışı ve yazıları yenilendi. Üretim yolu: tools/sahne3d/OKU.md (Blender mekân, eşya ve yazı + konuşan karakterler; Kling kredisi gerekmez). Kural 11'deki "kredi 0 ise üretme" maddesi Reels için geçersizdir.
 
