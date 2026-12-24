@@ -82,4 +82,9 @@ def n():
     kontur(im,yukle('zeynep-ifade2',1250,520,2160,rot=-4),13)
     for (d,x,y,r) in (('dosya1',830,1700,-8),('dosya2',850,1630,6),('dosya3',830,1560,-4)): q=Sprite('e2/'+d+'.png').katman(x,y,.8,rot=r); golge(im,q,0,14,14,.6); bas(im,q)
     yaz(im,'sb',540,262); yaz(im,'n1',540,385,1.0,-3); yaz(im,'n2',540,640,.95,-3); return im
+def o():
+    im=isin('#2563EB','#0B1430',cy=1120)
+    kontur(im,yukle('mert-ifade1',1150,500,2230,rot=-4),13)
+    q=Sprite('e2/pano.png').katman(850,1660,.95,rot=10,yaw=-8); golge(im,q,0,20,24,.6); bas(im,q)
+    yaz(im,'sa',540,262); yaz(im,'o1',540,385,1.0,-3); yaz(im,'o2',540,640,.95,-3); return im
 if __name__=='__main__': cv2.imwrite(sys.argv[2],globals()[sys.argv[1]](),[1,93])

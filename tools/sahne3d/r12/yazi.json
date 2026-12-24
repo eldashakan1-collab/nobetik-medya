@@ -1,0 +1,13 @@
+[{"ad":"seri","balon":["Sorumlunun Masası"],"renk":"#FFFFFF","zemin":"#1E3A8A","kuyruk":"yok","en":300,"isik":0.25,"egim":[-4,0,0]},
+{"ad":"h1","satir":[["Şubat listesini astım.",0.9,"#FFFFFF","#1E3A8A"]],"en":960,"isik":0.3},
+{"ad":"h2","satir":[["KİMSE İTİRAZ",1.0,"#FBBF24","#8A3B00"],["ETMEDİ?!",1.0,"#FBBF24","#8A3B00"]],"en":860,"kal":0.16,"isik":0.3},
+{"ad":"n1","balon":["Beş dakika geçti."],"renk":"#3A2A00","zemin":"#FDE68A","kuyruk":"yok","en":520,"isik":0.2},
+{"ad":"n2","balon":["Yarım saat!"],"renk":"#3A2A00","zemin":"#FDE68A","kuyruk":"yok","en":400,"isik":0.2},
+{"ad":"n3","balon":["Kimsenin bir","isteği yok mu?"],"renk":"#3A2A00","zemin":"#FDE68A","kuyruk":"yok","en":520,"isik":0.2},
+{"ad":"b1","balon":["Tamam."],"renk":"#7A1633","kuyruk":"sol","en":300},
+{"ad":"b2","balon":["Benim için uygun."],"renk":"#1E3A8A","kuyruk":"sag","en":520},
+{"ad":"b3","balon":["Olur."],"renk":"#141F45","kuyruk":"sag","en":260},
+{"ad":"b4","balon":["Var… Mart listesi","ne zaman çıkıyor?"],"renk":"#0C4A45","kuyruk":"sol","en":600},
+{"ad":"s0","satir":[["0 itiraz",1.0,"#FFFFFF","#1E3A8A"]],"en":520,"isik":0.3},
+{"ad":"k1","satir":[["Senin son listene",0.86,"#FFFFFF","#1E3A8A"],["kaç itiraz",0.96,"#FBBF24","#8A3B00"],["geldi?",1.0,"#FBBF24","#8A3B00"]],"en":900,"isik":0.3},
+{"ad":"k2","balon":["Sayıyı yoruma yaz"],"renk":"#FFFFFF","zemin":"#1E3A8A","kuyruk":"yok","en":540,"isik":0.25,"egim":[-4,0,0]}]
