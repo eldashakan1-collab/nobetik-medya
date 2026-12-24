@@ -31,6 +31,26 @@
  ],
  "maskotlar": [
   {
+   "id": "096e345a98ec35725db2b57bc25d539a",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/marka/nobi-selam-hareketli.webp",
+   "ad": "Nöbi · selam (hareketli)"
+  },
+  {
+   "id": "c2881f9726aeecc954ee261e9763b445",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/marka/nobi-kutlama-hareketli.webp",
+   "ad": "Nöbi · kutlama (hareketli)"
+  },
+  {
+   "id": "d2659c5e6dac093831ca515fc6fa68cf",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/marka/nobi-uyku-hareketli.webp",
+   "ad": "Nöbi · uyku (hareketli)"
+  },
+  {
+   "id": "da9655477e3464101ab5302c12b538f4",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/marka/nobi-kalp-hareketli.webp",
+   "ad": "Nöbi · kalp (hareketli)"
+  },
+  {
    "id": "1779bc8cabcab9dd1f8058b46e69cf2c",
    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/marka/nobi-selam.png",
    "ad": "Nöbi · selam"
@@ -44,7 +64,47 @@
    "id": "22ac2c63df23acc13f366fd560d25b9a",
    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/marka/nobi-tamam.png",
    "ad": "Nöbi · ipucu"
+  },
+  {
+   "id": "636746db09b6e5bc25cab182f48e7086",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/marka/nobi-kahve.png",
+   "ad": "Nöbi · kahve"
+  },
+  {
+   "id": "701ebe86a4545986c6189e399961426e",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/marka/nobi-uyku.png",
+   "ad": "Nöbi · uyku"
+  },
+  {
+   "id": "46f1635666d2b97a3132963be55ebd3d",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/marka/nobi-kutlama.png",
+   "ad": "Nöbi · kutlama"
+  },
+  {
+   "id": "d2501ae08ed8278e180a6f1cb3011625",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/marka/nobi-dusun.png",
+   "ad": "Nöbi · düşünüyor"
+  },
+  {
+   "id": "7a579c13326b44feaef2bf49f8cd9a27",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/marka/nobi-kalp.png",
+   "ad": "Nöbi · kalp"
+  },
+  {
+   "id": "36d41f8a882cc3378d6607747f8f82f5",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/marka/nobi-saat.png",
+   "ad": "Nöbi · saat"
+  },
+  {
+   "id": "2c0293c323276d12871d14c301af8ce7",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/marka/nobi-isaret.png",
+   "ad": "Nöbi · işaret"
+  },
+  {
+   "id": "0df9cdb17b63d0a13c78d7357171e169",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/marka/nobi-duyuru.png",
+   "ad": "Nöbi · duyuru"
   }
  ],
- "guncelleme": "2026-12-24T11:41:18Z"
+ "guncelleme": "2026-12-24T12:29:54Z"
 }
