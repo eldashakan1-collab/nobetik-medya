@@ -12,7 +12,7 @@
    "alt": "3D animasyon: Mert gece 03:24’te koridorda koşar. 7 dakika önce 4 numaraya damar yolu lazımdır, Burak “Sen dene, ben yanındayım.” der. Kapı açılır: tek seferde! Mert hikâyeyi sabaha kadar 14 kez anlatır, Ela ile Zeynep yorulur. Kapanış: Senin ilk “tek seferde” anın hangi nöbetteydi?"
   }
  ],
- "durum": "bekliyor",
+ "durum": "onaylandi",
  "not": "",
  "seri": "gece-0317",
  "gecmis": [
@@ -32,9 +32,14 @@
    "t": "2026-12-20T21:04:00Z"
   },
   {
-   "t": "2026-12-24T08:53:31Z",
+   "not": "3D sürüm: gece koridoru, konuşan karakterler (Mert, Burak, Zeynep, Ela), kanca başlık “Mert neden koşuyor?”. Metricool’da taslakta, onay bekliyor.",
    "olay": "revize edildi",
-   "not": "3D sürüm: gece koridoru, konuşan karakterler (Mert, Burak, Zeynep, Ela), kanca başlık “Mert neden koşuyor?”. Metricool’da taslakta, onay bekliyor."
+   "t": "2026-12-24T08:53:31Z"
+  },
+  {
+   "t": "2026-12-24T10:43:08Z",
+   "olay": "sıraya alındı",
+   "not": "onay adımı kaldırıldı"
   }
  ],
  "metricool": [
@@ -42,6 +47,6 @@
    "uuid": "5074096628680706952"
   }
  ],
- "guncelleme": "2026-12-24T08:53:31Z",
+ "guncelleme": "2026-12-24T10:43:08Z",
  "ai": true
 }

@@ -18,17 +18,29 @@
    "alt": "Story 2/2: Mert soruyor: Şubat listen ne durumda? A Hazır, yayında. B İstekler geliyor. C Ocak bitsin, bakarız. D Şubat mı dedin? Harfini mesaj olarak gönder."
   }
  ],
- "durum": "bekliyor",
+ "durum": "onaylandi",
  "not": "",
  "seri": "story",
  "gecmis": [
   {
-   "t": "2026-12-22T12:56:57Z",
+   "not": "Boş Story günü dolduruldu.",
    "olay": "oluşturuldu",
-   "not": "Boş Story günü dolduruldu."
+   "t": "2026-12-22T12:56:57Z"
+  },
+  {
+   "t": "2026-12-24T10:43:08Z",
+   "olay": "sıraya alındı",
+   "not": "onay adımı kaldırıldı"
   }
  ],
- "metricool": [],
- "guncelleme": "2026-12-22T12:56:57Z",
+ "metricool": [
+  {
+   "uuid": "7421438185309947878"
+  },
+  {
+   "uuid": "4696271391889574156"
+  }
+ ],
+ "guncelleme": "2026-12-24T10:43:08Z",
  "ai": true
 }

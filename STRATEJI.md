@@ -6,11 +6,11 @@ https://claude.ai/artifact/NqAaBupVgsZD4CkNzSgzvi
 ## Haftalık ritim (onaylı)
 | İçerik | Gün | Saat (Europe/Istanbul) | Metricool |
 | --- | --- | --- | --- |
-| 2 gönderi (tek görsel ya da karusel; biri tercihen karusel) | Salı ve Cuma | 10:00 | POST, önce draft:true (onaydan sonra false) |
-| 1 Story (1–3 kare, çıkartmasız) | Perşembe | 19:00 | STORY, önce draft:true (onaydan sonra false) |
-| 1 Reels — 19 Aralık'a kadar "Gece 03:17", sonra dönüşümlü seriler (reels/BOLUMLER.md) | Cumartesi | 10:00 | REEL, önce draft:true (onaydan sonra false) |
+| 2 gönderi (tek görsel ya da karusel; biri tercihen karusel) | Salı ve Cuma | 10:00 | POST, draft:false |
+| 1 Story (1–3 kare, çıkartmasız) | Perşembe | 19:00 | STORY, draft:false |
+| 1 Reels — 19 Aralık'a kadar "Gece 03:17", sonra dönüşümlü seriler (reels/BOLUMLER.md) | Cumartesi | 10:00 | REEL, draft:false |
 
-1 HAFTA ÖNCEDEN ONAY (kullanıcı kararı, 26 Kasım; 24 Kasım'daki sıfır onay kararının yerine geçer): her içerik yayından 7 gün önce taslak olarak hazırlanır ve kullanıcıya onaya sunulur; onaylanınca sıraya alınır. Ayrıntılar OTOMASYON.md'de. Story'lerde çıkartma (anket, soru, link) kullanılmaz; çağrı metinle yapılır ("mesaj olarak gönder", "link profilde").
+ONAY ADIMI YOK (kullanıcı kararı, 24 Aralık 2026): hazır içerik doğrudan sıraya girer, saatinde paylaşılır. Ayrıntılar OTOMASYON.md'de. Story'lerde çıkartma (anket, soru, link) kullanılmaz; çağrı metinle yapılır ("mesaj olarak gönder", "link profilde").
 
 ## Marka
 - Ad yalnızca **Nöbetik**. "NöbetiX" asla kullanılmaz.

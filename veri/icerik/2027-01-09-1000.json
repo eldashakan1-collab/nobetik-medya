@@ -12,7 +12,7 @@
    "alt": "3D animasyon: Ela, Burak, Zeynep ve Mert birbirine kaçamak bakar; başlık “Bu 4 hemşire bir şey saklıyor.” Işıklar sönünce kimsenin görmediği anlar görünür: Zeynep’in çekmecesindeki çocuk resmi, Mert’in sessizliği, Burak’ın yalnızlığı, Ela’nın koridorda duruşu. Kapanış: Bugün nöbet arkadaşına bir sor: Sen nasılsın?"
   }
  ],
- "durum": "bekliyor",
+ "durum": "onaylandi",
  "not": "",
  "seri": "kimse-gormeden",
  "gecmis": [
@@ -32,12 +32,21 @@
    "t": "2026-12-22T13:11:54Z"
   },
   {
-   "t": "2026-12-24T08:56:04Z",
+   "not": "İlk 3 saniye ve kapak kanca oldu: “Bu 4 hemşire bir şey saklıyor.” Bütün yazılar 3D, açılışa yeni seslendirme eklendi.",
    "olay": "revize edildi",
-   "not": "İlk 3 saniye ve kapak kanca oldu: “Bu 4 hemşire bir şey saklıyor.” Bütün yazılar 3D, açılışa yeni seslendirme eklendi."
+   "t": "2026-12-24T08:56:04Z"
+  },
+  {
+   "t": "2026-12-24T10:43:08Z",
+   "olay": "sıraya alındı",
+   "not": "onay adımı kaldırıldı"
   }
  ],
- "metricool": [],
- "guncelleme": "2026-12-24T08:56:04Z",
+ "metricool": [
+  {
+   "uuid": "6863771466764733471"
+  }
+ ],
+ "guncelleme": "2026-12-24T10:43:08Z",
  "ai": true
 }

@@ -44,21 +44,21 @@ Nasıl çalışır:
 - Tarih: 14 Aralık 2026 · Kullanıcı kararı
 - Kural: Videoya ya da görsele uyarı YAZILMAZ. Açıklamanın sonuna (hashtaglerden önce) tek cümle eklenir: "Görseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır." Takvim kaydına `ai: true` yazılır (panel Instagram'ın "Yapay zekâ ile üretildi" etiketini açar). Yapay zekâ görselindeki bozuk detaylar (el, yüz, yazı) yayından önce yakından kontrol edilir. Yapay zekâ ile logolu ürün üretilmez; yapay zekâ oyuncusu gerçek kullanıcı/müşteri gibi sunulmaz. Eski çizim karakterler (Defne, Can, Selin) için bu kural uygulanmazdı; Kling ile üretilen Ela, Burak, Zeynep, Mert için uygulanır (kural 11).
 
-### 7. Onaylı içerik değişirse yeniden onay
-- Tarih: 14 Aralık 2026 · Kullanıcı kararı
-- Kural: Onaylanmış bir içeriğin medyası ya da metni değişirse Metricool'daki gönderi taslağa (draft:true) alınır, takvimde durum "bekliyor" yapılır ve kullanıcı yeniden onaylar. Panelde Onayla iki dokunuşludur.
+### 7. İçerik değişirse düzeltilip yeniden sıraya girer
+- Tarih: 24 Aralık 2026 · Kullanıcı kararı: "onayı kaldırdık, sırası gelen paylaşılıyor"
+- Kural: Sıradaki bir içerik için revize istenirse Metricool'daki gönderi taslağa alınır, düzeltilir ve onay beklemeden yeniden sıraya konur. Claude, istenmeyen bir değişikliği kendiliğinden yapmaz.
 
 ### 8. Ücretli kredi
 - Tarih: 14 Aralık 2026 · Kullanıcı kararı
 - Kural: Ücretli kredi (ElevenLabs ücretli kullanım, Higgsfield, OpusClip, vidIQ vb.) harcamadan önce maliyeti kullanıcıya bildir ve onay al. Ücretsiz hak içinde kalan kullanım (ElevenLabs ücretsiz planı, Speko başlangıç kredisi) için onay gerekmez, raporda belirtilir.
 
-### 9. Yayına 1 gün kala onaylanmamış içerik otomatik onaylanır
-- Tarih: 20 Aralık 2026 · Kullanıcı kararı: "Eğer içerik onaylanmamış ise ve paylaşıma 1 gün varsa otomatik onaylansın"
-- Kural: Her saatlik kontrolde (pencere dışında da) durumu "bekliyor" olan ve yayın anına 24 saatten az kalan içerik otomatik onaylanır: panelin Onayla akışıyla aynı şekilde Metricool'a gönderilir (kayıtlı uuid varsa updateScheduledPost draft:false; yoksa aynı gün/saat/türde gönderi var mı bak, yoksa createScheduledPost; Story kareleri 5'er dk arayla, metin boş), takvimde durum "onaylandi", gecmis'e {olay:"otomatik onay"} yazılır ve raporlanır. "revize" durumundakiler otomatik onaylanmaz.
+### 9. Onay adımı yok: sırası gelen paylaşılır
+- Tarih: 24 Aralık 2026 · Kullanıcı kararı: "onayı kaldırdık, sırası gelen paylaşılıyor" (20 Aralık'taki "1 gün kala otomatik onay" kuralının yerine geçer)
+- Kural: Hazırlanan içerik onay beklemeden doğrudan yayın sırasına girer ve saatinde paylaşılır. Bu yüzden sıraya koymadan önce son kontrolü Claude yapar: yazım, görsel ve video, kapak, doğrulanmış iddialar, bağlantılar, tarih. Eksiği olan içerik sıraya girmez. Revize istenen içerik düzeltilene kadar sıranın dışında kalır.
 
 ### 10. Günü geçmiş ve yayınlanmamış içerik yeniden planlanır
-- Tarih: 20 Aralık 2026 · Kullanıcı kararı: "Paylaşılmayan günü geçen içerikleri tekrardan günlerini revize et"
-- Kural: Yayın anı geçmiş ama yayınlanmamış (durum yayinlandi değil ve Metricool'da PUBLISHED yok) içerik, aynı türün yarından itibaren ilk boş ritim slotuna taşınır (OTOMASYON.md gün/saat yerleşimi). Belge yeni tarih-saat id'siyle yeniden yazılır, eskisi silinir; Metricool'da eski gönderi varsa tarihi güncellenip draft:true yapılır; durum "bekliyor" olur (yeni tarih 24 saatten yakınsa kural 9 uygulanır). İçerikte geçen tarihe bağlı ifadeler (ör. "Ocak listesi", "yılbaşı") yeni tarihe uymuyorsa içerik "revize" yapılır ve not düşülür. Raporlanır.
+- Tarih: 24 Aralık 2026 · Kullanıcı kararı: "Paylaşılmayan günü geçen içerikleri tekrardan günlerini revize et"
+- Kural: Yayın anı geçmiş ama yayınlanmamış içerik, aynı türün yarından itibaren ilk boş gününe taşınır ve doğrudan sıraya girer. Tarihe bağlı ifadeler yeni tarihe uymuyorsa önce düzeltilir. Raporlanır.
 
 ### 11. Karakterler: Ela, Burak, Zeynep, Mert; üretim Kling AI ile
 - Tarih: 21 Aralık 2026 · Kullanıcı kararı: "İçerikleri hazırlarken Kling AI kullan … içeriklerde bu karakterleri kullan"
@@ -76,7 +76,7 @@ Nasıl çalışır:
 ### 13. Beğeni çubuğu: kullanıcının zevki puanlardan öğrenilir
 - Tarih: 22 Aralık 2026 · Kullanıcı kararı: "Her gönderinin altına ne kadar beğendiğini gösteren bir çubuk olsun, ben ona göre Claude öğretsin beğendiklerimi"
 - Kural: Panelde her içeriğin altında 0–10 beğeni çubuğu var (`icerik.begeni`, `begeniT`). Yeni içerik üretmeden önce `ayarlar/begeni.notlar` okunur: her yeni içerikte en az iki "seviyor" özelliği kullanılır, "sevmiyor" özelliklerinden kaçınılır, yaklaşık her dört içerikten birinde yeni bir şey denenir. Bu dosyadaki kurallar, doğrulanmış iddialar, seri ve sıklık ayarları beğeni notlarından önce gelir.
-- 0–3 puan verilen ve onaylanmamış içerik otomatik onaylanmaz (kural 9'un istisnası); kullanıcıya bildirilir. Onaylanmış içerik puana bakılarak kendiliğinden değiştirilmez.
+- Sıradaki içeriğe 0–3 puan verilirse kullanıcıya bir satırla bildirilir ("istemiyorsan Revize iste"). İçerik puana bakılarak kendiliğinden değiştirilmez ya da sıradan çıkarılmaz.
 
 ### 14. Bütün Reels'lerde ilk 3 saniye ve kapak merak uyandırır
 - Tarih: 24 Aralık 2026 · Kullanıcının notu: "Reels üretirken ilk 3 saniye merak uyandırsın, kapak fotoğrafı çok önemli, merak uyandıran dikkat çekici ve kanca başlıklar kullan, bu kurallar tüm Reels'ler için geçerli"

@@ -42,7 +42,7 @@
    "alt": "20 üzerinden kaç aldı? 16-20 takdir, 10-15 teşekkür, 4-9 telafi. Nöbetik’te 1, 3, 6 ve 12 aylık analiz var. Ücretsiz: nobetik.com"
   }
  ],
- "durum": "bekliyor",
+ "durum": "onaylandi",
  "not": "",
  "seri": "karusel",
  "gecmis": [
@@ -62,11 +62,20 @@
    "t": "2026-12-20T21:04:00Z"
   },
   {
-   "t": "2026-12-22T12:39:55Z",
+   "not": "Yıl sonu ifadeleri kaldırıldı; 22 Ocak karne gününe taşındı ve karne konseptiyle yeniden tasarlandı.",
    "olay": "revize uygulandı",
-   "not": "Yıl sonu ifadeleri kaldırıldı; 22 Ocak karne gününe taşındı ve karne konseptiyle yeniden tasarlandı."
+   "t": "2026-12-22T12:39:55Z"
+  },
+  {
+   "t": "2026-12-24T10:43:08Z",
+   "olay": "sıraya alındı",
+   "not": "onay adımı kaldırıldı"
   }
  ],
- "metricool": [],
- "guncelleme": "2026-12-22T12:39:55Z"
+ "metricool": [
+  {
+   "uuid": "269224582818843373"
+  }
+ ],
+ "guncelleme": "2026-12-24T10:43:08Z"
 }

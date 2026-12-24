@@ -1,8 +1,13 @@
-# Nöbetik — Onay takvimi akışı (29 Kasım 2026'dan itibaren)
+# Nöbetik — İçerik akışı (Firma Yönetim Paneli)
 
-Kullanıcı kararı: Hazırlanan içerik önce **bizim onay takvimimizde** durur, Metricool'a gitmez. Kullanıcı takvimde görür, onaylar ya da revize ister. **Onaylandığı anda** sayfa içeriği Metricool'a gönderir (zamanlanmış, otomatik yayın). İçerikler önceden, en fazla **30 gün ilerisine** kadar üretilir ve takvimde onay bekler.
+**ONAY ADIMI YOK (kullanıcı kararı, 24 Aralık 2026: "onayı kaldırdık, sırası gelen paylaşılıyor").** Hazır içerik panele yazılır ve hemen Metricool'a zamanlanır (draft:false); saatinde kendiliğinden yayınlanır. Bu dosyanın ve diğer dosyaların eski yerlerinde geçen "onay bekler", "onayda sayfa gönderir" ifadeleri geçersizdir. İçerikler en fazla **30 gün ilerisine** kadar üretilir.
 
-## Onay takvimi
+## Sıraya alma (tek yol)
+1. Son kontrol: medya raw adresleri 200, görsel/video gözle bakıldı, yazım, kapak (Reels 1,5. sn), en fazla 5 hashtag, yalnızca doğrulanmış iddialar, tarih ifadeleri doğru, `ai` işareti doğru. Eksiği olan içerik sıraya GİRMEZ.
+2. O günün gönderilerini oku (getScheduledPosts). Kayıtlı uuid ya da aynı gün/saat/türde gönderi varsa updateScheduledPost, yoksa createScheduledPost; `draft:false`, `autoPublish:true`, medya = raw adresler, metin = `aciklama` (Story'de "" ve kareler 5'er dk arayla ayrı gönderi), `isAiGenerated` = `ai`; Reels'te type REEL, showReelOnFeed true, videoCoverMilliseconds 1500. Çift gönderi açma.
+3. Belgeye `durum:"onaylandi"` (anlamı: SIRADA), `metricool:[{uuid}]`, `gecmis`e {olay:"sıraya alındı"} yaz.
+
+## Panel (Firma Yönetim Paneli; eski adı Nöbetik Onay Takvimi)
 - Sayfa: https://claude.ai/artifact/6aVjrvGnLgUtYimYbizT59
 - Artifact slug: `2d2af2e0-3775-4080-854d-99f34d955310`
 - Veritabanı koleksiyonu: `icerik`, belge kimliği `YYYY-MM-DD-HHMM` (ör. `2026-12-04-1000`).
@@ -11,9 +16,9 @@ Kullanıcı kararı: Hazırlanan içerik önce **bizim onay takvimimizde** durur
   - `tur` "POST" | "STORY" | "REEL" (karusel = POST ve birden çok medya)
   - `baslik` kısa konsept, `aciklama` Instagram açıklaması (STORY'de "")
   - `medya`: [{`id` asset kimliği (onay takvimine yüklenen dosyanın opaque_id'si), `tip` "image"|"video", `raw` GitHub raw URL (Metricool bunu kullanır), `alt` alt metin}]. STORY'de her kare bir medya; sayfa onayda her kareyi 5'er dakika arayla ayrı Story olarak gönderir.
-  - `durum` "bekliyor" | "revize" | "onaylandi" | "yayinlandi"
+  - `durum` "bekliyor" (henüz sıraya alınmadı; saatlik görev alır) | "revize" | "onaylandi" (sırada) | "yayinlandi"
   - `not` kullanıcının revize notu, `gecmis` [{t, olay, not}], `metricool` [{uuid}] (sayfa onayda yazar), `link` yayınlanınca Instagram bağlantısı.
-- Sayfa yazar: onayda `durum:"onaylandi"` + `metricool`; revizede `durum:"revize"` + `not` (onaylanmışsa Metricool'daki kaydı draft:true yapıp bekletir).
+- Sayfa yazar: revizede `durum:"revize"` + `not` ve Metricool'daki kaydı draft:true yapar. Onayla düğmesi yoktur.
 
 ## Haftalık ritim (kullanıcı kararı, 6 Aralık: 24 Aralık 2026'dan beri paneldeki Akış sekmesinden seçilir)
 Her pencerenin başında onay takviminden `ayarlar/ritim` belgesini oku (`seriler` alanı). Listede OLMAYAN anahtar = kullanıcı o seriyi sildi; planlanmaz, yeniden oluşturulmaz. Değerler haftalık sıklıktır: "0" kapalı, "0.25" ayda 1 (4 haftada bir), "0.5" 2 haftada 1, "1"–"7" haftada o kadar.
@@ -51,7 +56,7 @@ Her yeni içeriğe başlamadan önce saati `TZ=Europe/Istanbul date` ile kontrol
 1. Repo: add_repo (eldashakan1-collab/nobetik-medya, push) ya da zaten klonluysa `git pull`. OGRENILENLER.md (önce, en öncelikli), STRATEJI.md, reels/BOLUMLER.md ve bu dosyayı oku. Saati ve pencere bitişini not et.
 2. Takvimi oku: `icerik` koleksiyonunun tamamı (ArtifactData ya da db_query/db_list, slug yukarıda).
 3. **YAYIN DURUMU**: `durum == "onaylandi"` ve tarihi geçmiş belgeler için Metricool getScheduledPosts (brandId "8333739", timezone Europe/Istanbul) ile uuid'leri kontrol et; PUBLISHED ise `durum:"yayinlandi"` ve `link` yaz.
-4. **REVİZELER (önce)**: `durum == "revize"` olan her belge, tarih sırasıyla: `not`u uygula; görseli/videoyu/metni düzelt; yeni dosyaları repoya yükle (yeni ad, ör. -r2), takvime asset olarak yükle; belgeyi güncelle: yeni `medya` (yeni id + raw), `aciklama`, `durum:"bekliyor"`, `not:""`, `gecmis`e {t, olay:"revize uygulandı", not:<eski not>}. `metricool` alanına dokunma. **ÖĞRENME**: notu genelleştirip OGRENILENLER.md'ye kalıcı kural olarak ekle (dosyadaki biçimle) ve yayınlanmamış diğer içerikleri bu kurala göre tara. Her biri bitince commit+push, takvime yaz ve adım 6'daki RAPORU gönder.
+4. **REVİZELER (önce)**: `durum == "revize"` olan her belge, tarih sırasıyla: `not`u uygula; görseli/videoyu/metni düzelt; yeni dosyaları repoya yükle (yeni ad, ör. -r2), takvime asset olarak yükle; belgeyi güncelle: yeni `medya` (yeni id + raw), `aciklama`, `not:""`, `gecmis`e {t, olay:"revize uygulandı", not:<eski not>} ve "Sıraya alma" adımlarıyla yeniden sıraya koy. **ÖĞRENME**: notu genelleştirip OGRENILENLER.md'ye kalıcı kural olarak ekle (dosyadaki biçimle) ve yayınlanmamış diğer içerikleri bu kurala göre tara. Her biri bitince commit+push, takvime yaz ve adım 6'daki RAPORU gönder.
 5. **YENİ İÇERİK (sonra)**: bugünden +30 güne kadar `ayarlar/ritim`e göre hesaplanan slotları tarih sırasıyla dolaş; takvimde belgesi olmayan ilk boş slottan başlayarak birer birer üret. Her biri:
    - Gündem ve trend: web aramasıyla Türkiye hemşirelik gündemi, o haftanın özel günleri, ay sonu/ay başı liste dönemi; güncel Instagram Reels trend listeleri (ör. later.com/blog/instagram-reels-trends). Uygun akımı hemşirelik diline uyarla; telifli müzik yok; siyaset/alay/hasta mahremiyeti/şiddet yok. (Aynı pencerede bir kez arama yeterli.)
    - Gönderi/Story: HTML/SVG + Playwright (/usr/bin/google-chrome) + Fontsource (Inter, Fraunces, Caveat; /home/claude/fonts altında `npm i @fontsource/inter @fontsource/fraunces @fontsource/caveat`). Gönderi 1080×1350 (karusel 5–8), Story 1080×1920 (üst 200 px, alt 260 px güvenli alan, ÇIKARTMA YOK). Logo küçük (açık zeminde ~32 px; koyu zeminde yarı saydam beyaz küçük kartta ~24 px). Örnek: tasarim/onay/2026-12-03-story-*.html. Her PNG'yi Read ile aç; taşma, kesilme, Türkçe karakter, yazım, kontrast kontrolü.
@@ -62,14 +67,14 @@ Her yeni içeriğe başlamadan önce saati `TZ=Europe/Istanbul date` ile kontrol
    - Yalnızca doğrulanmış ürün özellikleri; "NöbetiX" asla; en fazla 5 hashtag.
    - Dosyaları repoya benzersiz adlarla koy (gorseller/, reels/), commit (sonunda "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"), push; her raw URL için curl 200.
    - Takvime asset olarak yükle (Artifact / upload_asset) ve `icerik/<YYYY-MM-DD-HHMM>` belgesini `durum:"bekliyor"` ile yaz (ArtifactData / db_write, op "set").
-   - **Metricool'a hiçbir şey gönderme**; onayda sayfa gönderir.
+   - Ardından "Sıraya alma" adımlarını uygula; onay beklenmez.
 6. **RAPOR (kullanıcı kararı, 5 Aralık: HER değişiklikten sonra)**: Takvime yazılan her yeni içerikten, her uygulanan revizeden ve her yayın durumu güncellemesinden HEMEN sonra SendUserMessage ile rapor gönder. Biçim:
    - İlk satır: "✅ Şu yapıldı: <tarih · TÜR · başlık> — <yeni içerik eklendi | revize uygulandı: ne değişti | yayınlandı>"
    - Revizeyse: "📚 Öğrenilen kural: <OGRENILENLER.md'ye eklenen kural, tek cümle>"; kurala takılan başka içerik varsa listele.
-   - Ardından "📅 Paylaşım takvimi" başlığıyla bugünden itibaren takvimdeki TÜM içerikler, tarih sırasıyla, her satır: "<gg Ay Gün ss:dd> · <TÜR> · <başlık> · <⏳ bekliyor | ✏️ revize | ✅ onaylandı | 📢 yayınlandı>"
-   - Son satır: "Onay takvimi: https://claude.ai/artifact/6aVjrvGnLgUtYimYbizT59"
+   - Ardından "📅 Paylaşım takvimi" başlığıyla bugünden itibaren takvimdeki TÜM içerikler, tarih sırasıyla, her satır: "<gg Ay Gün ss:dd> · <TÜR> · <başlık> · <✅ sırada | ✏️ düzeltilecek | 📢 yayınlandı>"
+   - Son satır: "Firma Yönetim Paneli: https://claude.ai/artifact/6aVjrvGnLgUtYimYbizT59"
    Pencere sonunda ayrıca özet gönderme (raporlar yeterli). Hiçbir değişiklik olmadıysa mesaj gönderme.
-7. Takvime yazılamazsa (araç yok/hata): dosyaları yine repoya koy, kullanıcıya görselleri ve açıklamayı mesajla gönder, sorunu kısaca bildir. Asla onaysız içeriği Metricool'a gönderme.
+7. Takvime yazılamazsa (araç yok/hata): dosyaları yine repoya koy, kullanıcıya görselleri ve açıklamayı mesajla gönder, sorunu kısaca bildir. Panele yazılamayan içeriği Metricool'a da gönderme.
 
 ## Kling AI ve karakterler (21 Aralık 2026)
 - Karakterler: karakterler/KARAKTERLER.md (Ela 329890023669902, Burak 329893132663384, Zeynep 329885577328989, Mert 329885308313760). OGRENILENLER kural 11.
@@ -82,8 +87,8 @@ Her yeni içeriğe başlamadan önce saati `TZ=Europe/Istanbul date` ile kontrol
 - Kling'e görsel verirken GitHub raw adresi kabul edilmez; file_upload ile yükle (adresler: karakterler/kling-urls.txt).
 
 ## Seri sekmeleri ve performans (22 Aralık 2026, kullanıcı kararı; Eldaş şablonundan)
-- Panel düzeni (24 Aralık 2026, kullanıcı kararı; firma panelinin ekran görüntülerinden): üstte logo, sağ üstte dişli (Ayarlar penceresi), sayaçlar (onay bekliyor · sırada · yayınlandı); sekmeler İçerikler · Akış ▾ (Reels akış · Gönderi akış · Story akış) · Performans. İçerikler tek listedir (süzgeç düğmeleri kullanıcı isteğiyle kaldırıldı): önce tarih sırasıyla yayınlanacaklar, altta "Paylaşılanlar" (yeniden eskiye). Yayın aracı Metricool olarak kalır (Buffer'a geçilmedi).
-- **Seri kartı standardı** (24 Aralık 2026, kullanıcı kararı; Reels, Gönderi ve Story akışında aynı): başlıkta Aktif/Pasif, kalem, çöp kutusu; sayaçlar Paylaşılan · Sırada (onay bekleyenler dahil) · Beğeni; Kullanım satırı; altta Düzenle · Pasif yap/Aktif yap · sıklık.
+- Panel düzeni (24 Aralık 2026, kullanıcı kararı; firma panelinin ekran görüntülerinden): üstte logo, sağ üstte dişli (Ayarlar penceresi), sayaçlar (sırada · yayınlandı; revize varsa düzeltilecek); sekmeler İçerikler · Akış ▾ (Reels akış · Gönderi akış · Story akış) · Performans. İçerikler tek listedir (süzgeç düğmeleri kullanıcı isteğiyle kaldırıldı): önce tarih sırasıyla yayınlanacaklar, altta "Paylaşılanlar" (yeniden eskiye). Yayın aracı Metricool olarak kalır (Buffer'a geçilmedi).
+- **Seri kartı standardı** (24 Aralık 2026, kullanıcı kararı; Reels, Gönderi ve Story akışında aynı): başlıkta Aktif/Pasif, kalem, çöp kutusu; sayaçlar Paylaşılan · Sırada · Beğeni; Kullanım satırı; altta Düzenle · Pasif yap/Aktif yap · sıklık.
 - **Çöp kutusu (Sil)**: iki dokunuşla siler. Kullanıcı bir seriyi silerse `seri/<id>` belgesi ve `ayarlar/ritim.seriler` anahtarı kalkar; takvimdeki içerikleri kalır. Belgesi olmayan seri SİLİNMİŞTİR (OTOMASYON.md, STRATEJI.md ya da BOLUMLER.md'de adı geçse bile): yeni içerik planlanmaz, belge yeniden oluşturulmaz.
 - Kampanya özelliği kullanıcı isteğiyle kaldırıldı (24 Aralık 2026). `kampanya` koleksiyonu ve seri belgesindeki `kampanya` alanı kullanılmaz.
 - `seri` koleksiyonu (belge kimliği seri anahtarı, ör. `gece-0317`, kullanıcı eklediklerinde `<akis>-<zaman>`): `baslik`, `aciklama`, `akis` "reels"|"gonderi"|"story", `tur` (gönderide "gonderi"|"karusel"|"hepsi"), `haftalik` "0.25"|"0.5"|"1"…"7" (metin), `aktif` bool, `durum` "yeni"|"guncellendi"|"islendi", `kaynak` "kullanici"|"claude", `claude_notu`, `olusturma`, `guncelleme`.
