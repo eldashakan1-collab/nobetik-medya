@@ -1,0 +1,44 @@
+{
+ "aciklama": "Raporda yazmıyor ama… sana bırakıyorum. 📝\n\nSabah 07:30, devir. Zeynep soruyor: “Devirde bir şey var mı?” Mert: “Hepsi raporda.” Sonra bir not uzatıyor. 🍫\n\nBunu nöbeti senden devralan arkadaşına gönder, belki o da sana bir not bırakır. 💙\nSen devrettiğin arkadaşına tek cümle bıraksan ne yazardın? Yoruma yaz. 👇\n\nYeni seri: Vardiya Devri\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #nöbet #hemşirelik #vardiyadevri #nöbetik",
+ "ai": true,
+ "baslik": "Vardiya Devri: Raporda yazmıyor ama… (yeni seri)",
+ "begeni": null,
+ "begeniT": null,
+ "durum": "onaylandi",
+ "gecmis": [
+  {
+   "olay": "üretildi",
+   "not": "Panel isteği (1 aylık). 3D, 18,6 sn, ElevenLabs 87 kredi.",
+   "t": "2026-12-24T16:14:00Z"
+  },
+  {
+   "olay": "sıraya alındı",
+   "not": "",
+   "t": "2026-12-24T16:14:00Z"
+  }
+ ],
+ "guncelleme": "2026-12-24T16:14:00Z",
+ "medya": [
+  {
+   "alt": "3D animasyon: Sabah devrinde yorgun Mert, Zeynep'e “Hepsi raporda” der, sonra ona sarı bir devir notu bırakır. Notta: “Dolabın üstüne çikolata sakladım. Moral için.” Zeynep güler ve kendi notunu yazmaya başlar.",
+   "id": "8118e3047d58b1c832968f92b8b2a104",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/vardiya-devri-1-3d.mp4",
+   "tip": "video"
+  }
+ ],
+ "metricool": [
+  {
+   "uuid": "7922451137247331243"
+  }
+ ],
+ "not": "",
+ "saat": "10:00",
+ "seri": "reels-my1bga7k",
+ "tarih": "2026-12-27",
+ "tur": "REEL",
+ "kapak": {
+  "id": "8d60329762f774f0ace586bb67bc74a0",
+  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2026-12-27-vardiya-devri.jpg",
+  "alt": "Devirde bunu bıraktı…"
+ }
+}
