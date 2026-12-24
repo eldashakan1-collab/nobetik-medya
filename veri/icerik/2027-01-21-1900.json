@@ -6,16 +6,16 @@
  "aciklama": "",
  "medya": [
   {
-   "id": "52756b6add18d7525b0b54e4378e0a71",
-   "tip": "image",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-21-story-1.png",
-   "alt": "Story 1/2: Şubat 2027 tam dört hafta. 1’i Pazartesi, 28’i Pazar; bir sonraki 2038’de."
+   "alt": "Story 1/2: Şubat 2027 tam dört hafta. 1’i Pazartesi, 28’i Pazar; bir sonraki 2038’de.",
+   "id": "9363c660c741b85f4374885b43523df0",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-21-story-m-1.png",
+   "tip": "image"
   },
   {
-   "id": "5945ebe2d876a0eff004d862a5661bad",
-   "tip": "image",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-21-story-2.png",
-   "alt": "Story 2/2: Mert soruyor: Şubat listen ne durumda? A Hazır, yayında. B İstekler geliyor. C Ocak bitsin, bakarız. D Şubat mı dedin? Harfini mesaj olarak gönder."
+   "alt": "Story 2/2: Mert soruyor: Şubat listen ne durumda? A Hazır, yayında. B İstekler geliyor. C Ocak bitsin, bakarız. D Şubat mı dedin? Harfini mesaj olarak gönder.",
+   "id": "dff947880c223076ba6fcf1ef37c75f5",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-21-story-m-2.png",
+   "tip": "image"
   }
  ],
  "durum": "onaylandi",
@@ -28,9 +28,14 @@
    "t": "2026-12-22T12:56:57Z"
   },
   {
-   "t": "2026-12-24T10:43:08Z",
+   "not": "onay adımı kaldırıldı",
    "olay": "sıraya alındı",
-   "not": "onay adımı kaldırıldı"
+   "t": "2026-12-24T10:43:08Z"
+  },
+  {
+   "t": "2026-12-24T11:41:18Z",
+   "olay": "marka renkleri uygulandı",
+   "not": "kullanıcı isteği"
   }
  ],
  "metricool": [
@@ -41,6 +46,6 @@
    "uuid": "4696271391889574156"
   }
  ],
- "guncelleme": "2026-12-24T10:43:08Z",
+ "guncelleme": "2026-12-24T11:41:18Z",
  "ai": true
 }

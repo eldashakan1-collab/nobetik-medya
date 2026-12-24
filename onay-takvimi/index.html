@@ -611,7 +611,7 @@ async function ayarKaydet(){
   const ok=await ayarIs;ayarIs=null;if(!ok)return false;
   if(v!==ayarSurum)return ayarKaydet(); // kaydederken yeni değişiklik geldiyse onu da yaz
   ayarKirli=false;const t=new Date();cfgMsg("Kaydedildi · "+pad(t.getHours())+":"+pad(t.getMinutes()));ozetCiz();renderAllSeri();return true}
-$("cfgKaydet").onclick=ayarKaydet;
+$("cfgKaydet").onclick=()=>{renkHemen();ayarKaydet()};
 ["cfgNot","cfgBas"].forEach(id=>$(id).addEventListener("input",kirli));
 function renderRules(){const box=$("cfgRules");box.textContent="";if(!rules.length){box.textContent="Henüz kural yok.";return}
   const ol=el("ol","kural-lst");

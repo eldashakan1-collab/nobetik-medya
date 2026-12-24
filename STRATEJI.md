@@ -15,7 +15,7 @@ ONAY ADIMI YOK (kullanıcı kararı, 24 Aralık 2026): hazır içerik doğrudan 
 ## Marka
 - Ad yalnızca **Nöbetik**. "NöbetiX" asla kullanılmaz.
 - Logo: `tasarim/nobetik-logo.png` (şeffaf). Küçük ve geri planda: açık zeminde yükseklik ~32 px, opaklık 0.9; mavi/koyu zeminde yarı saydam beyaz küçük kart içinde ~24 px. Logo bozulmaz, renkleri değiştirilmez.
-- Renkler: ana mavi #1D4ED8 (#2563EB); zemin beyaz / #EFF6FF; metin #1F2937; vurgu yeşil #10B981 (otomatik planlayıcı), kehribar #F59E0B (kontrollü çizelge), mor #7C3AED (dijital kura); gece temaları #0B1430–#1E3A8A.
+- Renkler: panelin Marka renkleri (`ayarlar/marka`, kopyası veri/marka.json; OGRENILENLER kural 16). Şu an: ana #1D4ED8; ikincil #0B1430, #1E3A8A; yardımcı #FBBF24, #10B981; zemin #FFFFFF, #EFF6FF, #FFFBEB; nötr #1F2937, #64748B, #E2E8F0. Mor artık kullanılmaz.
 - Yazı: başlık Inter 800–900, gövde Inter; editorial ikinci ses Fraunces (italik). El yazısı gerekirse Caveat.
 - Ses tonu: "Meslektaşın gibi konuşur, çözüm gibi davranır." Empati evet; öfke, korku, suçluluk, küçümseme, rakip kötüleme, siyaset/sendika/şiddet gündemi hayır.
 

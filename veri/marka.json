@@ -1,1 +1,50 @@
-{"renkler":{"ana":["#1D4ED8"],"ikincil":["#0B1430","#1E3A8A"],"yardimci":["#FBBF24","#10B981"],"arkaplan":["#FFFFFF","#EFF6FF","#FFFBEB"],"notr":["#1F2937","#64748B","#E2E8F0"]}}
+{
+ "renkler": {
+  "ana": [
+   "#1D4ED8"
+  ],
+  "ikincil": [
+   "#0B1430",
+   "#1E3A8A"
+  ],
+  "yardimci": [
+   "#FBBF24",
+   "#10B981"
+  ],
+  "arkaplan": [
+   "#FFFFFF",
+   "#EFF6FF",
+   "#FFFBEB"
+  ],
+  "notr": [
+   "#1F2937",
+   "#64748B",
+   "#E2E8F0"
+  ]
+ },
+ "logolar": [
+  {
+   "id": "b6c97f8710ead796b101003fabdbb98d",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/marka/nobetik-logo.png",
+   "ad": "Nöbetik logosu"
+  }
+ ],
+ "maskotlar": [
+  {
+   "id": "1779bc8cabcab9dd1f8058b46e69cf2c",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/marka/nobi-selam.png",
+   "ad": "Nöbi · selam"
+  },
+  {
+   "id": "0c732001a81ed117a814a9ed334bc0c3",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/marka/nobi-takvim.png",
+   "ad": "Nöbi · takvim"
+  },
+  {
+   "id": "22ac2c63df23acc13f366fd560d25b9a",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/marka/nobi-tamam.png",
+   "ad": "Nöbi · ipucu"
+  }
+ ],
+ "guncelleme": "2026-12-24T11:41:18Z"
+}
