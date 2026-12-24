@@ -1,0 +1,45 @@
+{
+ "tarih": "2027-01-23",
+ "saat": "10:00",
+ "tur": "REEL",
+ "baslik": "Sorumlunun Masası: Kimse itiraz etmedi… sonra Mert konuştu",
+ "aciklama": "Şubat listesini astım. Kimse itiraz etmedi?! Bunu listeyi hazırlayan sorumluna gönder. 🗓️\n\nZeynep: \"Tamam.\"\nEla: \"Benim için uygun.\"\nBurak: \"Olur.\"\n09:30. Hâlâ 0 itiraz.\nSonra Mert konuştu: \"Var… Mart listesi ne zaman çıkıyor?\" 😄\n\nSenin son listene kaç itiraz geldi? Sayıyı yoruma yaz. 👇\n\nSorumlunun Masası 🗂️\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #sorumluhemşire #nöbetlistesi #nöbet #nöbetik",
+ "medya": [
+  {
+   "id": "430953a4ca9104a405b537fa3804c790",
+   "tip": "video",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/sorumlunun-masasi-4-3d.mp4",
+   "alt": "3D animasyon: Sorumlu Şubat listesini masaya asar. Mert, Zeynep, Ela ve Burak gelir; Zeynep \"Tamam\", Ela \"Benim için uygun\", Burak \"Olur\" der. Saat 09:05, sonra 09:30 olur, hiç itiraz gelmez. Sorumlu \"Kimsenin bir isteği yok mu?\" diye sorunca Mert \"Var… Mart listesi ne zaman çıkıyor?\" der, herkes güler."
+  }
+ ],
+ "durum": "onaylandi",
+ "not": "",
+ "seri": "sorumlunun-masasi",
+ "gecmis": [
+  {
+   "olay": "üretildi",
+   "not": "panel isteği (1 aylık), 3D, ElevenLabs 131 kredi",
+   "t": "2026-12-24T18:47:00Z"
+  },
+  {
+   "olay": "sıraya alındı",
+   "not": "",
+   "t": "2026-12-24T18:47:30Z"
+  }
+ ],
+ "metricool": [
+  {
+   "uuid": "8295851926522777306"
+  }
+ ],
+ "guncelleme": "2026-12-24T18:47:14Z",
+ "ai": true,
+ "kapak": {
+  "id": "551785c03d0998cfc957fc594451b416",
+  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2027-01-23-kimse-itiraz-etmedi.jpg",
+  "alt": "Kimse itiraz etmedi… sonra Mert konuştu!"
+ },
+ "begeni": null,
+ "begeniT": null,
+ "sabit": true
+}
