@@ -1,0 +1,39 @@
+{
+ "tarih": "2027-01-26",
+ "saat": "10:00",
+ "tur": "POST",
+ "seri": "gonderi",
+ "baslik": "Herkesin izni var. Peki sorumlunun?",
+ "aciklama": "Herkesin izni var. Peki sorumlunun? 🗓️\n\nListede herkesin izin günü yazıyor. Sorumlunun satırında her gün 08–16, hafta sonu da telefon açık. 📞\n\nBunu her gün işe gelen sorumluna gönder ya da kaydet; ay sonunda bir \"teşekkürler abla\" iyi gelir. 💙\n\nListe kurmak işin en uzun kısmıysa: Nöbetik kayıtlı bilgilerle nöbet listesini yaklaşık 30 saniyede hazırlar. Ücretsiz: nobetik.com (link profilde)\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #sorumluhemşire #nöbetlistesi #nöbet #nöbetik",
+ "ai": true,
+ "medya": [
+  {
+   "id": "8a6721a9348ea63d04449bb26d674566",
+   "tip": "image",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-26-sorumlunun-listesi-s.png",
+   "alt": "Şubat listesinin bir haftası: Ela, Burak, Zeynep ve Mert'in satırlarında 08–16, 16–08 ve izin günleri var. Sorumlunun satırında her gün 08–16, hafta sonu telefon simgesi. Altta: Listede izni yok, hafta sonu telefonu açık. Bunu her gün işe gelen sorumluna gönder."
+  }
+ ],
+ "durum": "onaylandi",
+ "not": "",
+ "metricool": [
+  {
+   "uuid": "-7270117975359535144"
+  }
+ ],
+ "begeni": null,
+ "begeniT": null,
+ "gecmis": [
+  {
+   "t": "2026-12-26T23:20:00Z",
+   "olay": "üretildi",
+   "not": "Pazar penceresi; bilgi: sorumlunun her gün işe gelmesi"
+  },
+  {
+   "t": "2026-12-26T23:20:00Z",
+   "olay": "sıraya alındı",
+   "not": ""
+  }
+ ],
+ "guncelleme": "2026-12-26T23:20:00Z"
+}
