@@ -1,8 +1,8 @@
 {
- "aciklama": "Tanı: yıl sonu yorgunluğu. Tedavi: aşağıdaki 5 madde, her nöbette. 💊\n\n1️⃣ Her nöbete bir şişe su\n2️⃣ Mola: ertelemeden, sıcakken\n3️⃣ Takas: yazılı ve herkes görsün\n4️⃣ İstekler: son güne kalmadan\n5️⃣ Kendine de \"sakin geçsin\" de (ama yüksek sesle değil 🤫)\n\nNöbet listesi tarafını Nöbetik'e bırak, sen kendine bak. Ücretsiz: nobetik.com (link profilde)\n\nReçeteye 6. maddeyi sen yaz! Yorumlara bırak, reçeteyi nöbet arkadaşına gönder. 👇\n\n#hemşire #hemşirelik #gecenöbeti #nöbet #nöbetik",
+ "aciklama": "2027 için nöbet reçetesi yazıldı. Eczacı ilk ilaca bakıp iç çekti. 💊\n\nTanı: eksik kadro, fazla mesai.\n\n1️⃣ Tam kadro: günde 3×1, her vardiyada\n2️⃣ Ay ortasında değişmeyen liste: ayda bir doz\n3️⃣ Çalışan damar yolu: hastayla birlikte teslim alınır\n4️⃣ Çay: sıcakken, bekletmeden\n\nListe kısmında Nöbetik yanında. Ücretsiz: nobetik.com (link profilde)\n\nReçeteye 5. maddeyi sen yaz, sonra stokta neyin olmadığını en iyi bilen nöbet arkadaşına gönder. 👇\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #nöbet #nöbetlistesi #nöbetik",
  "baslik": "2027 için nöbet reçetesi",
- "begeni": 5,
- "begeniT": "2026-12-24T09:14:32.924Z",
+ "begeni": null,
+ "begeniT": null,
  "durum": "onaylandi",
  "gecmis": [
   {
@@ -19,14 +19,24 @@
    "not": "",
    "olay": "onaylandi",
    "t": "2026-12-20T21:06:21.604Z"
+  },
+  {
+   "olay": "puan",
+   "t": "2026-12-26T21:58:20Z",
+   "not": "5/10 (eski hâli)"
+  },
+  {
+   "olay": "bilgiyle güncellendi",
+   "t": "2026-12-26T21:58:20Z",
+   "not": "Reçete maddeleri mesleğin gerçek dertleriyle yeniden yazıldı, görsel yenilendi"
   }
  ],
- "guncelleme": "2026-12-20T21:06:21.604Z",
+ "guncelleme": "2026-12-26T21:58:20Z",
  "medya": [
   {
-   "alt": "2027 için nöbet reçetesi.",
-   "id": "3515d154e62371666b2a22f7ca6c1959",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-29-recete-s.png",
+   "alt": "2027 için nöbet reçetesi. Tanı: eksik kadro, fazla mesai. 1: Tam kadro. 2: Ay ortasında değişmeyen liste. 3: Çalışan damar yolu. 4: Sıcakken içilen çay. Zeynep şaşkın bakar: “1 numara yine stokta yokmuş.”",
+   "id": "143474f3df49f3ae0d9ec9a4df9c79f3",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-29-recete-b-s.png",
    "tip": "image"
   }
  ],
@@ -39,5 +49,6 @@
  "saat": "10:00",
  "tarih": "2026-12-29",
  "tur": "POST",
- "sabit": true
+ "sabit": true,
+ "ai": true
 }

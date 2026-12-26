@@ -17,14 +17,19 @@
    "not": "kullanıcı isteği",
    "olay": "marka renkleri uygulandı",
    "t": "2026-12-24T11:41:18Z"
+  },
+  {
+   "olay": "bilgiyle güncellendi",
+   "t": "2026-12-26T21:58:20Z",
+   "not": "İlk kare: yılbaşı nöbetini kimsenin istememesi eklendi"
   }
  ],
- "guncelleme": "2026-12-24T11:41:18Z",
+ "guncelleme": "2026-12-26T21:58:20Z",
  "medya": [
   {
-   "alt": "Story 1/2: 31 Aralık, serviste, 23:59. Bu gece nöbette olan herkese: bir dakika, bir dilim, bir çay. Yeni yılı hastaların için karşılayan sen, iyi ki varsın.",
-   "id": "59c0a3d96da750dd533097a227d38d4d",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-31-story-1-m.png",
+   "alt": "Story 1/2: 31 Aralık, serviste, 23:59. Kimsenin istemediği nöbeti bu gece sen tutuyorsun. Sana gelsin: bir dakika, bir dilim, bir çay. Yeni yılı hastaların için karşılayan sen, iyi ki varsın.",
+   "id": "7896a0e06568c049a84c90602c2a9618",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-31-story-1-b.png",
    "tip": "image"
   },
   {

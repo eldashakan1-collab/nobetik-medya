@@ -1,5 +1,5 @@
 {
- "aciklama": "Orderda yazmıyor ama… sana bırakıyorum. 📝\n\nSabah 07:30, devir. Zeynep soruyor: “Devirde bir şey var mı?” Mert: “Hepsi orderda.” Sonra bir not uzatıyor. 🍫\n\nBunu nöbeti senden devralan arkadaşına gönder, belki o da sana bir not bırakır. 💙\nSen devrettiğin arkadaşına tek cümle bıraksan ne yazardın? Yoruma yaz. 👇\n\nYeni seri: Vardiya Devri\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #nöbet #hemşirelik #vardiyadevri #nöbetik",
+ "aciklama": "Orderda yazmıyor ama… sana bırakıyorum. 📝\n\nSabah 07:30, devir. Dünden kalan iş yok, bakımlar tamam. Zeynep yine de soruyor: “Devirde bir şey var mı?” Mert: “Hepsi orderda.” Sonra bir not uzatıyor. 🍫\n\nBunu nöbeti senden devralan arkadaşına gönder, belki o da sana bir not bırakır. 💙\nSen devrettiğin arkadaşına tek cümle bıraksan ne yazardın? Yoruma yaz. 👇\n\nYeni seri: Vardiya Devri\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #nöbet #hemşirelik #vardiyadevri #nöbetik",
  "ai": true,
  "baslik": "Vardiya Devri: Orderda yazmıyor ama… (yeni seri)",
  "begeni": null,
@@ -7,21 +7,41 @@
  "durum": "onaylandi",
  "gecmis": [
   {
-   "olay": "üretildi",
    "not": "Panel isteği (1 aylık). 3D, 18,6 sn, ElevenLabs 87 kredi.",
+   "olay": "üretildi",
    "t": "2026-12-24T16:14:00Z"
   },
   {
-   "olay": "sıraya alındı",
    "not": "",
+   "olay": "sıraya alındı",
    "t": "2026-12-24T16:14:00Z"
+  },
+  {
+   "not": "Raporda değil orderda desin",
+   "olay": "revize",
+   "t": "2026-12-24T16:33:04.996Z"
+  },
+  {
+   "not": "Raporda değil orderda desin",
+   "olay": "revize uygulandı",
+   "t": "2026-12-24T16:53:35Z"
+  },
+  {
+   "not": "",
+   "olay": "sıraya alındı",
+   "t": "2026-12-24T16:53:35Z"
+  },
+  {
+   "olay": "bilgiyle güncellendi",
+   "t": "2026-12-26T21:58:20Z",
+   "not": "Açıklamaya iyi bir devrin gerçek ayrıntıları eklendi"
   }
  ],
- "guncelleme": "2026-12-24T16:14:00Z",
+ "guncelleme": "2026-12-26T21:58:20Z",
  "medya": [
   {
    "alt": "3D animasyon: Sabah devrinde yorgun Mert, Zeynep'e “Hepsi orderda” der, sonra ona sarı bir devir notu bırakır. Notta: “Dolabın üstüne çikolata sakladım. Moral için.” Zeynep güler ve kendi notunu yazmaya başlar.",
-   "id": "8118e3047d58b1c832968f92b8b2a104",
+   "id": "759be43d3364063d1b9b78c1d98b76ab",
    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/vardiya-devri-1-3d-r2.mp4",
    "tip": "video"
   }

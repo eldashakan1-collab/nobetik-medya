@@ -1,6 +1,6 @@
 {
- "aciklama": "Mutlu yıllar! 🎉 Yeni yılın ilk nöbet listesi için yol haritası: kaydır, çizgiyi takip et.\n\n1️⃣ İstekleri topla: izin, rapor ve boş gün istekleri telefondan gelir, unutana hatırlatma gider.\n2️⃣ Listeyi planla: Otomatik Planlayıcı en az 50 liste dener, 40'tan fazla kurala göre puanlar, en iyi 3 listeyi sunar. İstersen Kontrollü Çizelge ile kalem sende.\n3️⃣ Gerekirse revize et: nöbet değişimi, boşa çıkar, liste revize.\n4️⃣ Yayınla: çalışan panelinde, Excel'de ya da WhatsApp'ta herkes aynı güncel listeyi görür.\n\nÜcretsiz: nobetik.com (link profilde)\n\nSenin servisinde Ocak listesi hangi adımda? Yorumlara adım numarasını yaz, sorumlu hemşirene gönder. 👇\n\n#nöbetlistesi #nöbetçizelgesi #sorumluhemşire #hemşire #nöbetik",
- "baslik": "Yeni yılın ilk listesi, 4 adımda (panorama karusel)",
+ "aciklama": "“Hafta içi çalışmayayım, hafta sonu da evde olayım.” 😅 Ocak listesinin istek kutusu böyle açıldı.\n\nMutlu yıllar! 🎉 Sorumlu yine de o listeyi çıkaracak. Kaydır, 4 adımda:\n\n1️⃣ İstekleri topla: izin, rapor ve boş gün istekleri telefondan gelir, unutana hatırlatma gider.\n2️⃣ Listeyi planla: Otomatik Planlayıcı en az 50 liste dener, 40'tan fazla kurala göre puanlar, en iyi 3 listeyi sunar. İstersen Kontrollü Çizelge ile kalem sende.\n3️⃣ Gerekirse revize et: nöbet değişimi, boşa çıkar, liste revize.\n4️⃣ Yayınla: çalışan panelinde, Excel'de ya da WhatsApp'ta herkes aynı güncel listeyi görür.\n\nÜcretsiz: nobetik.com (link profilde)\n\nBugüne kadar duyduğun en absürt nöbet isteği neydi? Yoruma yaz, sonra bunu o isteği yazan arkadaşına gönder. 👇\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#nöbetlistesi #nöbetçizelgesi #sorumluhemşire #hemşire #nöbetik",
+ "baslik": "Ocak istek kutusu: “Hafta sonu da evde olayım” (karusel)",
  "durum": "onaylandi",
  "gecmis": [
   {
@@ -17,14 +17,19 @@
    "not": "",
    "olay": "onaylandi",
    "t": "2026-12-20T21:06:31.946Z"
+  },
+  {
+   "olay": "bilgiyle güncellendi",
+   "t": "2026-12-26T21:58:20Z",
+   "not": "Kapak ve açıklama sorumluya gelen gerçek bir istekle değişti"
   }
  ],
- "guncelleme": "2026-12-20T21:06:31.946Z",
+ "guncelleme": "2026-12-26T21:58:20Z",
  "medya": [
   {
-   "alt": "Kapak: Yeni yılın ilk listesi, 4 adımda.",
-   "id": "c425fdf6acb2f10e0f01acc954285c95",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-01-ilk-liste-1-s.png",
+   "alt": "Kapak: “Hafta içi çalışmayayım, hafta sonu da evde olayım.” Mert gözleri kapalı gülümser. Sorumlunun istek kutusuna hoş geldin; Ocak listesi yine de çıkacak, 4 adımda.",
+   "id": "f0474f5becb942b832ce7e14bd6c861f",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-01-ilk-liste-1-b-s.png",
    "tip": "image"
   },
   {
@@ -61,5 +66,6 @@
  "saat": "10:00",
  "tarih": "2027-01-01",
  "tur": "POST",
- "sabit": true
+ "sabit": true,
+ "ai": true
 }
