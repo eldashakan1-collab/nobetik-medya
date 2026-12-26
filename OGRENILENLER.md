@@ -146,3 +146,9 @@ Nasıl çalışır:
 - Kural: Yeni içerik üretmeden önce `ayarlar/bilgi` okunur. Senaryo, diyalog, kanca ve örnekler bu gerçek durumlarla beslenir ki hemşire "bu tam bizim servis" desin. Bilgi malzemedir, kalıp değildir: cümleler aynen kopyalanmaz, içerik dert listesine dönmez, aynı bilgi aynı hafta iki içerikte kullanılmaz; yeni bir açı, espri ya da duygu eklenir. Yaklaşık her üç içerikten ikisi bilgiden beslenir, biri serbest fikirdir.
 - Yeni bilgi yazılınca önümüzdeki 7 günün sıradaki içerikleri gözden geçirilir; yalnızca gerekiyorsa güncellenir. İyi olan ve 8+ puan almış içerik kalır.
 - Sınır: Mobbing, sendika, yönetici ve kurum konuları arka plandır; kimse hedef gösterilmez, siyaset ve kurum eleştirisi yapılmaz, dayanışma diliyle dokunulur. Bilgilerden rakam uydurulmaz.
+
+### 26. Her hikâye mutlu sonla bitmez
+- Tarih: 27 Aralık 2026 · İçerik: 9 Ocak Reels (Sorumlunun Masası: 06:10'da telefon titredi)
+- Kullanıcının notu: "Mutlu sonla bitmesin hep gelecek birisini bulamaya bilir"
+- Uygulama: 27 Aralık, Burak da gelemiyor; 06:24'te "Gelecek kimse yok. Bugün eksiğiz." (reels/sorumlunun-masasi-3-3d-r2.mp4, kaynak tools/sahne3d/r13).
+- Kural: Serviste yaşanan sorunlar (eleman yetersizliği, son dakika raporu, boş kalan nöbet) her içerikte sihirli biçimde çözülmez. Gerçekte çoğu zaman kimse bulunamaz; senaryolar bu gerçeği saklamaz. Sonlar dönüşümlü olur: bazen sıcak/mizahi, bazen gerçekçi ve buruk ("bugün eksiğiz"). Buruk sonda suçlama ya da kurum eleştirisi yapılmaz; dayanışma ve tanıdıklık duygusu verilir. Aynı hafta iki "her şey yoluna girdi" sonu kullanılmaz.
