@@ -87,4 +87,9 @@ def o():
     kontur(im,yukle('mert-ifade1',1150,500,2230,rot=-4),13)
     q=Sprite('e2/pano.png').katman(850,1660,.95,rot=10,yaw=-8); golge(im,q,0,20,24,.6); bas(im,q)
     yaz(im,'sa',540,262); yaz(im,'o1',540,385,1.0,-3); yaz(im,'o2',540,640,.95,-3); return im
+def p():
+    im=isin('#3B82F6','#1E3A8A',cy=1150)
+    kontur(im,yukle('zeynep-ifade2',1180,560,2150,rot=-4),13)
+    q=Sprite('r4/yazi/not0.png').katman(830,1650,1.15,rot=-10,yaw=8); golge(im,q,0,20,24,.6); bas(im,q)
+    yaz(im,'se',540,262); yaz(im,'p1',540,385,1.0,-3); yaz(im,'p2',540,590,1.0,-3); return im
 if __name__=='__main__': cv2.imwrite(sys.argv[2],globals()[sys.argv[1]](),[1,93])

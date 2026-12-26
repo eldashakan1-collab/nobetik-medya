@@ -1,0 +1,6 @@
+[
+{"ad":"b1","balon":["Damar yolu yine","yok, değil mi?"],"renk":"#7F1D3A","kuyruk":"sag","en":560},
+{"ad":"not1","balon":["Devir notu:","4'ün damar yolu","çalışıyor.","Bakımı da yapıldı. –Mert"],"renk":"#3A2A00","zemin":"#FDE68A","kuyruk":"yok","en":860,"isik":0.2,"egim":[-6,4,-2]},
+{"ad":"b4","balon":["Mert… ben şu an","ağlayacağım."],"renk":"#7F1D3A","kuyruk":"orta","en":600},
+{"ad":"k1","satir":[["Senin devir notun",0.86,"#FFFFFF","#1E3A8A"],["ne",0.96,"#FBBF24","#8A3B00"],["yazardı?",1.0,"#FBBF24","#8A3B00"]],"en":900,"isik":0.3}
+]
