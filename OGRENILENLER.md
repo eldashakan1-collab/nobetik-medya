@@ -140,7 +140,8 @@ Nasıl çalışır:
 - Tarih: 24 Aralık 2026 · Revize notu (Sorumlunun Masası, 2 Ocak): "Hocam demez hemşireler birbirine isimleri ile seslenir"
 - Kural: Konuşma balonu, seslendirme, açıklama ve mesajlaşma ekranlarında hemşireler birbirine Ela, Burak, Zeynep, Mert diye seslenir; "hocam" kullanılmaz. Adı olmayan sorumlu hemşireye seslenilecekse hitapsız yazılır, yeni ad uydurulmaz.
 
-### 25. Senaryo kutusuna yazılanlardan öğrenilir
-- Tarih: 27 Aralık 2026 · Kullanıcı kararı: "Kuralların yanına senaryo butonu ekle o kutucuğa yazdığım şeylerden öğrenme yapabilir"
-- Kural: Yeni içerik üretmeden önce `ayarlar/senaryo` okunur. `notlar` kullanıcının anlatım tarzıdır: her yeni Reels ve karuselde en az biri kullanılır. `kullanildi` alanı boş senaryolar uygun serinin ilk boş yerinde içeriğe çevrilir; kullanıcının kurgusu ve esprisi korunur, sonra `kullanildi` alanına içeriğin kimliği yazılır.
-- Sınır: Hazır içerikler senaryoya göre değiştirilmez. Kurallar ve doğrulanmış iddialar önce gelir; uymayan kısım uyarlanıp raporda söylenir.
+### 25. Bilgi kutusu: mesleği tanı, içerik nokta atışı olsun
+- Tarih: 27 Aralık 2026 · Kullanıcı kararı: "bilgi olsun, butonun amacı içerik hazırlarken daha iyi anla diye, içerikler ve senaryolar daha nokta atışı olsun ve mesleği tanı diye yazıyorum … bu bilgilere bağlı kalıp yaratıcılığını kaybetme, tamamen görmezden de gelme"
+- Kural: Yeni içerik üretmeden önce `ayarlar/bilgi` okunur. Senaryo, diyalog, kanca ve örnekler bu gerçek durumlarla beslenir ki hemşire "bu tam bizim servis" desin. Bilgi malzemedir, kalıp değildir: cümleler aynen kopyalanmaz, içerik dert listesine dönmez, aynı bilgi aynı hafta iki içerikte kullanılmaz; yeni bir açı, espri ya da duygu eklenir. Yaklaşık her üç içerikten ikisi bilgiden beslenir, biri serbest fikirdir.
+- Yeni bilgi yazılınca önümüzdeki 7 günün sıradaki içerikleri gözden geçirilir; yalnızca gerekiyorsa güncellenir. İyi olan ve 8+ puan almış içerik kalır.
+- Sınır: Mobbing, sendika, yönetici ve kurum konuları arka plandır; kimse hedef gösterilmez, siyaset ve kurum eleştirisi yapılmaz, dayanışma diliyle dokunulur. Bilgilerden rakam uydurulmaz.
