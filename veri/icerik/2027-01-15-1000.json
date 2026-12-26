@@ -23,44 +23,59 @@
    "not": "kullanıcı isteği",
    "olay": "marka renkleri uygulandı",
    "t": "2026-12-24T11:41:18Z"
+  },
+  {
+   "not": "Hocam değil sorumluya genelde abla yada abi diyoruz",
+   "olay": "revize",
+   "t": "2026-12-26T22:05:25.649Z"
+  },
+  {
+   "t": "2026-12-26T23:12:00Z",
+   "olay": "revize uygulandı",
+   "not": "Hocam değil sorumluya genelde abla yada abi diyoruz → \"hocam\" yerine \"abla\""
+  },
+  {
+   "t": "2026-12-26T23:12:30Z",
+   "olay": "sıraya alındı",
+   "not": ""
   }
  ],
- "guncelleme": "2026-12-24T11:41:18Z",
+ "guncelleme": "2026-12-26T23:12:30Z",
  "medya": [
   {
    "alt": "Kapak: İstekler geldi. Servisin dört hâli. Zeynep, Mert, Burak ve Ela yan yana.",
-   "id": "57cc193ba4d905e6066e6d2072ad0d61",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-15-istekler-m-1-s.png",
+   "id": "5074c962ff96a730258414a91a7994b0",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-15-istekler-r2-1-s.png",
    "tip": "image"
   },
   {
-   "alt": "1. hâl, Zeynep: “Bana fark etmez hocam!” 3 dakika sonra 6 mesaj: 3’ü olmasın, 6’sı da olmasın aslında, 14’ü kesin boş olsun, gece olur ama cuma gecesi olmaz, cumartesi bir tane yeter, gerisi fark etmez.",
-   "id": "1b2d3f67df15bff85b7676c9d7a998b8",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-15-istekler-m-2-s.png",
+   "alt": "1. hâl, Zeynep: “Bana fark etmez abla!” 3 dakika sonra 6 mesaj: 3’ü olmasın, 6’sı da olmasın aslında, 14’ü kesin boş olsun, gece olur ama cuma gecesi olmaz, cumartesi bir tane yeter, gerisi fark etmez.",
+   "id": "7d74a030b5958f8453d4e2101ab9a9f9",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-15-istekler-r2-2-s.png",
    "tip": "image"
   },
   {
-   "alt": "2. hâl, Mert: “Hocam, şubat 28 gün ya… Eksik 2 günü bana izin yazsak?” Sorumlu yazıyor, sorumlu çevrimdışı. “Hocam?”",
-   "id": "73e35050d44230843c6cb459787375b1",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-15-istekler-m-3-s.png",
+   "alt": "2. hâl, Mert: “Abla, şubat 28 gün ya… Eksik 2 günü bana izin yazsak?” Sorumlu yazıyor, sorumlu çevrimdışı. “Abla?”",
+   "id": "9a5d0bcc79277dd4468d885a6d284bca",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-15-istekler-r2-3-s.png",
    "tip": "image"
   },
   {
    "alt": "3. hâl, Burak: “Benim isteğim yok.” Takvimde 17 Şubat Çarşamba: doğum günü. Kimseye söylemedi, o güne nöbet yazıldı.",
-   "id": "06feecc06f44137176d6563f8c267e75",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-15-istekler-m-4-s.png",
+   "id": "475c7f9ba59c6a5a119f30bb8e7b04c1",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-15-istekler-r2-4-s.png",
    "tip": "image"
   },
   {
    "alt": "4. hâl, Ela: “Siz seçin, ben kalanı alırım.” Pazar nöbetleri dolu, kalan 14 Şubat Sevgililer Günü. “Olur, ben yazarım.”",
-   "id": "21b54115d942e822bd98dd158c64ad14",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-15-istekler-m-5-s.png",
+   "id": "d69db467cd8a29c13c96f2f45e7eee72",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-15-istekler-r2-5-s.png",
    "tip": "image"
   },
   {
    "alt": "Dört hâl, tek liste. Nöbetik’te ekip izin, rapor ve boş gün isteğini telefondan gönderir, unutana hatırlatma gider. Ücretsiz: nobetik.com",
-   "id": "2ee3bcf62169f1af9514ff35d0eeb14d",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-15-istekler-m-6-s.png",
+   "id": "96d797838fa7b49cc16800e817d030e3",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2027-01-15-istekler-r2-6-s.png",
    "tip": "image"
   }
  ],
@@ -71,8 +86,8 @@
  ],
  "not": "",
  "saat": "10:00",
+ "sabit": true,
  "seri": "karusel",
  "tarih": "2027-01-15",
- "tur": "POST",
- "sabit": true
+ "tur": "POST"
 }

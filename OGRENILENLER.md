@@ -138,7 +138,8 @@ Nasıl çalışır:
 
 ### 24. Hemşireler birbirine "hocam" demez, ismiyle seslenir
 - Tarih: 24 Aralık 2026 · Revize notu (Sorumlunun Masası, 2 Ocak): "Hocam demez hemşireler birbirine isimleri ile seslenir"
-- Kural: Konuşma balonu, seslendirme, açıklama ve mesajlaşma ekranlarında hemşireler birbirine Ela, Burak, Zeynep, Mert diye seslenir; "hocam" kullanılmaz. Adı olmayan sorumlu hemşireye seslenilecekse hitapsız yazılır, yeni ad uydurulmaz.
+- Kural: Konuşma balonu, seslendirme, açıklama ve mesajlaşma ekranlarında hemşireler birbirine Ela, Burak, Zeynep, Mert diye seslenir; "hocam" kullanılmaz. Adı olmayan sorumlu hemşireye "abla" (erkekse "abi") diye seslenilir; yeni ad uydurulmaz.
+- Güncelleme (27 Aralık 2026) · İçerik: 15 Ocak karuseli (İstekler geldi) · Kullanıcının notu: "Hocam değil sorumluya genelde abla yada abi diyoruz" · Uygulama: "hocam" yerine "abla" (-r2 dosyaları).
 
 ### 25. Bilgi kutusu: mesleği tanı, içerik nokta atışı olsun
 - Tarih: 27 Aralık 2026 · Kullanıcı kararı: "bilgi olsun, butonun amacı içerik hazırlarken daha iyi anla diye, içerikler ve senaryolar daha nokta atışı olsun ve mesleği tanı diye yazıyorum … bu bilgilere bağlı kalıp yaratıcılığını kaybetme, tamamen görmezden de gelme"
