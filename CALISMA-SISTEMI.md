@@ -8,6 +8,7 @@ Claude'un ne zaman ve hangi kurallarla çalıştığı yönetim panelinin sağ �
 3. **Hizmet başlangıç tarihi**: Performans sekmesindeki "öncesi ve sonrası" karşılaştırması için (boşsa paneldeki ilk içeriğin tarihi).
 4. **Beğeniler** artık Ayarlar'da değil, ana sekmelerde: puan ortalamaları ve Claude'un çıkardığı notlar.
 5. **Kurallar** listesi: sistemin öğrendiği kurallar (OGRENILENLER.md'den) ve kullanıcının "Kural ekle" ile eklediği kurallar (kaynak "kullanici"; panelden silinebilir).
+6. **Senaryo**: kullanıcının yazdığı sahneler ve Claude'un onlardan öğrendikleri (`ayarlar/senaryo`; OTOMASYON.md "Senaryo kutusu ve öğrenme").
 Her değişiklik yaklaşık bir saniye içinde kendiliğinden kaydedilir; altta Kaydet düğmesi ve sonuç yazısı da var (24 Aralık 2026).
 
 ## Veri: `ayarlar/sistem`

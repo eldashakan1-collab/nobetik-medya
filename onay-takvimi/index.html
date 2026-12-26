@@ -244,7 +244,7 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
 .pen-lst{display:grid;gap:10px}.pen-blok{border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:8px}
 .pen{display:flex;gap:6px;align-items:center}.pen select{flex:1 1 112px}.pen input[type=time]{flex:0 1 96px;padding:9px 6px;text-align:center}
 @media(max-width:600px){.pen{gap:5px}.pen select{padding:9px 4px}.pen input[type=time]{flex:0 0 68px}.pen input[type=time]::-webkit-calendar-picker-indicator{display:none}.pen .btn{width:42px}.s12 .pen{flex-wrap:wrap}.s12 .pen input[type=time]{flex:1 1 104px;order:2}}.pen .btn{width:46px;padding:0;font-size:20px;flex:none}
-.pen-kural{min-height:56px}
+.pen-kural{min-height:56px}.senaryo-ta{min-height:120px}
 .rgrup{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px}.rgrup b{font-size:15px}
 .renk{display:flex;gap:8px;align-items:center}.renk input[type=color]{-webkit-appearance:none;appearance:none;width:46px;height:46px;padding:0;border:1px solid var(--mute);border-radius:12px;background:none;overflow:hidden;flex:none;cursor:pointer}.renk input[type=color]::-webkit-color-swatch-wrapper{padding:0}.renk input[type=color]::-webkit-color-swatch{border:0}
 .renk input[type=text]{flex:1 1 0;min-width:0;font-variant-numeric:tabular-nums;text-transform:uppercase}.renk input.yanlis{border-color:var(--red)}.renk .btn{width:46px;padding:0;font-size:20px;flex:none}
@@ -285,7 +285,7 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
 /* firma alanları: kullanıcının firma panelindeki ölçüler (yazı 16px kalır ki iPhone dokununca yakınlaştırmasın; zoom ile küçülür) */
 .ayar-sol{gap:7px}.ayar-kutu .ayar-iki .ayar-sol label,.ayar-kutu .ayar-iki .mbas{font-size:12px;font-weight:600;line-height:1.25;gap:3px}.ayar-kutu .ayar-iki .ayar-sol input{zoom:.8;font:500 16px/1.2 Inter,sans-serif;letter-spacing:-.01em;height:34px;min-height:0;padding:3px 9px;border-radius:11px;min-width:0;box-sizing:border-box}
 .ayar-sag{gap:3px}.maskot-on{min-height:0;padding:4px}.maskot-on img{max-height:212px}
-.ayar-dug{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0}.ayar-dug .chip{padding:6px 4px;font-size:14px;line-height:1.2;border-radius:14px;min-height:54px}
+.ayar-dug{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0}.ayar-dug .chip{padding:6px 2px;font-size:13px;letter-spacing:-.01em;line-height:1.2;border-radius:14px;min-height:54px}
 .ayar-bolum{display:grid;gap:12px}
 </style>
 <div class="ayar-arka" id="ayarPanel" hidden><div class="ayar-kutu" id="ayarKutu" role="dialog" aria-modal="true" aria-labelledby="ayarBaslik" tabindex="-1">
@@ -301,7 +301,7 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
     <div class="ayar-sag"><span class="mbas">Maskot</span><button class="maskot-on" id="mUst" type="button" aria-label="Maskot: değiştir ya da kaldır" aria-expanded="false"><img id="mUstImg" alt="" hidden><span id="mUstYok">+ Maskot</span></button>
       <div class="mdug" id="mUstDug" hidden><button class="btn" id="mUstDegis" type="button">Değiştir</button><button class="btn" id="mUstKaldir" type="button">Kaldır</button><span class="msg" id="mUstMsg" role="status"></span></div></div>
   </div>
-  <div class="ayar-dug"><button class="chip" type="button" data-bolum="renk" aria-expanded="false" aria-controls="ab-renk">Marka renkleri</button><button class="chip" type="button" data-bolum="saat" aria-expanded="false" aria-controls="ab-saat">Çalışma saatleri</button><button class="chip" type="button" data-bolum="kural" aria-expanded="false" aria-controls="ab-kural">Kurallar</button></div>
+  <div class="ayar-dug"><button class="chip" type="button" data-bolum="renk" aria-expanded="false" aria-controls="ab-renk">Marka renkleri</button><button class="chip" type="button" data-bolum="saat" aria-expanded="false" aria-controls="ab-saat">Çalışma saatleri</button><button class="chip" type="button" data-bolum="kural" aria-expanded="false" aria-controls="ab-kural">Kurallar</button><button class="chip" type="button" data-bolum="senaryo" aria-expanded="false" aria-controls="ab-senaryo">Senaryo</button></div>
   <section class="ayar-bolum" id="ab-renk" hidden>
     <h3>Marka renkleri</h3>
     <div class="kucuk">Yeni içerikler bu renklerle hazırlanır. Renge dokunup değiştirebilir ya da kodunu yazabilirsin.</div>
@@ -326,6 +326,14 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
     <label for="cfgNot">Genel kurallar</label>
     <textarea id="cfgNot" class="pen-kural"></textarea>
     <div class="kucuk">Her çalışmanın başında okunur (ör. "bu hafta yeni içerik üretme, yalnızca revizeleri yap"). Günün kuralıyla çelişirse günün kuralı geçerli.</div>
+  </section>
+  <section class="ayar-bolum" id="ab-senaryo" hidden>
+    <h3>Senaryo</h3>
+    <div class="kucuk">Aklındaki sahneyi, diyaloğu ya da espriyi yaz. Claude saat başı okur, tarzını öğrenir ve yeni içeriklerde kullanır.</div>
+    <label for="yeniSenaryo">Yeni senaryo</label>
+    <textarea id="yeniSenaryo" class="pen-kural senaryo-ta" maxlength="4000"></textarea>
+    <div class="actions"><button class="btn" id="senaryoEkle" type="button">Senaryo ekle</button><span class="msg" id="senaryoMsg" role="status"></span></div>
+    <div id="senaryoKutu"></div>
   </section>
   <input type="file" id="mDosya" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
 </div></div>
@@ -791,7 +799,7 @@ async function ayarKaydet(){
   const ok=await ayarIs;ayarIs=null;if(!ok)return false;
   if(v!==ayarSurum)return ayarKaydet(); // kaydederken yeni değişiklik geldiyse onu da yaz
   ayarKirli=false;const t=new Date();cfgMsg("Kaydedildi · "+pad(t.getHours())+":"+pad(t.getMinutes()));ozetCiz();renderAllSeri();return true}
-$("cfgKaydet").onclick=()=>{renkHemen();ayarKaydet()};
+$("cfgKaydet").onclick=()=>{renkHemen();if($("yeniSenaryo").value.trim())senaryoEkle();ayarKaydet()};
 ["cfgNot","cfgBas","cfgFirma","cfgTel","cfgInsta","cfgWeb"].forEach(id=>$(id).addEventListener("input",kirli));
 function renderRules(){const box=$("cfgRules");box.textContent="";if(!rules.length){box.textContent="Henüz kural yok.";return}
   const ol=el("ol","kural-lst");
@@ -804,6 +812,25 @@ $("kuralEkle").onclick=async()=>{const ta=$("yeniKural"),t=ta.value.trim(),m=$("
   try{const d=new Date(),y=rules.concat([{baslik:t.length>80?t.slice(0,80)+"…":t,metin:t.length>80?t:"",tarih:d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear(),kaynak:"kullanici"}]);
     await db.collection("ayarlar").doc("kurallar").update({liste:y,guncelleme:nowIso()});rules=y;ta.value="";renderRules();m.textContent="Eklendi. Claude her çalışmada bu kurala uyar."}
   catch(e){m.textContent="Eklenemedi: "+errText(e)}finally{b.disabled=false}};
+// --- Senaryo: kullanıcının yazdığı sahneler ve onlardan öğrenilenler (ayarlar/senaryo) ---
+let senaryo=null,senaryoImza="";
+const senListe=()=>senaryo&&Array.isArray(senaryo.liste)?senaryo.liste:[],senNot=()=>senaryo&&Array.isArray(senaryo.notlar)?senaryo.notlar:[];
+async function senaryoYaz(yama){const r=db.collection("ayarlar").doc("senaryo"),v=Object.assign({},yama,{guncelleme:nowIso()});
+  if(senaryo)await r.update(v);else await r.set(Object.assign({liste:[],notlar:[],silinen:[]},v));senaryo=Object.assign({liste:[],notlar:[],silinen:[]},senaryo,v);renderSenaryo()}
+function senaryoSatir(ol,bas,metin,alt,sil){const li=el("li"),d=el("details");d.append(el("summary","",bas));if(metin)d.append(el("div","kural-metin",metin));const a=el("div","kucuk",alt);d.append(a);
+  const s=dug("btn kir","Sil");ikiDokun(s,"Silmeyi onayla",async()=>{s.disabled=true;try{await sil()}catch(e){a.textContent="Silinemedi: "+errText(e);s.disabled=false}});d.append(s);li.append(d);ol.append(li)}
+function renderSenaryo(){const im=JSON.stringify([senListe(),senNot()]),box=$("senaryoKutu");if(im===senaryoImza)return;senaryoImza=im;box.textContent="";
+  if(senNot().length){box.append(el("h3","","Senaryolarından öğrendiklerim"));const ol=el("ol","kural-lst");
+    senNot().forEach(n=>senaryoSatir(ol,n.metin||"","","Yanlışsa sil, bir daha yazılmaz.",()=>senaryoYaz({notlar:senNot().filter(x=>x.metin!==n.metin),silinen:((senaryo&&senaryo.silinen)||[]).concat([n.metin||""]).slice(-40)})));box.append(ol)}
+  if(senListe().length){box.append(el("h3","","Yazdığın senaryolar"));const ol=el("ol","kural-lst");
+    senListe().slice().reverse().forEach(s=>{const m=String(s.metin||""),i=m.replace(/\s+/g," ").trim(),t=new Date(s.t||0);
+      senaryoSatir(ol,i.length>70?i.slice(0,70)+"…":i,m,(s.kullanildi?"İçeriğe çevrildi":s.durum==="ogrenildi"?"Öğrenildi":"Claude saat başı okuyacak")+(s.t?" · "+pad(t.getDate())+"."+pad(t.getMonth()+1)+"."+t.getFullYear():""),()=>senaryoYaz({liste:senListe().filter(x=>x.id!==s.id)}))});box.append(ol)}}
+async function senaryoEkle(){const ta=$("yeniSenaryo"),t=ta.value.trim(),m=$("senaryoMsg"),b=$("senaryoEkle");if(!t){m.textContent="Önce senaryoyu yaz.";return}if(!db){m.textContent="Bağlantı yok.";return}if(b.disabled)return;
+  const y=senListe().concat([{id:"s"+Date.now().toString(36),metin:t,t:nowIso(),durum:"yeni"}]);if(JSON.stringify(y).length>110000){m.textContent="Liste doldu. Önce eski senaryolardan birkaçını sil.";return}
+  b.disabled=true;m.textContent="Ekleniyor…";
+  try{await senaryoYaz({liste:y});if(ta.value.trim()===t)ta.value="";boyla(ta);m.textContent="Eklendi. Claude saat başı okuyacak."}
+  catch(e){m.textContent="Eklenemedi: "+errText(e)}finally{b.disabled=false}}
+$("senaryoEkle").onclick=senaryoEkle;$("yeniSenaryo").addEventListener("input",()=>{$("senaryoMsg").textContent="";boyla($("yeniSenaryo"))});
 // --- Marka: renkler, logo, maskot ---
 const RGRUP=[["ana","Ana marka rengi (Primary)","Markanın kimliğini temsil eder. Logo ve tasarımlarda öne çıkar."],["ikincil","İkincil renk (Secondary)","Ana rengi tamamlar ve tasarıma uyum sağlar."],["yardimci","Yardımcı renk (Accent)","Dikkat çekmek ve önemli detayları vurgulamak için kullanılır."],["arkaplan","Arka plan rengi (Background)","Instagram gönderilerinin zemininde kullanılır."],["notr","Nötr renk (Neutral)","Yazılar, çizgiler ve sade tasarımlar için kullanılır."]];
 let marka=null,markaKirli=false,markaTm=null,markaSira=Promise.resolve(true);
@@ -1060,11 +1087,11 @@ let sonImza="";
 use("db").then(d=>{
   db=d;
   if(!d){clearTimeout(timer);hata("Takvime erişilemedi (oturum açık değil).");return}
-  d.collection("ayarlar").onSnapshot(snap=>{const b=belgeler(snap),sy=b.find(x=>x._id==="sistem"),kr=b.find(x=>x._id==="kurallar"),bg=b.find(x=>x._id==="begeni"),is=b.find(x=>x._id==="istek"),mk=b.find(x=>x._id==="marka");
+  d.collection("ayarlar").onSnapshot(snap=>{const b=belgeler(snap),sy=b.find(x=>x._id==="sistem"),kr=b.find(x=>x._id==="kurallar"),bg=b.find(x=>x._id==="begeni"),is=b.find(x=>x._id==="istek"),sn=b.find(x=>x._id==="senaryo"),mk=b.find(x=>x._id==="marka");
     if(mk&&!markaKirli){const yeni=JSON.stringify([mk.renkler,mk.logolar,mk.maskotlar])!==JSON.stringify(marka&&[marka.renkler,marka.logolar,marka.maskotlar]);if(yeni){marka=JSON.parse(JSON.stringify(mk));ustLogo();if(ayarAcik()&&!$("mRenk").contains(document.activeElement))markaCiz()}}
     let yeniPen=false;if(sy&&!ayarKirli&&!ayarIs&&!(ayarAcik()&&$("ayarKutu").contains(document.activeElement)&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))){const p=penNorm(sy.pencereler);if(p&&JSON.stringify(p)!==JSON.stringify(pens)){pens=p;yeniPen=true}genelNot=sy.not||"";baslangic=sy.baslangic||"";senkron=sy.senkron||"";firma=typeof sy.firma==="string"?sy.firma:"Nöbetik";telefon=sy.telefon||"";insta=typeof sy.instagram==="string"?sy.instagram:"@nobetik";web=typeof sy.web==="string"?sy.web:"nobetik.com";firmaYaz();yeniPen=true}
     if(JSON.stringify(is||null)!==JSON.stringify(istek)){istek=is||null;ozetCiz()}
-    if(kr)rules=Array.isArray(kr.liste)?kr.liste:[];if(bg)begeniDoc=bg;
+    if(kr)rules=Array.isArray(kr.liste)?kr.liste:[];if(bg)begeniDoc=bg;if(sn){senaryo=sn;renderSenaryo()}
     if(ayarAcik()){if(yeniPen)renderWin();renderRules()}if(gorunum==="begeniler")begeniCiz()},()=>{});
   d.collection("seri").onSnapshot(snap=>{seriler=belgeler(snap);renderAllSeri();render()},()=>{});
   d.collection("icerik").onSnapshot(snap=>{

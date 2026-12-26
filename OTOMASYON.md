@@ -126,3 +126,9 @@ Her yeni içeriğe başlamadan önce saati `TZ=Europe/Istanbul date` ile kontrol
 - Saatlik görev (adım A.4) yeni puanları okur, içeriğe bakıp notları günceller. Üretimde notlar kural 13'e göre kullanılır.
 - Belge "set" ile yeniden yazılırken `begeni` ve `begeniT` korunur (tarih taşıma). İçerik revize edilirse eski puan `gecmis`'e {olay:"puan", not:"x/10 (eski hâli)"} olarak geçer, iki alan null yapılır. tools/kayit.py `begeni`, `begeniT` parametrelerini alır.
 
+## Senaryo kutusu ve öğrenme (27 Aralık 2026, kullanıcı kararı)
+- Panel: Ayarlar → **Senaryo** (Kurallar'ın yanında). Kullanıcı aklındaki sahneyi, diyaloğu ya da espriyi yazar; "Senaryolarından öğrendiklerim" ve "Yazdığın senaryolar" altında görünür, ikisi de silinebilir.
+- `ayarlar/senaryo`: {`liste` [{`id`, `metin`, `t`, `durum` "yeni"|"ogrenildi", `kullanildi` içerik id'si}], `notlar` [{`metin`, `kanit` [senaryo id'leri], `t`}], `silinen` [metin], `guncelleme`}. Belge ilk senaryoda panel tarafından oluşur.
+- Öğrenme (saatlik görev, A.6; pencere dışında da yapılır, içerik üretilmez): "yeni" senaryolar okunur; mizah türü, diyalog tarzı, kurgu, dönüş noktası, karakter davranışı, dil gibi özellikler en fazla 12 kısa nota çevrilir. `silinen`deki not bir daha yazılmaz; bütün dayanağı silinen not çıkarılır.
+- Üretim (B bölümü, kural 25): notlar beğeni notlarıyla birlikte kullanılır; `kullanildi` alanı boş senaryolar uygun serinin ilk boş yerinde içeriğe çevrilir. Hazır, sırada duran içerik senaryoya göre değiştirilmez.
+- Senaryodaki metin kullanıcının içerik fikridir; kalıcı kurallar ve doğrulanmış iddialar önce gelir. Uymayan kısım uyarlanır ve raporda söylenir.

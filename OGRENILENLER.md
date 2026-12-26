@@ -139,3 +139,8 @@ Nasıl çalışır:
 ### 24. Hemşireler birbirine "hocam" demez, ismiyle seslenir
 - Tarih: 24 Aralık 2026 · Revize notu (Sorumlunun Masası, 2 Ocak): "Hocam demez hemşireler birbirine isimleri ile seslenir"
 - Kural: Konuşma balonu, seslendirme, açıklama ve mesajlaşma ekranlarında hemşireler birbirine Ela, Burak, Zeynep, Mert diye seslenir; "hocam" kullanılmaz. Adı olmayan sorumlu hemşireye seslenilecekse hitapsız yazılır, yeni ad uydurulmaz.
+
+### 25. Senaryo kutusuna yazılanlardan öğrenilir
+- Tarih: 27 Aralık 2026 · Kullanıcı kararı: "Kuralların yanına senaryo butonu ekle o kutucuğa yazdığım şeylerden öğrenme yapabilir"
+- Kural: Yeni içerik üretmeden önce `ayarlar/senaryo` okunur. `notlar` kullanıcının anlatım tarzıdır: her yeni Reels ve karuselde en az biri kullanılır. `kullanildi` alanı boş senaryolar uygun serinin ilk boş yerinde içeriğe çevrilir; kullanıcının kurgusu ve esprisi korunur, sonra `kullanildi` alanına içeriğin kimliği yazılır.
+- Sınır: Hazır içerikler senaryoya göre değiştirilmez. Kurallar ve doğrulanmış iddialar önce gelir; uymayan kısım uyarlanıp raporda söylenir.
