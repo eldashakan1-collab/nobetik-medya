@@ -526,6 +526,7 @@ function planHesapla(seriler,icerik,bugun,gun){
   bek.forEach(it=>{const s=seriOf(it),z=seriler.find(x=>x._id===s);if(it.sabit||!z||!hf(z)){al(y=>y.akis===grup(it)&&y.tarih===it.tarih)||al(y=>y.seri===s&&y.hafta===hafta(it.tarih))}else oynar.push([it,s])});
   // 3) kalan içerikler kendi serisinin yerlerine sırayla dizilir
   const tasima=[];oynar.forEach(([it,s])=>{const y=al(y=>y.seri===s);if(y&&(y.tarih!==it.tarih||y.saat!==it.saat))tasima.push({id:it._id,eski:it.tarih+" "+it.saat,tarih:y.tarih,saat:y.saat})});
+  bos.forEach(y=>{const z=seriler.find(x=>x._id===y.seri),t=z&&+z.taze;if(t&&y.tarih>gs(b0+t*G))y.erken=t});   // taze seri: yayından en fazla "taze" gün önce üretilir
   return{tasima,bos:bos.filter(y=>y.tarih<=ufuk)}}
 /*PLAN-SON*/
 // liste yenilenirken değişmeyen kart aynen kalır, ekran bulunduğu yerde durur
@@ -546,7 +547,7 @@ function render(){
   try{renderIc()}finally{const k=capa&&[...box.querySelectorAll("[data-kart]")].find(x=>x.dataset.kart===capa.id);if(k)kok.scrollTop+=k.getBoundingClientRect().top-capa.ust;else if(y0>0)kok.scrollTop=y0;box.style.minHeight=""}
 }
 let payGor=false;
-function hazirlanacak(b){const h=el("div","hzr");h.append(el("b","",b.saat+" · "+AKIS[b.akis].ad),el("span","",b.baslik),el("span","d","Hazırlanacak"));return h}
+function hazirlanacak(b){const h=el("div","hzr");h.append(el("b","",b.saat+" · "+AKIS[b.akis].ad),el("span","",b.baslik),el("span","d",b.erken?"Yayından "+b.erken+" gün önce hazırlanır":"Hazırlanacak"));return h}
 const icSec=v=>{payGor=v;$("list").style.minHeight="";render();if(v&&!perf)perfYukle()};
 $("fSira").onclick=()=>icSec(false);$("fPay").onclick=()=>icSec(true);
 function renderIc(){
@@ -593,7 +594,7 @@ const SURE=[[7,"1 hafta","1 haftalık"],[14,"2 hafta","2 haftalık"],[21,"3 haft
 const uret={is:false,msg:""};let istek=null;
 const istekAcik=()=>!!istek&&(istek.durum==="bekliyor"||istek.durum==="calisiyor");
 const gunSonra=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
-const bosYer=son=>seriler.length?planHesapla(seriler,items,iso(new Date()),31).bos.filter(b=>b.tarih<=son):[];
+const bosYer=son=>seriler.length?planHesapla(seriler,items,iso(new Date()),31).bos.filter(b=>b.tarih<=son&&!b.erken):[];
 const saatBasi=()=>{const d=new Date();if(d.getMinutes()>=2)d.setHours(d.getHours()+1);return pad(d.getHours())+":02"};
 function uretKutu(){
   const k=el("div","uret"),g=el("div","uret-g");k.append(el("div","uret-b","İçerik üret"));

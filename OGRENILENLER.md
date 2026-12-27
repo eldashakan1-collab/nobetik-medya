@@ -158,3 +158,8 @@ Nasıl çalışır:
 - Kural: Konuşan karakterin ağzı ses yüksekliğine göre açılıp kapanmaz; söylenen her harfe göre şekil alır. M, B, P'de dudaklar kapanır; O, Ö, U, Ü'de yuvarlanır; A, E'de çene iner; I, İ'de yayılır; F, V'de alt dudak dişe değer; S, Ş, Z'de dişler yaklaşır. Harfler birbirine akar, vurguda ağız daha çok açılır, susunca yüzün kendi ifadesine döner. Yorgun yüzlerde de aynıdır.
 - Uygulama: `tools/sahne3d/agiz.py`, `ses/metin.json`, `ses/harf.py` (ücretsiz, kredi harcamaz); adımlar OKU.md "Sıra" 2 ve 6. 30 Aralık–24 Ocak arasındaki 10 konuşmalı Reels yeniden üretildi (`-a.mp4` dosyaları). 26 ve 27 Aralık videoları yayımlandığı için eski hâliyle kaldı.
 - Kontrol: Yeni replik metin.json'a yazılıp harf.py çalıştırılmadan film üretilmez; her konuşan karakterin en az bir repliği ardışık karelerle gözle kontrol edilir.
+
+### 28. Mevzuat paylaşımı 3 kaynaktan doğrulanır ve taze hazırlanır
+- Tarih: 27 Aralık 2026 · İçerik: Mevzuat Molası serisi · Kullanıcının kararı: "gerçek, güvenilir ve güncel olan farklı 3 kaynaktan teyit et, bir havuz oluştur… haftalık hazırlansın çünkü güncel olması önemli"
+- Kural: Her mevzuat içeriği yayından en fazla 2 gün önce hazırlanır ve o gün birbirinden bağımsız 3 kaynaktan yeniden doğrulanır; en az biri resmî kaynak ya da tam metin olur. Kaynaklar çelişirse paylaşılmaz. Karede kanun, madde, kimleri kapsadığı, son kontrol tarihi ve "hukuki danışmanlık değildir" notu bulunur.
+- Uygulama: OTOMASYON.md "Mevzuat Molası", havuz veri/mevzuat-havuzu.json.

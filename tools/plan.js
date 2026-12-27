@@ -23,6 +23,7 @@ function planHesapla(seriler,icerik,bugun,gun){
   bek.forEach(it=>{const s=seriOf(it),z=seriler.find(x=>x._id===s);if(it.sabit||!z||!hf(z)){al(y=>y.akis===grup(it)&&y.tarih===it.tarih)||al(y=>y.seri===s&&y.hafta===hafta(it.tarih))}else oynar.push([it,s])});
   // 3) kalan içerikler kendi serisinin yerlerine sırayla dizilir
   const tasima=[];oynar.forEach(([it,s])=>{const y=al(y=>y.seri===s);if(y&&(y.tarih!==it.tarih||y.saat!==it.saat))tasima.push({id:it._id,eski:it.tarih+" "+it.saat,tarih:y.tarih,saat:y.saat})});
+  bos.forEach(y=>{const z=seriler.find(x=>x._id===y.seri),t=z&&+z.taze;if(t&&y.tarih>gs(b0+t*G))y.erken=t});   // taze seri: yayından en fazla "taze" gün önce üretilir
   return{tasima,bos:bos.filter(y=>y.tarih<=ufuk)}}
 /*PLAN-SON*/
-if(typeof require!=="undefined"&&require.main===module){const f=require("fs"),o=p=>JSON.parse(f.readFileSync(p,"utf8")),a=process.argv;console.log(JSON.stringify(planHesapla(o(a[2]),o(a[3]),a[4],+a[5]||30),null,1))}
+if(typeof require!=="undefined"&&require.main===module){const f=require("fs"),o=p=>JSON.parse(f.readFileSync(p,"utf8")),a=process.argv;r=planHesapla(o(a[2]),o(a[3]),a[4],+a[5]||30);r.bos=r.bos.filter(y=>!y.erken);console.log(JSON.stringify(r,null,1))}

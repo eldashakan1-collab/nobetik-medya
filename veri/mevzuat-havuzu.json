@@ -1,0 +1,177 @@
+{
+ "guncelleme": "2026-12-27",
+ "liste": [
+  {
+   "id": "6-saat",
+   "konu": "Nöbet ücretinde kesintisiz 6 saat şartı kalktı",
+   "dayanak": "657 sayılı Kanun ek madde 33; AYM E.2026/129 K.2026/191",
+   "ozet": "6 saatten kısa nöbet de, izinle karşılanmadıysa ücrete girebilir.",
+   "kapsam": "Kamuda memur ve sözleşmeli sağlık personeli",
+   "kanca": "5 saat 59 dakika nöbet tuttun. Ücreti var mı?",
+   "yururluk": "2026-11-26",
+   "kaynaklar": [
+    "https://www.hukukihaber.net/aymnin-2026129-e-2026191-k-sayili-karari",
+    "https://www.alomaliye.com/2026/11/27/aym-saglikta-6-saat-kuralini-iptal-etti/",
+    "https://medimagazin.com.tr/guncel/aym-nobet-ucretindeki-kesintisiz-6-saat-sartini-iptal-etti-122147",
+    "https://www.memurlar.net/haber/1185244/aym-nobet-ucretindeki-6-saat-kesintisiz-calisma-sartini-iptal-etti.html"
+   ],
+   "puan": 92,
+   "durum": "paylasildi",
+   "uyari": "İptal geriye yürümez. İcap nöbetindeki 12 saat şartı sürüyor.",
+   "son_kontrol": "2026-12-27",
+   "icerik": "2026-12-28-1000"
+  },
+  {
+   "id": "130-saat",
+   "konu": "Aylık 130 saatlik nöbet ücreti üst sınırı kalktı",
+   "dayanak": "657 sayılı Kanun ek madde 33; AYM E.2025/89 K.2025/243",
+   "ozet": "Ayda 130 saati (ASM ve TSM’de 60) aşan nöbete ücret ödenmez diyen cümle iptal edildi.",
+   "kapsam": "Kamuda memur ve sözleşmeli sağlık personeli",
+   "kanca": "131. saatin ücreti var mı?",
+   "yururluk": "2026-03-10",
+   "kaynaklar": [
+    "https://normkararlarbilgibankasi.anayasa.gov.tr/Dosyalar/Kararlar/KararPDF/K.2025-243.nrm.pdf",
+    "https://www.memurlar.net/haber/1161683/nobet-sinirini-asan-saatler-icin-ucret-odenmemesi-hukmu-iptal-edildi.html",
+    "https://www.hangisendika.com/rehber/nobet-ucreti"
+   ],
+   "puan": 88,
+   "durum": "hazir",
+   "uyari": "Birçok site hâlâ eski 130 saat sınırını yazıyor. Yerine yeni düzenleme gelip gelmediğine yeniden bak.",
+   "son_kontrol": "2026-12-27",
+   "icerik": ""
+  },
+  {
+   "id": "analik-24",
+   "konu": "Analık izni 24 haftaya çıktı",
+   "dayanak": "657 sayılı Kanun madde 104/A; 7578 sayılı Kanun",
+   "ozet": "Doğumdan önce 8, sonra 16 hafta.",
+   "kapsam": "Kadın memur (işçide 4857 sayılı Kanun madde 74)",
+   "kanca": "16 hafta mı, 24 hafta mı? Çoğu kişi eskisini biliyor.",
+   "yururluk": "2026-05-01",
+   "kaynaklar": [
+    "https://personel.gazi.edu.tr/view/announcement/323373",
+    "https://www.memurlar.net/haber/1166137/657-sayili-kanununda-yapilan-degisiklikler-resmi-gazetede-yayimlandi.html",
+    "https://minarlaw.com/dmk-madde-104-mazeret-izni/"
+   ],
+   "puan": 84,
+   "durum": "hazir",
+   "uyari": "",
+   "son_kontrol": "2026-12-27",
+   "icerik": ""
+  },
+  {
+   "id": "gece-101",
+   "konu": "Hamilelikte ve doğumdan sonra gece nöbeti",
+   "dayanak": "657 sayılı Kanun madde 101",
+   "ozet": "Hamileliğin 24. haftasından itibaren ve doğumdan sonraki iki yıl gece nöbeti verilemez; tabip raporuyla daha önce.",
+   "kapsam": "Kadın memur",
+   "kanca": "Doğumdan sonra gece nöbeti kaç ay yazılmaz?",
+   "yururluk": "2013-08-02",
+   "kaynaklar": [
+    "https://www.vizyonder.org.tr/mevzuat-bilgi-bankasi-detay-111",
+    "https://www.thder.org.tr/hamile-hemsirenin-gece-nobet-tutma-talebi",
+    "https://minarlaw.com/dmk-madde-101-gunun-24-saatinde-devamlilik-gosteren-hizmetlerde-calisma-saat-ve-usulunun-tesbiti/"
+   ],
+   "puan": 86,
+   "durum": "hazir",
+   "uyari": "Bazı hukuk siteleri eski metni (1 yıl) gösteriyor. Sözleşmelide \"isteği dışında\" ifadesi var, ayrıca kontrol et.",
+   "son_kontrol": "2026-12-27",
+   "icerik": ""
+  },
+  {
+   "id": "sut-izni",
+   "konu": "Süt izninin saatini kim seçer?",
+   "dayanak": "657 sayılı Kanun madde 104/D",
+   "ozet": "Analık izninin bitiminden itibaren ilk 6 ay günde 3 saat, ikinci 6 ay günde 1,5 saat; saat seçimi annenin.",
+   "kapsam": "Kadın memur (işçide günde 1,5 saat)",
+   "kanca": "Süt izninin saatini sorumlu mu seçer, sen mi?",
+   "yururluk": "2011-02-25",
+   "kaynaklar": [
+    "https://pdb.metu.edu.tr/tr/dogum-izni",
+    "https://www.delilavukatlik.com/post/sut-izni-nedir-ne-kadar",
+    "https://www.kurupara.com/memur-dogum-izni-2027/"
+   ],
+   "puan": 80,
+   "durum": "hazir",
+   "uyari": "Başlangıç tarihi \"doğumdan\" değil \"analık izninin bitiminden\". Yürürlük tarihini yeniden doğrula.",
+   "son_kontrol": "2026-12-27",
+   "icerik": ""
+  },
+  {
+   "id": "refakat",
+   "konu": "Refakat izni",
+   "dayanak": "657 sayılı Kanun madde 105",
+   "ozet": "Sağlık kurulu raporuyla 3 aya kadar, gerekirse bir katına kadar uzar; aylık ve özlük hakları korunur.",
+   "kapsam": "Memur",
+   "kanca": "Annen hastalanınca kaç ay izin alabilirsin?",
+   "yururluk": "",
+   "kaynaklar": [
+    "https://kvys.kastamonu.edu.tr/Home/Indir/446",
+    "https://minarlaw.com/dmk-madde-105-hastalik-ve-refakat-izni/",
+    "https://ursaavukatlik.com/refakatci-izni-ve-raporu/"
+   ],
+   "puan": 74,
+   "durum": "hazir",
+   "uyari": "",
+   "son_kontrol": "2026-12-27",
+   "icerik": ""
+  },
+  {
+   "id": "nobet-ertesi",
+   "konu": "Gece nöbetinin ertesi günü",
+   "dayanak": "Yataklı Tedavi Kurumları İşletme Yönetmeliği madde 41/e",
+   "ozet": "Gece nöbeti tutanlara ertesi günü görev verilmez.",
+   "kapsam": "Yönetmelik kapsamındaki yataklı tedavi kurumları",
+   "kanca": "Gece nöbetinden çıktın. Bugün göreve yazılabilir misin?",
+   "yururluk": "",
+   "kaynaklar": [
+    "https://www.mevzuat.gov.tr/mevzuatmetin/3.5.85319.pdf",
+    "https://www.lexpera.com.tr/mevzuat/yonetmelikler/yatakli-tedavi-kurumlari-isletme-yonetmeliginin-yururluge-konulmasi-hakkinda-yonetmelik-8-5319",
+    "https://www.thder.org.tr/nobet-icap-nobeti"
+   ],
+   "puan": 90,
+   "durum": "hazir",
+   "uyari": "Uygulamada istisnalar tartışmalı; maddenin tamamını oku, kesin hüküm verme.",
+   "son_kontrol": "2026-12-27",
+   "icerik": ""
+  },
+  {
+   "id": "cekilme",
+   "konu": "Şiddete uğrayan sağlık çalışanının hizmetten çekilme talebi",
+   "dayanak": "Çalışan Güvenliğinin Sağlanması Genelgesi 2012/23, bölüm 6",
+   "ozet": "Acil verilmesi gereken hizmetler hariç, talep yöneticiye sözlü ya da yazılı bildirilir.",
+   "kapsam": "Sağlık çalışanları",
+   "kanca": "Beyaz kod verdin. Sonra ne olur?",
+   "yururluk": "2012-05-14",
+   "kaynaklar": [
+    "https://corludh.saglik.gov.tr/TR-304094/calisan-haklari.html",
+    "https://seyhandh.saglik.gov.tr/TR-305910/calisan-haklari-ve-guvenligi-birimi.html",
+    "https://psikiyatri.org.tr/uploadFiles/84202618415-Siddetdurumundahaklaralgoritma2026.pdf"
+   ],
+   "puan": 78,
+   "durum": "hazir",
+   "uyari": "Hassas konu: şiddet görüntüsü, korku dili ve hedef gösterme yok. \"Hak\" değil \"talep\"; yönetici değerlendirir.",
+   "son_kontrol": "2026-12-27",
+   "icerik": ""
+  },
+  {
+   "id": "1-ocak-artirim",
+   "konu": "1 Ocak nöbeti %25 artırımlı mı?",
+   "dayanak": "8. Dönem Toplu Sözleşme, sağlık kolu",
+   "ozet": "Kaynaklar çelişiyor: ikisi 1 Ocak hariç, biri dahil diyor.",
+   "kapsam": "Kamu sağlık personeli",
+   "kanca": "Yılbaşı nöbeti bayram sayılır mı?",
+   "yururluk": "2026-01-01",
+   "kaynaklar": [
+    "https://www.hepsen.org.tr/duyurular/2026-ocak-haziran-saglik-calisanlari-nobet-fazla-mesai-ucretleri-2038",
+    "https://www.urfabaraj.com/1-ocakta-ek-ders-nobet-ve-mesai-ucreti-odenir-mi-iste-odeme-sartlari/79014",
+    "https://www.cansagliksen.org.tr/tanitim/nobet-hesaplama"
+   ],
+   "puan": 85,
+   "durum": "beklet",
+   "uyari": "Resmî görüş bulunmadan PAYLAŞILMAZ.",
+   "son_kontrol": "2026-12-27",
+   "icerik": ""
+  }
+ ]
+}

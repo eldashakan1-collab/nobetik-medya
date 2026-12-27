@@ -132,3 +132,17 @@ Her yeni içeriğe başlamadan önce saati `TZ=Europe/Istanbul date` ile kontrol
 - Öğrenme (saatlik görev, A.6; pencere dışında da): yeni bilgiler en fazla 20 kısa nota çevrilir, `haftaKontrol` "bekliyor" olur. `silinen`deki not bir daha yazılmaz.
 - Hafta kontrolü (B bölümü, çalışma saatinde): önümüzdeki 7 günün sıradaki içerikleri yeni bilgilerle karşılaştırılır, yalnızca gerekliyse güncellenir (`gecmis`e "bilgiyle güncellendi").
 - Üretimde kullanımı: OGRENILENLER kural 25.
+
+## Mevzuat Molası (27 Aralık 2026, kullanıcı kararı; seri kimliği `mevzuat-molasi`)
+Kullanıcı: "merak uyandıran, birbirine göndermeye teşvik eden, etkileşim alacak mevzuatları araştır… güvenilir ve güncel olan farklı 3 kaynaktan teyit et, bir havuz oluştur… bu döngü 1 aylık içerik hazırlansa bile haftalık hazırlansın çünkü güncel olması önemli."
+- **Haftada 1 karusel, Pazartesi 10:00.** Seri belgesindeki `taze: 2`: plan.js bu serinin yerini ancak yayından 2 gün önce `bos` listesine koyar (Cumartesi ve Pazar pencereleri). Erken üretme; 1 aylık istek de bunu değiştirmez.
+- **Havuz**: `veri/mevzuat-havuzu.json`. `durum`: "hazir" (3 kaynak uyuşuyor) | "beklet" (çelişki ya da eksik kaynak; paylaşılmaz) | "paylasildi" (`icerik` = içerik kimliği) | "eski" (değişmiş).
+- **Her üretimde sırayla:**
+  1. Araştır: son 30 günün Resmî Gazete, Anayasa Mahkemesi, Danıştay, Sağlık Bakanlığı ve 657 sayılı Kanun değişikliklerinden hemşireyi ilgilendirenler. Uygun olanı havuza ekle; havuzda en az 6 "hazir" konu kalsın.
+  2. Seç: "hazir" konulardan en güncel ve puanı en yüksek olan. Puan (100): gönderilme isteği 25, güncellik 20, hemşireye yakınlık 20, merak ve kanca 15, kanıt 10, boşluk 10. Son 60 gündeki değişiklik öne geçer. Arka arkaya aynı alt konu (ücret, izin, gece nöbeti…) seçilmez.
+  3. Yeniden doğrula: seçilen konuyu O GÜN birbirinden bağımsız 3 kaynaktan yeniden aç. En az biri resmî kaynak ya da kararın/maddenin tam metni olmalı; aynı haberi kopyalayan siteler tek kaynak sayılır. "İptal", "değişik" ve "yürürlük" ayrıca aranır. Uyuşmazlık varsa "beklet" yap, sıradakine geç; hiçbiri doğrulanamazsa o hafta PAYLAŞMA ve raporda söyle.
+  4. Üret: 5–6 kare. 1: cevabı söylemeyen soru ya da somut an. Sonra eski/yeni ya da madde, kimleri kapsar, sık karıştırılan. Son kare: "… arkadaşına gönder", yorum sorusu, kaynak satırı (kanun, madde, Resmî Gazete tarihi), "Son kontrol: <tarih>" ve "Genel bilgilendirmedir, hukuki danışmanlık değildir." Aynı uyarı açıklamada da geçer. Her hafta kapak düzeni ve zemin değişir.
+  5. Havuzu güncelle (durum, icerik, son_kontrol), raporda 3 kaynağın adını yaz.
+- **Dil**: kesin vaat yok ("ücret alırsın" değil "ücrete girebilir"). Kimleri kapsadığı yazılır (memur, sözleşmeli, özel hastane). Dava yönlendirmesi, kurum ya da yönetici hedef gösterme, sendika tarafı ve siyaset yok.
+- mevzuat.gov.tr ve resmigazete.gov.tr sayfaları çoğu zaman açılmıyor; Anayasa Mahkemesi kararları için normkararlarbilgibankasi.anayasa.gov.tr PDF'leri, kanun maddeleri için arama sonucundaki mevzuat.gov.tr PDF'i, üniversite ve hastane sayfaları (edu.tr, gov.tr) kullanılır.
+- Örnek: tasarim/onay/2026-12-28-mevzuat-6saat.html

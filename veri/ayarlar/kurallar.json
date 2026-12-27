@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T15:22:00Z",
+ "guncelleme": "2026-12-27T18:00:00Z",
  "liste": [
   {
    "baslik": "1. \"Gündüz/gece dengesi\" diye bir özellik YOK",
@@ -134,6 +134,11 @@
   {
    "baslik": "27. Konuşurken ağız, söylenen harfe göre hareket eder",
    "metin": "Karakterin ağzı ses yüksekliğine göre açılıp kapanmaz; her harfe göre şekil alır. M, B, P’de dudaklar kapanır, O, Ö, U, Ü’de yuvarlanır, A ve E’de çene iner, F ve V’de alt dudak dişe değer. Harfler birbirine akar, susunca yüz kendi ifadesine döner. Yeni her Reels’te konuşma sahneleri yayından önce kare kare kontrol edilir.",
+   "tarih": "27 Aralık 2026"
+  },
+  {
+   "baslik": "28. Mevzuat paylaşımı 3 kaynaktan doğrulanır ve taze hazırlanır",
+   "metin": "Mevzuat Molası içerikleri yayından en fazla 2 gün önce hazırlanır ve o gün birbirinden bağımsız 3 güvenilir kaynaktan yeniden doğrulanır. Kaynaklar çelişirse paylaşılmaz. Karede kanun, madde, kimleri kapsadığı, son kontrol tarihi ve “hukuki danışmanlık değildir” notu bulunur.",
    "tarih": "27 Aralık 2026"
   }
  ]
