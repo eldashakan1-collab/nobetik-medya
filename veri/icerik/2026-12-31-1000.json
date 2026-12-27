@@ -1,0 +1,49 @@
+{
+ "tarih": "2026-12-31",
+ "saat": "10:00",
+ "tur": "POST",
+ "baslik": "Hasta kolunu sarkıttı. Tansiyon kaç oynar?",
+ "aciklama": "Hasta kolunu sarkıttı. Tansiyon kaç oynar? 🩺 A) Hiç B) 1 mmHg C) 6,5 mmHg\n\nCevap C. 133 yetişkinle yapılan çalışmada büyük tansiyon, masada destekli kola göre yanda sarkan kolda ortalama 6,5, kucaktaki kolda 3,9 mmHg yüksek çıktı.\n\nSonucu yükselten 4 şey daha ve ölçmeden önceki 5 hızlı bakış karelerde. Vizitte lazım olur, kaydet. 📌\n\nBunu tansiyon ölçerken hastayla sohbete dalan arkadaşına gönder. 😄\nSen hangisini seçtin? Harfini yoruma yaz. 👇\n\nCep Notu 📝\n\nKaynak: Liu ve ark., JAMA Intern Med 2024; AHA/ACC Hipertansiyon Kılavuzu 2025; New York Şehri Sağlık Dairesi 2025; TİHUD. Son kontrol: 27 Aralık 2026. Genel bilgidir; kurumunun protokolü ve hekim istemi esastır.\n\n#hemşire #hemşirelik #tansiyon #hemşirelikbilgisi #nöbetik",
+ "medya": [
+  {
+   "id": "0d70de84533671f75b2092875d150a48",
+   "tip": "image",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-31-cepnotu-tansiyon-1-s.png",
+   "alt": "Kapak: Hasta kolunu sarkıttı. Tansiyon kaç oynar?"
+  },
+  {
+   "id": "251bbac1868d2a22e99ce06854f896c8",
+   "tip": "image",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-31-cepnotu-tansiyon-2-s.png",
+   "alt": "Cevap C: kucakta 3,9, yanda sarkık kolda 6,5 mmHg yüksek"
+  },
+  {
+   "id": "7da01ab206fe0d2bafb7473f19d2dd68",
+   "tip": "image",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-31-cepnotu-tansiyon-3-s.png",
+   "alt": "Sonucu yükselten 4 şey daha"
+  },
+  {
+   "id": "294d768b4b3b76770a75dc43a3fb3cdc",
+   "tip": "image",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-31-cepnotu-tansiyon-4-s.png",
+   "alt": "Ölçmeden önce 5 hızlı bakış"
+  },
+  {
+   "id": "30e95ce9f03619832da7859e4c18699e",
+   "tip": "image",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-31-cepnotu-tansiyon-5-s.png",
+   "alt": "Arkadaşına gönder, kaynaklar ve son kontrol tarihi"
+  }
+ ],
+ "durum": "bekliyor",
+ "not": "",
+ "seri": "cep-notu",
+ "gecmis": [],
+ "metricool": [
+  {
+   "uuid": "612435073916095274"
+  }
+ ],
+ "guncelleme": "2026-12-27T17:44:53Z"
+}
