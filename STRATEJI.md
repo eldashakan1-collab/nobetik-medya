@@ -22,6 +22,9 @@ ONAY ADIMI YOK (kullanıcı kararı, 24 Aralık 2026): hazır içerik doğrudan 
 ## Mevzuat Molası (karusel, haftada 1, Pazartesi 10:00)
 Nöbet, izin ve ücret mevzuatından tek konu; merak uyandıran soru, sade cevap, arkadaşına gönder. Kurallar OTOMASYON.md "Mevzuat Molası", konular veri/mevzuat-havuzu.json.
 
+## Cep Notu (karusel, haftada 1, Perşembe 10:00)
+Serviste işe yarayan tek mesleki bilgi; tahmin sorusuyla başlar, kontrol listesiyle biter. Kurallar OTOMASYON.md "Cep Notu", konular veri/bilgi-havuzu.json.
+
 ## Doğrulanmış ürün iddiaları (yalnızca bunlar)
 Ücretsiz · kayıtlı bilgilerle liste ~30 saniyede (kayıtlı kullanıcılar) · en az 50 liste dener, 40'tan fazla kurala göre puanlar, en iyi 3 listeyi sunar · Otomatik Planlayıcı ve Kontrollü Çizelge · mesai adaleti (gündüz/gece ayrımı YOK, bkz. OGRENILENLER.md) · eş durumu (uyum %90 altına düşerse uyarı) · dijital kura · nöbet çıkışı · izin/rapor/boş gün istekleri · istek toplama (telefondan, hatırlatma) · nöbet değişimi ve boşa çıkar · liste revize · analiz (1/3/6/12 ay) · yayınla + çalışan paneli, Excel/WhatsApp · bir hemşirenin kurduğu hikâye ("Nöbet listesi sadece bir plan değildir. Bir servisin huzurudur."). Başka rakam, özellik, yorum, hastane adı uydurulmaz.
 

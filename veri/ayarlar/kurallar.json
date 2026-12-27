@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T18:00:00Z",
+ "guncelleme": "2026-12-27T18:01:00Z",
  "liste": [
   {
    "baslik": "1. \"Gündüz/gece dengesi\" diye bir özellik YOK",
@@ -139,6 +139,11 @@
   {
    "baslik": "28. Mevzuat paylaşımı 3 kaynaktan doğrulanır ve taze hazırlanır",
    "metin": "Mevzuat Molası içerikleri yayından en fazla 2 gün önce hazırlanır ve o gün birbirinden bağımsız 3 güvenilir kaynaktan yeniden doğrulanır. Kaynaklar çelişirse paylaşılmaz. Karede kanun, madde, kimleri kapsadığı, son kontrol tarihi ve “hukuki danışmanlık değildir” notu bulunur.",
+   "tarih": "27 Aralık 2026"
+  },
+  {
+   "baslik": "29. Mesleki bilgi içeriği kılavuza dayanır, tedavi önermez",
+   "metin": "Cep Notu içerikleri 3 bağımsız kaynaktan doğrulanır; en az ikisi kılavuz, resmî sağlık kurumu, uzmanlık derneği ya da hakemli yayındır. İlaç dozu ve tedavi önerisi verilmez, kaynaklar farklı rakam veriyorsa rakam yazılmaz. “Kurumunun protokolü ve hekim istemi esastır” notu bulunur.",
    "tarih": "27 Aralık 2026"
   }
  ]

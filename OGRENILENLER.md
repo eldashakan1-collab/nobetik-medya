@@ -163,3 +163,8 @@ Nasıl çalışır:
 - Tarih: 27 Aralık 2026 · İçerik: Mevzuat Molası serisi · Kullanıcının kararı: "gerçek, güvenilir ve güncel olan farklı 3 kaynaktan teyit et, bir havuz oluştur… haftalık hazırlansın çünkü güncel olması önemli"
 - Kural: Her mevzuat içeriği yayından en fazla 2 gün önce hazırlanır ve o gün birbirinden bağımsız 3 kaynaktan yeniden doğrulanır; en az biri resmî kaynak ya da tam metin olur. Kaynaklar çelişirse paylaşılmaz. Karede kanun, madde, kimleri kapsadığı, son kontrol tarihi ve "hukuki danışmanlık değildir" notu bulunur.
 - Uygulama: OTOMASYON.md "Mevzuat Molası", havuz veri/mevzuat-havuzu.json.
+
+### 29. Mesleki bilgi içeriği kılavuza dayanır, tedavi önermez
+- Tarih: 27 Aralık 2026 · İçerik: Cep Notu serisi · Kullanıcının kararı: "Bu mantıkta bir tane de hemşirelikle ilgili bilgi içeren içerik içeren sistem kur"
+- Kural: Her bilgi 3 bağımsız kaynaktan doğrulanır; en az ikisi kılavuz, resmî sağlık kurumu, uzmanlık derneği ya da hakemli yayındır. Doz ve tedavi önerisi verilmez; kaynaklar farklı rakam veriyorsa rakam yazılmaz. "Kurumunun protokolü ve hekim istemi esastır" notu bulunur.
+- Uygulama: OTOMASYON.md "Cep Notu", havuz veri/bilgi-havuzu.json.

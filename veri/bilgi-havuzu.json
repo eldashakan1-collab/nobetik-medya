@@ -1,0 +1,148 @@
+{
+ "guncelleme": "2026-12-27",
+ "liste": [
+  {
+   "id": "tansiyon-kol",
+   "konu": "Tansiyon ölçümünde kol duruşu",
+   "ozet": "Desteksiz sarkan kol sistolik değeri ortalama 6,5, kucaktaki kol 3,9 mmHg yüksek gösterir.",
+   "kanca": "Hasta kolunu sarkıttı. Tansiyon kaç oynar?",
+   "kaynaklar": [
+    "https://pubmed.ncbi.nlm.nih.gov/39373998/",
+    "https://www.aafp.org/afp/2026/1000/practice-guidelines-hypertension-aha-acc",
+    "https://www.nyc.gov/assets/doh/downloads/pdf/han/advisory/2025/han-advisory-27-hypertension.pdf",
+    "https://www.tihud.org.tr/sayfa/27/yuksek-tansiyon-hipertansiyon"
+   ],
+   "puan": 91,
+   "durum": "paylasildi",
+   "uyari": "Konuşma, bacak, mesane için rakamlar kaynaklara göre değişiyor; rakam verme.",
+   "son_kontrol": "2026-12-27",
+   "icerik": "2026-12-31-1000"
+  },
+  {
+   "id": "eldiven",
+   "konu": "Eldiven el hijyeninin yerine geçmez",
+   "ozet": "Eldiven el hijyeni zamanlarını değiştirmez; çıkarınca da el hijyeni gerekir.",
+   "kanca": "Eldiven taktın. El hijyeni atlanır mı?",
+   "kaynaklar": [
+    "https://www.who.int/news/item/05-05-2025-gloves-do-not-replace-hand-hygiene---reminder-from-who",
+    "https://www.who.int/campaigns/world-hand-hygiene-day/2025/frequently-asked-questions",
+    "https://www.cdc.gov/clean-hands/hcp/clinical-safety/index.html"
+   ],
+   "puan": 84,
+   "durum": "hazir",
+   "uyari": "İki kaynak aynı kurum (DSÖ); üretimde Türkçe bir kılavuz da ekle.",
+   "son_kontrol": "2026-12-27",
+   "icerik": ""
+  },
+  {
+   "id": "sekerleme",
+   "konu": "Gece nöbetinde kısa uyku",
+   "ozet": "Planlı kısa uyku (yaklaşık 15–30 dakika) nöbette uyanıklığı artırabilir; sonrasında toparlanma süresi bırakılır.",
+   "kanca": "Gece nöbetinde 20 dakika uyku işe yarar mı?",
+   "kaynaklar": [
+    "https://www.cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod5/11.html",
+    "https://cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod7/07.html",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4889223/table/T1"
+   ],
+   "puan": 90,
+   "durum": "hazir",
+   "uyari": "Kurum izin vermeyebilir; bunu yaz. Uyuyan hemşire esprisi yapma.",
+   "son_kontrol": "2026-12-27",
+   "icerik": ""
+  },
+  {
+   "id": "asi-aspirasyon",
+   "konu": "Kas içi aşıda pistonu geri çekmek",
+   "ozet": "Aşı uygulamasında aspirasyon gerekli görülmüyor; daha ağrılı olabilir.",
+   "kanca": "Aşıda pistonu geri çekiyor musun?",
+   "kaynaklar": [
+    "https://stacks.cdc.gov/view/cdc/142947/cdc_142947_DS1.pdf",
+    "https://www.cdc.gov/vaccines/hcp/admin/downloads/IM-Injection-3-6-years.pdf",
+    "https://www.immunize.org/ask-experts/do-you-need-to-aspirate-before-giving-a-vaccination"
+   ],
+   "puan": 88,
+   "durum": "hazir",
+   "uyari": "YALNIZCA aşı için; diğer kas içi ilaçlara genelleme. Sağlık Bakanlığı aşı rehberiyle karşılaştır.",
+   "son_kontrol": "2026-12-27",
+   "icerik": ""
+  },
+  {
+   "id": "igne-kapagi",
+   "konu": "Kullanılmış iğnenin kapağını kapatmak",
+   "ozet": "Kapak kapatılmaz; zorunluysa tek el yöntemi.",
+   "kanca": "Kullandığın iğnenin kapağını kapatıyor musun?",
+   "kaynaklar": [
+    "https://archive.cdc.gov/www_cdc_gov/niosh/newsroom/feature/needlestick_disposal.html",
+    "https://obis.osha.gov/SLTC/etools/hospital/hazards/sharps/sharps.html",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2465782/table/t1-cvj49pg780"
+   ],
+   "puan": 83,
+   "durum": "hazir",
+   "uyari": "",
+   "son_kontrol": "2026-12-27",
+   "icerik": ""
+  },
+  {
+   "id": "insulin-rotasyon",
+   "konu": "İnsülin enjeksiyon yeri değiştirme",
+   "ozet": "Yer değiştirmemek ve iğneyi tekrar kullanmak lipohipertrofiyle ilişkilidir; bu bölgeye yapılan insülinin emilimi bozulur.",
+   "kanca": "Aynı yere insülin yapılınca ne olur?",
+   "kaynaklar": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6640874",
+    "https://link.springer.com/10.1007/s13300-018-0463-8",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6029656"
+   ],
+   "puan": 79,
+   "durum": "hazir",
+   "uyari": "Doz ya da tedavi önerisi verme.",
+   "son_kontrol": "2026-12-27",
+   "icerik": ""
+  },
+  {
+   "id": "devir-kalip",
+   "konu": "Devirde kalıp kullanmak (SBAR, I-PASS)",
+   "ozet": "Yapılandırılmış devir hasta güvenliğini muhtemelen artırır; I-PASS için kanıt daha güçlü.",
+   "kanca": "Devirde ilk cümlen ne?",
+   "kaynaklar": [
+    "https://www.ncbi.nlm.nih.gov/books/NBK613742/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12232517/",
+    "https://psnet.ahrq.gov/primer/handoffs"
+   ],
+   "puan": 86,
+   "durum": "hazir",
+   "uyari": "",
+   "son_kontrol": "2026-12-27",
+   "icerik": ""
+  },
+  {
+   "id": "hub-ovma",
+   "konu": "İğnesiz konektörü kaç saniye ovmalı?",
+   "ozet": "En iyi süre için kaynaklar uyuşmuyor (5–60 sn).",
+   "kanca": "Konektörü kaç saniye ovuyorsun?",
+   "kaynaklar": [
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4446481/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9929708"
+   ],
+   "puan": 80,
+   "durum": "beklet",
+   "uyari": "Tek süre verilemiyor; net kılavuz bulunmadan paylaşma.",
+   "son_kontrol": "2026-12-27",
+   "icerik": ""
+  },
+  {
+   "id": "c-difficile",
+   "konu": "C. difficile’de alkol mü, sabun mu?",
+   "ozet": "CDC sayfalarında öneri duruma göre değişiyor.",
+   "kanca": "C. difficile’de el antiseptiği yeter mi?",
+   "kaynaklar": [
+    "https://www.cdc.gov/handhygiene/providers/",
+    "https://www.cdc.gov/clean-hands/hcp/clinical-safety/index.html"
+   ],
+   "puan": 78,
+   "durum": "beklet",
+   "uyari": "Kaynaklar çelişiyor; ulusal kılavuz bulunmadan paylaşma.",
+   "son_kontrol": "2026-12-27",
+   "icerik": ""
+  }
+ ]
+}

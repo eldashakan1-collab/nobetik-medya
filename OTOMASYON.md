@@ -146,3 +146,12 @@ Kullanıcı: "merak uyandıran, birbirine göndermeye teşvik eden, etkileşim a
 - **Dil**: kesin vaat yok ("ücret alırsın" değil "ücrete girebilir"). Kimleri kapsadığı yazılır (memur, sözleşmeli, özel hastane). Dava yönlendirmesi, kurum ya da yönetici hedef gösterme, sendika tarafı ve siyaset yok.
 - mevzuat.gov.tr ve resmigazete.gov.tr sayfaları çoğu zaman açılmıyor; Anayasa Mahkemesi kararları için normkararlarbilgibankasi.anayasa.gov.tr PDF'leri, kanun maddeleri için arama sonucundaki mevzuat.gov.tr PDF'i, üniversite ve hastane sayfaları (edu.tr, gov.tr) kullanılır.
 - Örnek: tasarim/onay/2026-12-28-mevzuat-6saat.html
+
+## Cep Notu (27 Aralık 2026, kullanıcı kararı; seri kimliği `cep-notu`)
+Kullanıcı: "Bu mantıkta bir tane de hemşirelikle ilgili bilgi içeren içerik içeren sistem kur". Mevzuat Molası'nın düzeni aynen geçerlidir (haftalık, havuz, 3 kaynak, puanla seçim, gönderme çağrısı); farkları:
+- **Haftada 1 karusel, Perşembe 10:00.** `taze: 4` (Pazar ve Pazartesi pencerelerinde üretilir). 1 aylık istek erken ürettirmez.
+- **Havuz**: `veri/bilgi-havuzu.json`; en az 6 "hazir" konu kalsın. Her hafta güncel kılavuz, araştırma ve özel sağlık günlerinden yeni konu eklenir.
+- **Kaynak**: birbirinden bağımsız 3 kaynak; en az ikisi kılavuz, resmî sağlık kurumu (Sağlık Bakanlığı, DSÖ, CDC…), uzmanlık derneği ya da hakemli yayın. Blog, forum ve ürün satan site kaynak sayılmaz. Uluslararası öneri Türkiye uygulamasıyla karşılaştırılır; fark varsa karede yazılır. Kaynaklar farklı rakam veriyorsa rakam verilmez.
+- **Yasak**: ilaç dozu, tedavi ya da teşhis önerisi, "bunu mutlaka yap" dili, hasta görüntüsü, meslektaşı hatalı gösterme. Son karede ve açıklamada: "Genel bilgidir; kurumunun protokolü ve hekim istemi esastır."
+- **Biçim**: 1. kare tahmin sorusu (A/B/C ya da doğru mu yanlış mı), 2. cevap, sonra kaydedilecek kısa kontrol listesi, son kare gönder + "harfini yaz" + kaynak + son kontrol tarihi. Biçim haftadan haftaya değişir.
+- Örnek: tasarim/onay/2026-12-31-cepnotu-tansiyon.html
