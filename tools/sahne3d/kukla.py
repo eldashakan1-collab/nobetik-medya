@@ -2,16 +2,21 @@
 import cv2,numpy as np,math,sys,os
 _b=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,next(p for p in(_b+'/../canlandir','/home/claude/nobetik-medya/tools/canlandir') if os.path.isdir(p)))
 from motor import *
+import agiz as _ag
 AGIZ={ # x, dudak cizgisi (alt dudagin ust kenari), (cene x,y), azami acilma
- 'ela-ana':([614,645,670,700,740,780,810,830,850],[950,956,955,948,938,924,916,905,887],(745,1097),60),
+ 'ela-ana':([614,645,670,700,735,750,768,784,800,830,850],[950,956,955,949,943,942,940,934,921,905,887],(745,1097),60),
  'burak-ana':([476,500,530,560,590,620,650,670,688],[884,893,895,898,903,908,913,919,915],(610,1095),56),
- 'zeynep-ana':([682,700,730,760,790,820,850,875,890,900],[752,760,765,764,760,755,742,722,705,690],(800,893),46),
+ 'zeynep-ana':([682,700,730,760,790,820,850,875,890,900],[752,760,765,764,760,755,742,722,705,690],(800,893),53),
  'mert-ana':([477,500,530,560,590,620,650,670,685,698],[712,729,736,742,748,755,765,776,780,778],(640,938),54),
  'zeynep-ifade2':([340,352,365,380,400,412,424,432],[402,401,398,394,392,389,388,386],(385,474),22),
  'mert-ifade2':([163,175,190,205,220,235,248,260],[411,419,421,425,431,438,444,445],(200,512),24),
  'ela-ifade1':([108,125,145,165,180,193],[684,690,693,694,694,691],(150,767),17),
  'burak-ifade1':([248,265,290,315,340,350,357],[698,705,713,719,726,727,723],(300,812),21),
 }
+UST={ # ust dudagin alt kenari (AGIZ ile ayni x noktalari); yazilmayan gorselde dudaklar kapalidir
+ 'ela-ana':[948,954,953,947,938,934,929,923,918,905,887],'burak-ana':[882,890,891,892,897,903,906,914,912],'zeynep-ana':[751,752,755,748,739,730,720,707,699,690],'mert-ana':[711,726,735,741,744,753,760,769,776,776],
+ 'zeynep-ifade2':[402,398,390,384,381,382,387,386],'mert-ifade2':[411,412,411,414,420,429,439,444],'burak-ifade1':[697,702,709,715,723,725,722]}
+YAN={'zeynep-ana':(1.,.42)}        # dudak kosesinin buzulme payi (sol, sag); yanaga sac degen gorselde elle verilir
 BAS={ # bas elipsi (cx,cy,rx,ry), burun (x,y)
  'ela-ana':(605,614,417,504,715,820),'burak-ana':(487,570,430,504,632,790),'zeynep-ana':(667,504,386,440,807,627),'mert-ana':(496,482,430,474,605,650),
  'zeynep-ifade2':(318,275,250,263,394,334),'mert-ifade2':(301,263,227,258,241,358),'ela-ifade1':(321,498,241,283,154,633),'burak-ifade1':(279,515,236,288,339,645)}
@@ -43,7 +48,11 @@ TEPE={'zeynep-ana':(650,205),'ela-ana':(600,262),'mert-ana':(520,175),'burak-ana
 DISVAR={'zeynep-ana','zeynep-ifade2','mert-ifade2'}                                          # ust disleri zaten gorunen gorseller
 SACF={'zeynep':sac_zeynep,'ela':sac_ela,'burak':sac_erkek(540,620),'mert':sac_erkek(600,560)}
 def yorgun_agiz(n,k):            # yorulunca agiz kosesi duser
-    X,L,c,h=AGIZ[n+'-ana']; w=X[-1]-X[0]; return X,[l+_agizd(x,X,k) for x,l in zip(X,L)],c,h
+    X,L,c,h=AGIZ[n+'-ana']; w=X[-1]-X[0]; return X,[l+_kay(_agizd(x,X,k),w*.20) for x,l in zip(X,L)],c,h
+def _kay(d,s_):                   # yorgun() bukmesinde cizginin gercekte indigi yer: s=d*exp(-(s/s_)^2)
+    s=d*.7
+    for _ in range(40): s=.5*s+.5*d*float(np.exp(-(s/s_)**2))
+    return s
 def _agizd(x,X,k): p=np.clip((x-X[0])/(X[-1]-X[0]),0,1); q=4*(p-.5)**2; return k*(14.5*q-5.5*(1-q))
 def yorgun(n,k,tohum=4):          # kademeli yorgunluk 0-3: goz kapagi, goz alti, solgunluk, dagilan sac, dusen agiz
     def f(d):
@@ -64,7 +73,6 @@ def yorgun(n,k,tohum=4):          # kademeli yorgunluk 0-3: goz kapagi, goz alti
         return d
     return f
 class Kukla:
-    AGZ=(0,.22,.45,.7,1.)
     def __init__(s,ad,olc,kaz=(1,1,1),doy=1.,isikm=None,yuvarla=None,faz=0.,ek=(0,0,0),uzat=0,isle=None,agiz=None,yan=(0,0),dik=.45):
         """olc: ekrandaki en buyuk olcek (kaynak piksel -> ekran). Kaynak buna gore kucultulur."""
         s.ad=ad; n=ad.split('-')[0]; d=kesim(ad); d=d.copy(); d[...,3][d[...,3]<6]=0
@@ -75,12 +83,12 @@ class Kukla:
         s.hs=d.shape[0]; s.wo=d.shape[1]; s.ox=ox=int(yan[0])
         if max(yan)>0:                                   # yanda kesilmis omuzu/kolu yuvarlayarak tamamla
             def ek_(p,n):                                # p: kenar seridi, 0. sutun = kesik kenar. Kumas rengi temizlenir (stetoskop, kirisik tekrar etmez), ust kenarin isigi surer
-                H0,m=p.shape[:2]; f3=p[...,:3].astype(np.float32); dol=p[...,3]>200; med=np.median(f3[dol],0) if dol.any() else np.zeros(3,np.float32); kum=dol&(np.abs(f3-med).max(-1)<46); ust=int(np.argmax(p[:,2,3]>128)); ys=np.where(kum.sum(1)>3)[0]
+                H0,m=p.shape[:2]; f3=p[...,:3].astype(np.float32); dol=p[...,3]>200; med=np.median(f3[dol],0) if dol.any() else np.zeros(3,np.float32); kum=dol&(np.abs(f3-med).max(-1)<46); dl=np.median(p[:,1:5,3],1)>60; kn=np.flatnonzero(np.diff(np.r_[0,dl.astype(np.int8),0])); om_=[(b,a) for a,b in zip(kn[::2],kn[1::2]) if b-a>=40 and b>=.85*H0]; tepe=int(max(om_)[1]) if om_ else (H0-1 if len(kn) else 0); ust=tepe+int(np.argmax(p[tepe:,2,3]>128)); ys=np.where(kum.sum(1)>3)[0]
                 if len(ys)<8: ys=np.arange(H0); kol=f3[:,2]
                 else: v=np.array([np.median(f3[y][kum[y]],0) for y in ys]); kol=np.stack([np.interp(np.arange(H0),ys,v[:,c]) for c in range(3)],1)
                 kol=cv2.GaussianBlur(np.repeat(kol[:,None].astype(np.float32),3,1),(3,0),sigmaX=1,sigmaY=26)[:,1]
                 g=np.clip((np.arange(H0)-ust-10)/22,0,1)[:,None]; ks=np.median(f3[:,1:7],1); kol=ks*(1-g)+kol*g                   # ustteki isik seridi kaynaktan
-                j=np.arange(n,dtype=np.float32); f=dik*j+.9*n*(1-np.sqrt(np.clip(1-(j/n)**2,0,1)))*1.6+(j/n)**14*H0*.25; yy=np.arange(H0,dtype=np.float32)[:,None]; al=np.median(p[:,1:5,3],1)
+                j=np.arange(n,dtype=np.float32); f=dik*j+.9*n*(1-np.sqrt(np.clip(1-(j/n)**2,0,1)))*1.6+(j/n)**14*H0*.25; yy=np.arange(H0,dtype=np.float32)[:,None]; al=np.median(p[:,1:5,3],1); al[:tepe]=0                      # yalniz omuz uzar; kenara degen sac telleri uzamaz
                 e=np.repeat(np.dstack([kol[:,None],al[:,None,None]]).astype(np.uint8),n,1); o=cv2.remap(e,np.repeat(j[None],H0,0),(yy-f[None]).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=0); o[...,:3]=(o[...,:3]*(1-.50*(j/n)**1.9)[None,:,None]).astype(np.uint8)
                 G=min(m,44); w=((1-np.arange(G)/G)**1.4)[None,:,None]*g[:,None]*(p[:,:G,3:]>200); q=p[:,:G].copy(); q[...,:3]=(q[...,:3]*(1-w)+kol[:,None]*w).astype(np.uint8); return o,q                       # dikis izi kalmasin diye kaynakla kaynastir
             if yan[0]: L_,q=ek_(d[:,:60],yan[0]); d[:,:q.shape[1]]=q; L_=L_[:,::-1]
@@ -88,7 +96,6 @@ class Kukla:
             if yan[1]: R_,q=ek_(d[:,::-1][:,:60],yan[1]); d[:,d.shape[1]-q.shape[1]:]=q[:,::-1]
             else: R_=d[:,:0]
             d=np.hstack([L_,d,R_])
-        if ox and ad in AGIZ: _a=agiz or AGIZ[ad]; agiz=([x+ox for x in _a[0]],_a[1],(_a[2][0]+ox,_a[2][1]),_a[3])
         if uzat:                                         # govdeyi asagi uzat: kumas dikey akar, V yaka kapanir
             r0=cv2.GaussianBlur(d[-6:],(0,0),1.2)[2]; W0=d.shape[1]; c=r0.astype(np.int32); ten=(c[:,2]-c[:,0]>45)&(c[:,2]>120)&(c[:,3]>200); en=(0,0,0); i=0
             while i<W0:
@@ -109,26 +116,29 @@ class Kukla:
         if yuvarla:                                      # kesik omuz kenarini yumusat: (x0,x1,y0)
             for (x0,x1,y0) in yuvarla:
                 xs=np.arange(d.shape[1],dtype=np.float32); q=np.clip((xs-x0)/(x1-x0),0,1); lim=y0+(1-np.sqrt(np.clip(1-(1-q)**2,0,1)))*abs(x1-x0)*1.25; yy=np.arange(d.shape[0],dtype=np.float32)[:,None]; m=np.clip((yy-lim[None])/3+.5,0,1); d[...,3]=(d[...,3]*np.where((yy>y0-5)&(xs[None]<max(x0,x1))&(xs[None]>=min(x0,x1)-1e6 if x0<x1 else xs[None]>-1),m,1)).astype(np.uint8)
-        s.q=q=min(1.,olc*1.12); f=lambda v:premul(v if q>=.999 else cv2.resize(v,None,fx=q,fy=q,interpolation=cv2.INTER_AREA)); s.b=f(d); s.h0,s.w0=d.shape[:2]
-        s.goz=[None]*3; s.agz=[None]*len(s.AGZ)
+        s.q=q=min(1.,olc*1.12); f=lambda v:premul(v if q>=.999 else cv2.resize(v,None,fx=q,fy=q,interpolation=cv2.INTER_AREA)); s.b=f(d); s.h0,s.w0=d.shape[:2]; s.geo=None
+        if ad in AGIZ:                                   # agiz: her karede harfe gore cizilir (agiz.py)
+            _a=agiz or AGIZ[ad]; u_=UST.get(ad); u_=u_ and [u+(y-y0) for u,y,y0 in zip(u_,_a[1],AGIZ[ad][1])]; s.geo=_ag.geo(_a,u_,q,ox); s.ham=d if q>=.999 else cv2.resize(d,None,fx=q,fy=q,interpolation=cv2.INTER_AREA)
+            s.hamg={0:s.ham}
+            if ad in YAN: s.geo['yan']=list(YAN[ad])
+        s.goz=[None]*3
         def yama(v):
             v=f(v); e=np.abs(v.astype(np.int16)-s.b).max(-1)>1; ys=np.where(e.any(1))[0]; xs=np.where(e.any(0))[0]
             if len(ys)==0: return None
             y0,y1,x0,x1=ys[0],ys[-1]+1,xs[0],xs[-1]+1; return y0,y1,x0,x1,v[y0:y1,x0:x1].copy()
         if ad.endswith('ana'): 
-            for i,b in ((1,.5),(2,1.)): s.goz[i]=yama(kirp(d,[([x+ox for x in g_[0]],*g_[1:]) for g_ in GOZ[n]],b))
-        if ad in AGIZ:
-            for i,a in enumerate(s.AGZ):
-                if i: s.agz[i]=yama(konus(d,ad,a,agiz))
+            for i,b in ((1,.5),(2,1.)):
+                kd=kirp(d,[([x+ox for x in g_[0]],*g_[1:]) for g_ in GOZ[n]],b); s.goz[i]=yama(kd)
+                if s.geo: s.hamg[i]=kd if q>=.999 else cv2.resize(kd,None,fx=q,fy=q,interpolation=cv2.INTER_AREA)      # agiz yamasi goze tasar: goz kirparken kapakli hali kullanilir
         s.boy=BOYUN.get(ad,(s.wo/2,s.h0*.6)); s.boy=(s.boy[0]+ox,s.boy[1]); s.om=OMUZ.get(ad,s.boy[1]+90); s.bas=BAS.get(ad); s.bas=s.bas and (s.bas[0]+ox,*s.bas[1:4],s.bas[4]+ox,s.bas[5]); s.faz=faz; s.sac=(lambda f_:(lambda u,v,t:f_(u-ox,v,t)))(SACF[n]) if ad.endswith('ana') else None; s.kk=s.b.copy(); s.son=None
         s.olcu=(s.boy[1]/1000.)
     def kaynak(s,goz,agz):
-        k=(goz,agz)
-        if k==(0,0): return s.b
+        p=_ag.seviye(agz) if (agz and s.geo) else None; k=(goz,p and tuple(round(v,3) for v in p))
+        if k==(0,None): return s.b
         if k!=s.son:
             np.copyto(s.kk,s.b)
-            for p in (s.goz[goz],s.agz[agz]):
-                if p is not None: y0,y1,x0,x1,v=p; s.kk[y0:y1,x0:x1]=v
+            if s.goz[goz] is not None: y0,y1,x0,x1,v=s.goz[goz]; s.kk[y0:y1,x0:x1]=v
+            if p: y0,y1,x0,x1,v=_ag.ciz(s.hamg.get(goz,s.ham),s.geo,p); s.kk[y0:y1,x0:x1]=premul(v)
             s.son=k
         return s.kk
     def alan(s,u,v,t,yaw,pit,egim,nefes,sal,sac,bakis=0):  # hedefteki (u,v) icin kaynak kaymasi
@@ -185,15 +195,7 @@ def yay(x,s=1.9,f=2.6):            # sicrayarak oturma (0->1)
     if x<=0: return 0.
     if x>=1.6: return 1.
     return 1-math.exp(-s*2.6*x)*math.cos(f*math.pi*x)
-def agiz_izi(dosya,t0,sr=48000,fps=FPS,son=None):   # sesten agiz acikligi: kare -> seviye (0-4)
-    import wave
-    with wave.open(dosya) as f: x=np.frombuffer(f.readframes(f.getnframes()),np.int16).astype(np.float32)/32768
-    n=sr//fps; e=np.array([np.sqrt(np.mean(x[i:i+n]**2)+1e-9) for i in range(0,len(x),n)]); e=e/np.percentile(e,92); e=np.clip((e-.10)/.8,0,1)**.8; r=np.random.default_rng(int(t0*100)); o={}
-    for i,v in enumerate(e):
-        k=int(round(v*4)); 
-        if k>=2 and i%4==3: k-=2      # hece ritmi
-        o[int(round(t0*fps))+i]=max(0,min(4,k))
-    return o
+def agiz_izi(dosya,t0,sr=48000,fps=FPS,son=None): return _ag.iz(dosya,t0,fps)      # kare -> agiz.Deger (harf harf, kural 27)
 if __name__=='__main__':
     r=[]
     for ad in AGIZ:

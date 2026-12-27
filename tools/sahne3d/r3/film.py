@@ -18,7 +18,7 @@ for k,t0 in CUE:
     a,_=k.split('-',1)
     if a!='nergis': AGZ.setdefault(a,{}).update(agiz_izi(SES+k+'.wav',t0))
 _r=np.random.default_rng(8)
-for i in range(int(21.5*FPS),int(24.4*FPS)): AGZ['mert'][i]=int((0,2,3,1,4,2,0,3)[(i//3)%8])         # anlatici konusurken Mert anlatmaya devam eder
+AGZ['mert'].update({i:v for i,v in agiz_izi(SES+'mert-hikaye.wav',21.45).items() if 21.5*FPS<=i<24.4*FPS and i not in AGZ['mert']})         # anlatici konusurken Mert anlatmaya devam eder
 def agz(n,i): return AGZ.get(n,{}).get(i,0)
 GK=dict(kaz=(1.04,.95,.90),doy=.95); SK=dict(kaz=(.95,1.,1.03))
 KOSAN=Kukla('mert-ifade2',1.55,faz=.2,uzat=220,kaz=(1.03,.98,.95),yan=(150,0),dik=.24)

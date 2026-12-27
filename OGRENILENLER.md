@@ -152,3 +152,9 @@ Nasıl çalışır:
 - Kullanıcının notu: "Mutlu sonla bitmesin hep gelecek birisini bulamaya bilir"
 - Uygulama: 27 Aralık, Burak da gelemiyor; 06:24'te "Gelecek kimse yok. Bugün eksiğiz." (reels/sorumlunun-masasi-3-3d-r2.mp4, kaynak tools/sahne3d/r13).
 - Kural: Serviste yaşanan sorunlar (eleman yetersizliği, son dakika raporu, boş kalan nöbet) her içerikte sihirli biçimde çözülmez. Gerçekte çoğu zaman kimse bulunamaz; senaryolar bu gerçeği saklamaz. Sonlar dönüşümlü olur: bazen sıcak/mizahi, bazen gerçekçi ve buruk ("bugün eksiğiz"). Buruk sonda suçlama ya da kurum eleştirisi yapılmaz; dayanışma ve tanıdıklık duygusu verilir. Aynı hafta iki "her şey yoluna girdi" sonu kullanılmaz.
+
+### 27. Konuşurken ağız, söylenen harfe göre hareket eder
+- Tarih: 27 Aralık 2026 · İçerik: bütün 3D Reels'ler · Kullanıcının notu: "Konuşmalardaki ağız hareketleri çok gerçekçi durmuyor"
+- Kural: Konuşan karakterin ağzı ses yüksekliğine göre açılıp kapanmaz; söylenen her harfe göre şekil alır. M, B, P'de dudaklar kapanır; O, Ö, U, Ü'de yuvarlanır; A, E'de çene iner; I, İ'de yayılır; F, V'de alt dudak dişe değer; S, Ş, Z'de dişler yaklaşır. Harfler birbirine akar, vurguda ağız daha çok açılır, susunca yüzün kendi ifadesine döner. Yorgun yüzlerde de aynıdır.
+- Uygulama: `tools/sahne3d/agiz.py`, `ses/metin.json`, `ses/harf.py` (ücretsiz, kredi harcamaz); adımlar OKU.md "Sıra" 2 ve 6. 30 Aralık–24 Ocak arasındaki 10 konuşmalı Reels yeniden üretildi (`-a.mp4` dosyaları). 26 ve 27 Aralık videoları yayımlandığı için eski hâliyle kaldı.
+- Kontrol: Yeni replik metin.json'a yazılıp harf.py çalıştırılmadan film üretilmez; her konuşan karakterin en az bir repliği ardışık karelerle gözle kontrol edilir.
