@@ -183,6 +183,10 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
 .sayac{display:flex;gap:6px}.sayac span{white-space:nowrap}
 @media(max-width:420px){.sayac{gap:5px}.sayac span{font-size:clamp(11px,3.3vw,13px)!important;padding:5px clamp(6px,2.2vw,9px)!important}}
 .sayac span{font-size:14px;font-weight:700;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--mute) 16%,transparent)}
+.rolcu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px;padding:11px 13px;border:1px solid var(--line);border-radius:14px}
+@media(min-width:700px){.rolcu{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rolcu>div{display:grid;grid-template-columns:10px 1fr;column-gap:8px;align-items:baseline;font-size:13.5px;color:var(--mute);min-width:0}.rolcu b{display:block;font-size:18px;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
+.rolcu i{width:10px;height:10px;border-radius:50%;background:color-mix(in srgb,var(--mute) 40%,transparent)}.rolcu i.iyi{background:#16a34a}.rolcu i.kotu{background:#dc2626}.rolcu .kucuk{display:block;grid-column:1/-1;font-size:13px}
 .sayac .pay{background:color-mix(in srgb,var(--blue) 18%,transparent);color:light-dark(#1d4ed8,#b3c9ff)}
 .metin{white-space:pre-wrap;overflow-wrap:anywhere}
 .cnot{background:var(--card);border-radius:14px;padding:12px 14px;font-size:15px;display:grid;overflow-wrap:anywhere}.cnot b{font-size:14px;color:var(--mute);margin-bottom:2px}
@@ -734,12 +738,28 @@ function renderSeri(akis){
   ozetCiz();box.textContent="";
   if(!list.length){box.append(el("div","kucuk",AKIS[akis].bos));return}
   list.forEach(s=>box.append(acik[s._id]||seriKart(akis,s)))}
+// Reels serilerinin gerçek rakamları (Metricool): video başına ortalama; oranlar izlenmeye göre. Nokta: tüm Reels serilerinin ortalamasından iyi mi, kötü mü (geçme oranında düşük olan iyidir)
+const RKOD=u=>(String(u||"").match(/\/(?:p|reels?)\/([^/?]+)/)||[])[1]||"",RMET=t=>String(t||"").replace(/\s+/g," ").trim().slice(0,120);
+const yz=(v,b)=>"%"+v.toFixed(b).replace(".",",");
+const ROLCU=[["Gerçek izlenme","izl",1,v=>Math.round(v).toLocaleString("tr-TR")],["Ort. izlenme","sure",1,v=>v.toFixed(1).replace(".",",")+" sn"],["Geçme oranı","gec",-1,v=>yz(v,1)],["Paylaşım oranı","pay",1,v=>yz(v,2)],["Beğenme oranı","beg",1,v=>yz(v,2)],["Kaydetme oranı","kay",1,v=>yz(v,2)]];
+function reelsOlc(s){
+  const ic=seriIc(s).filter(x=>x.durum==="yayinlandi"),kod=new Set(ic.map(x=>RKOD(x.link)).filter(Boolean)),met=new Set(ic.map(x=>RMET(x.aciklama)).filter(Boolean));
+  const l=perf.ic.filter(p=>p.tur==="Reels"&&p.views>0&&(kod.has(RKOD(p.url))||met.has(RMET(p.metin))));if(!l.length)return null;
+  const V=l.reduce((a,p)=>a+p.views,0),top=k=>l.reduce((a,p)=>a+p[k],0)/V*100,ag=k=>{const d=l.filter(p=>p[k]!=null),w=d.reduce((a,p)=>a+p.views,0);return w?d.reduce((a,p)=>a+p[k]*p.views,0)/w:null};
+  return{n:l.length,izl:V/l.length,sure:ag("izl"),gec:ag("gec"),pay:top("share"),beg:top("likes"),kay:top("save")}}
+function reelsOlcu(s){
+  const k=el("div","rolcu"),o=perf&&reelsOlc(s),hep=perf?seriler.filter(x=>x.akis==="reels").map(reelsOlc).filter(Boolean):[];
+  ROLCU.forEach(([ad,a,yon,yaz])=>{const d=el("div"),n=el("i"),t=el("span"),v=o?o[a]:null,h=hep.map(x=>x[a]).filter(x=>x!=null),ort=h.length>1?h.reduce((x,y)=>x+y,0)/h.length:null;
+    t.append(document.createTextNode(ad),el("b","",v==null?"–":yaz(v)));
+    if(v!=null&&ort!=null&&yaz(v)!==yaz(ort)){const iyi=(v-ort)*yon>0;n.className=iyi?"iyi":"kotu";n.setAttribute("role","img");n.setAttribute("aria-label",iyi?"Ortalamadan iyi":"Ortalamadan kötü");d.title="Serilerin ortalaması: "+yaz(ort)}
+    d.append(n,t);k.append(d)});
+  k.append(el("span","kucuk",o?"Video başına · "+o.n+" Reels":perf?"Henüz izlenme verisi yok":perfHata||"Rakamlar okunuyor…"));return k}
 function seriKart(akis,s){
   const c=el("article","item"+(s.aktif===false?" pasif":"")),[dl,dc]=sDurum(s),ust=el("div","ust"),kl=dug("kalem",""),sil=dug("kalem cop",""),silMsg=el("div","silmsg");c.dataset.seri=s._id;
   kl.innerHTML=KALEM;kl.setAttribute("aria-label","Seriyi düzenle: "+(s.baslik||""));ust.append(el("h3","",s.baslik||"Adsız seri"),el("span","sdur "+dc,dl),kl,sil);silMsg.setAttribute("role","status");c.append(ust,silMsg);
   sil.innerHTML=COP;sil.setAttribute("aria-label","Seriyi sil: "+(s.baslik||""));
   const ic=seriIc(s),say=d=>ic.filter(it=>d.includes(it.durum)).length,pu=ic.filter(puanli).map(it=>it.begeni),sy=el("div","sayac");
-  sy.append(el("span","pay","Paylaşılan: "+say(["yayinlandi"])),el("span","","Sırada: "+say(["onaylandi","bekliyor","revize"])),el("span","","Beğeni: "+(pu.length?(pu.reduce((a,b)=>a+b,0)/pu.length).toFixed(1).replace(".0","").replace(".",",")+"/10":"–")));c.append(sy);
+  sy.append(el("span","pay","Paylaşılan: "+say(["yayinlandi"])),el("span","","Sırada: "+say(["onaylandi","bekliyor","revize"])),el("span","","Beğeni: "+(pu.length?(pu.reduce((a,b)=>a+b,0)/pu.length).toFixed(1).replace(".0","").replace(".",",")+"/10":"–")));c.append(sy);if(akis==="reels")c.append(reelsOlcu(s));
   c.append(el("div","kucuk","Kullanım: "+(akis==="reels"?"Reels":akis==="story"?"Story":"Gönderi · "+({gonderi:"tek görsel",karusel:"karusel"}[s.tur]||"tek görsel ve karusel"))));
   if(s.aciklama){const m=el("div","metin",s.aciklama);c.append(m);kisaYap(m)}
   c.append(el("div","kucuk",seriTarih(s)+(s.aktif!==false&&s.durum==="guncellendi"?" · Değişiklik sıradaki çalışmada işlenir":"")));
@@ -911,15 +931,15 @@ const utc14=s=>{const x=String(s||"");return x.length>=8?Date.UTC(+x.slice(0,4),
 function perfYukle(){if(perfIs)return perfIs;
   perfIs=(async()=>{const ic=$("pIc");ic.textContent="";ic.append(el("div","kucuk","Instagram verileri Metricool'dan okunuyor…"));
     if(!mcp){try{mcp=await use("mcp")}catch(e){}}
-    if(!mcp){perfHata="Veriler okunamadı: panel Claude uygulamasında, oturum açıkken açılmalı.";ic.textContent="";ic.append(el("div","kucuk",perfHata));render();return}
+    if(!mcp){perfHata="Veriler okunamadı: panel Claude uygulamasında, oturum açıkken açılmalı.";ic.textContent="";ic.append(el("div","kucuk",perfHata));render();renderSeri("reels");return}
     try{
       const [a,b]=await Promise.all([analitik(["IGEV01","IGEV05","IGEV06"]),analitik(["IGPO02","IGPO03","IGPO06","IGPO07","IGPO28","IGPO14","IGPO13","IGPO08","IGPO15","IGPO27","IGRE02","IGRE03","IGRE06","IGRE23","IGRE11","IGRE10","IGRE07","IGRE12","IGRE21","IGRE24","IGRE30"])]);
       const ev=bolum(a,"IGEV").map(r=>{const g=String(r.evdate||"");return{t:Date.parse(g.slice(0,4)+"-"+g.slice(4,6)+"-"+g.slice(6,8)+"T12:00:00+03:00"),tak:yaDa(r.IGEV01),views:yaDa(r.IGEV05),reach:yaDa(r.IGEV06)}}).filter(r=>r.t).sort((x,y)=>x.t-y.t);
       const ay=(p,o)=>({tur:o.tur,t:utc14(p[o.t]),metin:String(p[o.m]||""),url:p[o.u],views:num(p[o.v]),reach:num(p[o.r]),likes:num(p[o.l]),com:num(p[o.c]),save:num(p[o.s]),share:num(p[o.p]),izl:o.w?yaDa(p[o.w]):null,gec:o.z?yaDa(p[o.z]):null});
       const icr=[...bolum(b,"IGPO").map(p=>ay(p,{tur:/CAROUSEL/.test(p.IGPO07)?"Karusel":"Gönderi",t:"IGPO02",m:"IGPO03",u:"IGPO06",v:"IGPO28",r:"IGPO14",l:"IGPO13",c:"IGPO08",s:"IGPO15",p:"IGPO27"})),
         ...bolum(b,"IGRE").map(p=>ay(p,{tur:"Reels",t:"IGRE02",m:"IGRE03",u:"IGRE06",v:"IGRE23",r:"IGRE11",l:"IGRE10",c:"IGRE07",s:"IGRE12",p:"IGRE21",w:"IGRE24",z:"IGRE30"}))].filter(p=>p.t).sort((x,y)=>y.t-x.t);
-      perf={ev,ic:icr,t:new Date()};perfHata="";perfCiz();render();
-    }catch(e){perfHata="Veriler okunamadı: "+errText(e)+". Metricool'a okuma izni istenirse izin verip Performans'ta Yenile'ye bas.";ic.textContent="";ic.append(el("div","kucuk",perfHata));render()}
+      perf={ev,ic:icr,t:new Date()};perfHata="";perfCiz();render();renderSeri("reels");
+    }catch(e){perfHata="Veriler okunamadı: "+errText(e)+". Metricool'a okuma izni istenirse izin verip Performans'ta Yenile'ye bas.";ic.textContent="";ic.append(el("div","kucuk",perfHata));render();renderSeri("reels")}
   })().finally(()=>{perfIs=null});return perfIs}
 // [a,b) aralığının toplamları; o günlerde veri hiç yoksa null
 function donem(a,b){
@@ -1062,7 +1082,7 @@ $("pRapor").onclick=()=>raporOlustur("hizmet");$("pRaporAy").onclick=()=>raporOl
 // ===== Sekmeler =====
 const VIEWS=["icerikler","reels","gonderi","story","performans","begeniler"],AKISLAR=["reels","gonderi","story"];let sonAkis="reels",gorunum="icerikler";
 function show(v){if(!VIEWS.includes(v))v="icerikler";const ak=AKISLAR.includes(v);if(ak)sonAkis=v;gorunum=v;VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v;$("t-"+x).setAttribute("aria-selected",String(x===v))});
-  $("akisAlt").hidden=!ak;$("t-akis").setAttribute("aria-expanded",String(ak));if(ak)renderSeri(v);if(v==="performans"&&!perf)perfYukle();if(v==="begeniler")begeniCiz()}
+  $("akisAlt").hidden=!ak;$("t-akis").setAttribute("aria-expanded",String(ak));if(ak)renderSeri(v);if((v==="performans"||v==="reels")&&!perf)perfYukle();if(v==="begeniler")begeniCiz()}
 const git=v=>{const h=v==="icerikler"?"":v;if(location.hash.slice(1)!==h)location.hash=h;show(v)};
 VIEWS.forEach(v=>$("t-"+v).onclick=()=>git(v));
 $("t-akis").onclick=()=>{if($("akisAlt").hidden)git(sonAkis);else{$("akisAlt").hidden=true;$("t-akis").setAttribute("aria-expanded","false")}};
