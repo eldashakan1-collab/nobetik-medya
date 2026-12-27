@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-24T08:56:04Z",
+ "guncelleme": "2026-12-27T15:22:00Z",
  "liste": [
   {
    "baslik": "1. \"Gündüz/gece dengesi\" diye bir özellik YOK",
@@ -32,9 +32,9 @@
    "tarih": "14 Aralık 2026"
   },
   {
-   "baslik": "7. Onaylı içerik değişirse yeniden onay",
-   "metin": "Onaylanmış bir içeriğin medyası ya da metni değişirse Metricool'daki gönderi taslağa (draft:true) alınır, takvimde durum \"bekliyor\" yapılır ve kullanıcı yeniden onaylar. Panelde Onayla iki dokunuşludur.",
-   "tarih": "14 Aralık 2026"
+   "baslik": "7. İçerik değişirse düzeltilip yeniden sıraya girer",
+   "metin": "Sıradaki bir içerik için revize istenirse Metricool'daki gönderi taslağa alınır, düzeltilir ve onay beklemeden yeniden sıraya konur. Claude, istenmeyen bir değişikliği kendiliğinden yapmaz.",
+   "tarih": "24 Aralık 2026"
   },
   {
    "baslik": "8. Ücretli kredi",
@@ -42,14 +42,14 @@
    "tarih": "14 Aralık 2026"
   },
   {
-   "baslik": "9. Yayına 1 gün kala onaylanmamış içerik otomatik onaylanır",
-   "metin": "Her saatlik kontrolde (pencere dışında da) durumu \"bekliyor\" olan ve yayın anına 24 saatten az kalan içerik otomatik onaylanır: panelin Onayla akışıyla aynı şekilde Metricool'a gönderilir, takvimde durum \"onaylandi\", gecmis'e {olay:\"otomatik onay\"} yazılır ve raporlanır. \"revize\" durumundakiler otomatik onaylanmaz.",
-   "tarih": "20 Aralık 2026"
+   "baslik": "9. Onay adımı yok: sırası gelen paylaşılır",
+   "metin": "Hazırlanan içerik onay beklemeden doğrudan yayın sırasına girer ve saatinde paylaşılır. Bu yüzden sıraya koymadan önce son kontrolü Claude yapar: yazım, görsel ve video, kapak, doğrulanmış iddialar, bağlantılar, tarih. Eksiği olan içerik sıraya girmez. Revize istenen içerik düzeltilene kadar sıranın dışında kalır.",
+   "tarih": "24 Aralık 2026"
   },
   {
    "baslik": "10. Günü geçmiş ve yayınlanmamış içerik yeniden planlanır",
-   "metin": "Yayın anı geçmiş ama yayınlanmamış içerik, aynı türün yarından itibaren ilk boş ritim slotuna taşınır. Metricool'da gönderisi varsa tarihi güncellenip draft:true yapılır; durum \"bekliyor\" olur (yeni tarih 24 saatten yakınsa kural 9 uygulanır). Tarihe bağlı ifadeler yeni tarihe uymuyorsa içerik \"revize\" yapılır ve not düşülür. Raporlanır.",
-   "tarih": "20 Aralık 2026"
+   "metin": "Yayın anı geçmiş ama yayınlanmamış içerik, aynı türün yarından itibaren ilk boş gününe taşınır ve doğrudan sıraya girer. Tarihe bağlı ifadeler yeni tarihe uymuyorsa önce düzeltilir. Raporlanır.",
+   "tarih": "24 Aralık 2026"
   },
   {
    "baslik": "11. Karakterler: Ela, Burak, Zeynep, Mert; üretim Kling AI ile",
@@ -63,18 +63,78 @@
   },
   {
    "baslik": "13. Beğeni çubuğu: zevkin puanlardan öğrenilir",
-   "metin": "Her içeriğin altındaki çubukla 0–10 puan verirsin. Claude yeni içerik hazırlamadan önce puanlarından çıkan notları okur: sevdiğin özellikleri kullanır, sevmediklerinden kaçınır, yaklaşık her dört içerikten birinde yeni bir şey dener. Kurallar, doğrulanmış iddialar ve seri ayarların puanlardan önce gelir. 0–3 puan verdiğin ve onaylamadığın içerik kendiliğinden yayına gitmez, sana sorulur.",
+   "metin": "Her içeriğin altındaki çubukla 0–10 puan verirsin. Claude yeni içerik hazırlamadan önce puanlarından çıkan notları okur: sevdiğin özellikleri kullanır, sevmediklerinden kaçınır, yaklaşık her dört içerikten birinde yeni bir şey dener. Kurallar, doğrulanmış iddialar ve seri ayarların puanlardan önce gelir. Sıradaki bir içeriğe 0–3 puan verirsen sana haber verilir; istemiyorsan Revize iste'ye dokunursun.",
    "tarih": "22 Aralık 2026"
   },
   {
    "baslik": "14. Bütün Reels'lerde ilk 3 saniye ve kapak merak uyandırır",
-   "metin": "Reels ilk 3 saniyede merak uyandıran bir kancayla başlar: yarım bırakılmış bilgi, beklenmedik bir soru ya da şaşırtıcı bir an. Seri adı kartıyla açılmaz; seri adı yalnızca küçük etikettir. Kapak çok önemlidir: büyük ve ifadeli yüz, dikkat çeken renk, en fazla 7 kelimelik iri kanca başlık. Başlık cevabı söylemez ama yanıltmaz; cevap videonun içinde verilir. Kapak karesi videonun 1,5. saniyesidir ve küçük boyda da okunmalıdır. Bütün Reels'ler için geçerlidir.",
+   "metin": "Reels ilk 3 saniyede merak uyandıran bir kancayla başlar: yarım bırakılmış bilgi, beklenmedik bir soru ya da şaşırtıcı bir an. Seri adı kartıyla açılmaz; seri adı yalnızca küçük etikettir. Kapak çok önemlidir: büyük ve ifadeli yüz, dikkat çeken renk, en fazla 7 kelimelik iri kanca başlık. Başlık cevabı söylemez ama yanıltmaz; cevap videonun içinde verilir. Kapak ayrı hazırlanır (kural 19) ve küçük boyda da okunmalıdır. Bütün Reels'ler için geçerlidir.",
    "tarih": "24 Aralık 2026"
   },
   {
    "baslik": "15. Reels'ler 3D üretilir",
    "metin": "Bütün Reels'ler 3D animasyon tarzında olur: 3D karakterler (Ela, Burak, Zeynep, Mert), 3D mekân, eşya ve yazı. Reels'te düz çizim kullanılmaz. Üretim için Kling kredisi gerekmez; ücretli tek kalem ElevenLabs seslendirmesidir (Reels başına yaklaşık 300 kredi) ve raporda yazılır. Uygulama: 26 Aralık, 2 Ocak ve 16 Ocak Reels'leri 3D'ye çevrildi; 9 Ocak'ın açılışı ve yazıları yenilendi.",
    "tarih": "24 Aralık 2026"
+  },
+  {
+   "baslik": "16. Marka renkleri, logo ve maskot",
+   "metin": "Yeni gönderi, karusel ve Story'ler paneldeki Marka renkleri kodlarıyla hazırlanır; bu renklerin açık ve koyu tonları da kullanılabilir, başka renk ailesi (mor, pembe, kırmızı gibi) kullanılmaz. Karakterlerin kendi görselleri ve emojiler bunun dışındadır. Reels'te yazı, etiket ve arka plan vurguları da aynı renklerden seçilir. Logo, paneldeki ilk logodur. Maskot Nöbi (kepli mavi yuvarlak karakter) uygun gönderi ve Story'lerde yardımcı olarak kullanılabilir; dört karakterin yerine geçmez ve her içeriğe konmaz.",
+   "tarih": "24 Aralık 2026"
+  },
+  {
+   "baslik": "17. Mesajlar kısa olur, sonunda panel linki bulunur",
+   "metin": "Sana giden her mesaj kısa tutulur: ne değişti ve gerekiyorsa senden ne bekleniyor. Son satırda her zaman panel linki olur.",
+   "tarih": "24 Aralık 2026"
+  },
+  {
+   "baslik": "18. İçerik kalitesi: izlenen, gönderilen, kaydedilen içerik",
+   "metin": "Yeni Reels’ler 15–20 saniye olur, tek fikir anlatır; kanca başlık ilk yarım saniyede okunur, her 2–3 saniyede yeni bir olay olur, cevap sonda gelir. Açıklamada “bunu şu arkadaşına gönder” çağrısı ve tek bir yorum sorusu bulunur. Claude her çalışmada önce paylaşılanların izlenme, ortalama süre ve ilk 3 saniyede geçme oranını okur; işe yarayanı tekrarlar, yaramayanı bırakır.",
+   "tarih": "24 Aralık 2026"
+  },
+  {
+   "baslik": "19. Her Reels’in ayrı kapağı olur",
+   "metin": "Kapak videodan ayrı hazırlanır: tek büyük ve ifadeli yüz, marka renkleri, en fazla 7 kelimelik iri kanca başlık. Başlık merak uyandırır, cevabı söylemez, yanıltmaz. Panelde Reels sola kaydırılınca görünür.",
+   "tarih": "24 Aralık 2026"
+  },
+  {
+   "baslik": "20. Akış değişince takvim yeniden dizilir",
+   "metin": "Seri ekleyince, silince, pasif yapınca ya da sıklığı değiştirince paylaşılmamış içerikler en geç bir saat içinde yeni sıklığa göre taşınır, yeni seriler sıraya girer. Yılbaşı gibi güne bağlı içerikler yerinde kalır. Pasif serinin hazır içeriği paylaşılır, yenisi üretilmez.",
+   "tarih": "24 Aralık 2026"
+  },
+  {
+   "baslik": "21. Önce eksik kalan iş tamamlanır",
+   "metin": "Her çalışma, önceki otomatik çalışmadan ya da sohbette verdiğin işlerden eksik kalan bir şey varsa önce onu bitirir; yeni içeriğe ondan sonra geçer. Üretim gerektiren eksikler yalnızca çalışma saatlerinde tamamlanır. İstisna: panelden sen üretim başlatırsan (kural 22).",
+   "tarih": "24 Aralık 2026"
+  },
+  {
+   "baslik": "22. Panelden \"İçerik üret\" dersen çalışma saati beklenmez",
+   "metin": "Akış'ta 1 hafta, 2 hafta, 3 hafta ya da 1 ay düğmesine basarsan o süredeki boş yerler ilk saat başı kontrolünden itibaren üretilir, günleri düzenlenir. Limit biterse sonraki saatte kaldığı yerden sürer. Sen basmadıkça çalışma saatleri dışında içerik üretilmez.",
+   "tarih": "24 Aralık 2026"
+  },
+  {
+   "baslik": "23. Devirde \"rapor\" değil \"order\" denir",
+   "metin": "Devir ve hasta işleri anlatılırken \"hepsi raporda\" yazılmaz, \"orderda\" denir. İzin türü olan rapor (izin, rapor, boş gün) bunun dışındadır.",
+   "tarih": "24 Aralık 2026"
+  },
+  {
+   "baslik": "24. Hemşireler birbirine \"hocam\" demez; sorumluya \"abla/abi\" denir",
+   "metin": "Balon, seslendirme, açıklama ve mesajlarda hemşireler birbirine isimleriyle seslenir: Ela, Burak, Zeynep, Mert. Adı olmayan sorumlu hemşireye \"abla\" (erkekse \"abi\") denir; yeni ad uydurulmaz.",
+   "tarih": "27 Aralık 2026"
+  },
+  {
+   "baslik": "25. Bilgi kutusu: mesleği tanı, içerik nokta atışı olsun",
+   "metin": "Ayarlar'daki Bilgi kutusuna yazdıkların yeni içerik hazırlanmadan önce okunur; senaryo, diyalog ve örnekler bu gerçek durumlarla beslenir. Bilgi malzemedir, kalıp değildir: aynen kopyalanmaz, yaratıcılık korunur. Yeni bilgi yazınca önümüzdeki haftanın içerikleri gözden geçirilir, gerekirse güncellenir. Mobbing, sendika ve yönetici konularında kimse hedef gösterilmez.",
+   "tarih": "27 Aralık 2026"
+  },
+  {
+   "baslik": "26. Her hikâye mutlu sonla bitmez",
+   "metin": "Eleman yetersizliği, son dakika raporu gibi dertler her içerikte sihirli biçimde çözülmez; bazen kimse bulunamaz. Sonlar dönüşümlüdür: bazen sıcak ve mizahi, bazen buruk ve gerçekçi. Buruk sonda suçlama yoktur, dayanışma dili vardır.",
+   "tarih": "27 Aralık 2026"
+  },
+  {
+   "baslik": "27. Konuşurken ağız, söylenen harfe göre hareket eder",
+   "metin": "Karakterin ağzı ses yüksekliğine göre açılıp kapanmaz; her harfe göre şekil alır. M, B, P’de dudaklar kapanır, O, Ö, U, Ü’de yuvarlanır, A ve E’de çene iner, F ve V’de alt dudak dişe değer. Harfler birbirine akar, susunca yüz kendi ifadesine döner. Yeni her Reels’te konuşma sahneleri yayından önce kare kare kontrol edilir.",
+   "tarih": "27 Aralık 2026"
   }
  ]
 }

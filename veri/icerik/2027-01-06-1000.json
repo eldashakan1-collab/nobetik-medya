@@ -5,11 +5,24 @@
  "begeni": null,
  "begeniT": null,
  "durum": "onaylandi",
- "tarih": "2027-01-06",
- "saat": "10:00",
- "tur": "REEL",
- "seri": "hemsire-sozlugu",
- "not": "",
+ "gecmis": [
+  {
+   "not": "panel isteği (1 aylık), 3D, ElevenLabs 182 kredi",
+   "olay": "üretildi",
+   "t": "2026-12-24T17:25:00Z"
+  },
+  {
+   "not": "",
+   "olay": "sıraya alındı",
+   "t": "2026-12-24T17:27:00Z"
+  },
+  {
+   "t": "2026-12-27T14:55:44Z",
+   "olay": "revize edildi",
+   "not": "Konuşma sahnelerinde ağız hareketleri söylenen harfe göre yenilendi. Metin, ses ve gün aynı."
+  }
+ ],
+ "guncelleme": "2026-12-27T14:55:44Z",
  "kapak": {
   "alt": "Sözlük bu kelimede yanılıyor!",
   "id": "cf04bd8367c8419b42e2c4bb286bfa84",
@@ -18,27 +31,19 @@
  "medya": [
   {
    "alt": "3D animasyon: Gece desko başında yorgun Burak “Beş dakika molaya çıkıyorum” deyip oturur. Her oturuşunda zil çalar: Zeynep serum için, Mert telefon için, Ela doktor için seslenir; Burak her seferinde kalkar ve biraz daha yorulur, çayı soğur. Sözlük sayfası: mola, serviste oturduğun an çalan zil.",
-   "id": "e443e9bc6dbe966e9fc0d7df4603e044",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/hemsire-sozlugu-2-3d.mp4",
+   "id": "e8f844a4e3dbe581c7582076441c30c5",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/hemsire-sozlugu-2-3d-a.mp4",
    "tip": "video"
   }
  ],
- "gecmis": [
-  {
-   "olay": "üretildi",
-   "not": "panel isteği (1 aylık), 3D, ElevenLabs 182 kredi",
-   "t": "2026-12-24T17:25:00Z"
-  },
-  {
-   "olay": "sıraya alındı",
-   "not": "",
-   "t": "2026-12-24T17:27:00Z"
-  }
- ],
- "guncelleme": "2026-12-24T17:25:00Z",
  "metricool": [
   {
    "uuid": "2865350175045994415"
   }
- ]
+ ],
+ "not": "",
+ "saat": "10:00",
+ "seri": "hemsire-sozlugu",
+ "tarih": "2027-01-06",
+ "tur": "REEL"
 }

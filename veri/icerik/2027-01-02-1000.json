@@ -2,8 +2,8 @@
  "aciklama": "Hemşireye bu kelimeyi söyleme. 40 dakika sürüyor. 📖\n\nbakıvermek (fiil)\n1. Sözlükte: kısa bir göz atmak.\n2. Serviste: en az 40 dakika süren iş.\n\nÖrnek: “Ela, bir bakıverir misin?” 03:17’de başladı, 03:57’de bitti. Çay da soğudu. ☕\n\nSana en çok “bir bakıver” diyen nöbet arkadaşına gönder. 😄\nEn uzun “bakıverme” kaç dakika sürdü? Rekoru yoruma yaz. 👇\n\nYeni seri: Hemşire Sözlüğü\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #hemşiresözlüğü #gecenöbeti #nöbet",
  "ai": true,
  "baslik": "Hemşire Sözlüğü: Bu kelime 40 dakika sürüyor (yeni seri)",
- "begeni": 9,
- "begeniT": "2026-12-24T09:14:45.699Z",
+ "begeni": null,
+ "begeniT": null,
  "durum": "onaylandi",
  "gecmis": [
   {
@@ -32,17 +32,32 @@
    "t": "2026-12-24T08:47:57.463Z"
   },
   {
-   "t": "2026-12-24T12:38:17Z",
+   "not": "2027-01-02",
    "olay": "kapak ve açıklama yenilendi, yeni sıklığa göre öne alındı",
-   "not": "2027-01-02"
+   "t": "2026-12-24T12:38:17Z"
+  },
+  {
+   "t": "2026-12-27T14:55:44Z",
+   "olay": "puan",
+   "not": "9/10 (eski hâli)"
+  },
+  {
+   "t": "2026-12-27T14:55:44Z",
+   "olay": "revize edildi",
+   "not": "Konuşma sahnelerinde ağız hareketleri söylenen harfe göre yenilendi. Metin, ses ve gün aynı."
   }
  ],
- "guncelleme": "2026-12-24T12:38:17Z",
+ "guncelleme": "2026-12-27T14:55:44Z",
+ "kapak": {
+  "alt": "Hemşireye bunu söyleme!",
+  "id": "517e369fe169c8632bb0614b02d60c48",
+  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2026-12-30-hemsireye-bunu-soyleme.jpg"
+ },
  "medya": [
   {
    "alt": "3D animasyon: Ela gece 03:17’de “Bir bakıverir misin?” sorusuna “Tabii, bir dakika.” der. İstekler ve dosyalar birikir, Ela adım adım yorulur, saat 03:57 olur. Sözlük sayfası: bakıvermek, serviste en az 40 dakika süren iş.",
-   "id": "d8fbe94307d8652f454e1a4141596edc",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/hemsire-sozlugu-1-3d.mp4",
+   "id": "a0216b6ac710cfc15029b5a91d850055",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/hemsire-sozlugu-1-3d-a.mp4",
    "tip": "video"
   }
  ],
@@ -55,11 +70,5 @@
  "saat": "10:00",
  "seri": "hemsire-sozlugu",
  "tarih": "2026-12-30",
- "tur": "REEL",
- "sabit": false,
- "kapak": {
-  "id": "517e369fe169c8632bb0614b02d60c48",
-  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2026-12-30-hemsireye-bunu-soyleme.jpg",
-  "alt": "Hemşireye bunu söyleme!"
- }
+ "tur": "REEL"
 }

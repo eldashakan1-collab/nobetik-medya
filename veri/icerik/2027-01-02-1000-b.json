@@ -7,22 +7,47 @@
  "durum": "onaylandi",
  "gecmis": [
   {
-   "olay": "üretildi",
    "not": "Panel isteği (1 aylık). 3D, 19,6 sn, ElevenLabs 128 kredi.",
+   "olay": "üretildi",
    "t": "2026-12-24T16:21:00Z"
   },
   {
-   "olay": "sıraya alındı",
    "not": "",
+   "olay": "sıraya alındı",
    "t": "2026-12-24T16:21:00Z"
+  },
+  {
+   "not": "Hocam demez hemşireler birbirine isimleri ile seslenir",
+   "olay": "revize",
+   "t": "2026-12-24T16:33:53.355Z"
+  },
+  {
+   "not": "Hocam demez hemşireler birbirine isimleri ile seslenir",
+   "olay": "revize uygulandı",
+   "t": "2026-12-24T16:53:35Z"
+  },
+  {
+   "not": "",
+   "olay": "sıraya alındı",
+   "t": "2026-12-24T16:53:35Z"
+  },
+  {
+   "t": "2026-12-27T14:55:44Z",
+   "olay": "revize edildi",
+   "not": "Konuşma sahnelerinde ağız hareketleri söylenen harfe göre yenilendi. Metin, ses ve gün aynı."
   }
  ],
- "guncelleme": "2026-12-24T16:21:00Z",
+ "guncelleme": "2026-12-27T14:55:44Z",
+ "kapak": {
+  "alt": "Listeyi astım. 3 saniye sürdü!",
+  "id": "020d666240b21e250ba957a10c706bcc",
+  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2027-01-02-listeyi-astim.jpg"
+ },
  "medya": [
   {
    "alt": "3D animasyon: Sorumlu hemşire Ocak listesini asar. Üç saniye sonra Mert gelir: “Zeynep, değişelim mi?” Ardından Zeynep, Ela ve Burak da gelir. Mert Zeynep’le, Ela Burak’la değişir; liste aynı kalır.",
-   "id": "8ec3b766310036a0e26e05eb159e7af7",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/sorumlunun-masasi-2-3d-r2.mp4",
+   "id": "bfefd1e1167e9da72a0a4ca44afc943f",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/sorumlunun-masasi-2-3d-r2-a.mp4",
    "tip": "video"
   }
  ],
@@ -33,13 +58,8 @@
  ],
  "not": "",
  "saat": "10:00",
+ "sabit": true,
  "seri": "sorumlunun-masasi",
  "tarih": "2027-01-02",
- "tur": "REEL",
- "sabit": true,
- "kapak": {
-  "id": "020d666240b21e250ba957a10c706bcc",
-  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2027-01-02-listeyi-astim.jpg",
-  "alt": "Listeyi astım. 3 saniye sürdü!"
- }
+ "tur": "REEL"
 }

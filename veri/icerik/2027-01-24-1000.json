@@ -1,44 +1,49 @@
 {
- "tarih": "2027-01-24",
- "saat": "10:00",
- "tur": "REEL",
- "seri": "reels-my1bga7k",
- "baslik": "Vardiya Devri: Mert'in devir notunda ne yazıyordu?",
  "aciklama": "Orderda yazmıyor ama… Bunu damar yolunu çalışır teslim eden nöbet arkadaşına gönder. 💛\n\nSabah devri. Zeynep içinden \"damar yolu yine yok\" diye hazırlanıyor. Mert'in bıraktığı notta: \"4'ün damar yolu çalışıyor. Bakımı da yapıldı.\" 📝\n\nSenin devir notun ne yazardı? Yoruma yaz. 👇\n\nVardiya Devri 🔁\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #nöbet #vardiya #nöbetdevri",
  "ai": true,
- "medya": [
+ "baslik": "Vardiya Devri: Mert'in devir notunda ne yazıyordu?",
+ "begeni": null,
+ "begeniT": null,
+ "durum": "onaylandi",
+ "gecmis": [
   {
-   "id": "6bad0b1dd29cbedd9671d2235987f7b8",
-   "tip": "video",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/vardiya-devri-3-3d.mp4",
-   "alt": "3D animasyon: Sabah devrinde yorgun Mert devir notunu bırakır. Zeynep 'Damar yolu yine yok, değil mi?' diye sorar. Notta '4'ün damar yolu çalışıyor. Bakımı da yapıldı. –Mert' yazar; Zeynep konfetiler arasında 'Mert… ben şu an ağlayacağım' der."
+   "not": "Pazar penceresi, 3D (r14), ElevenLabs ~94 kredi; bilgi: damar yolunun çalışır teslim edilmemesi",
+   "olay": "üretildi",
+   "t": "2026-12-26T23:20:00Z"
+  },
+  {
+   "not": "",
+   "olay": "sıraya alındı",
+   "t": "2026-12-26T23:20:00Z"
+  },
+  {
+   "t": "2026-12-27T14:55:44Z",
+   "olay": "revize edildi",
+   "not": "Konuşma sahnelerinde ağız hareketleri söylenen harfe göre yenilendi. Metin, ses ve gün aynı."
   }
  ],
+ "guncelleme": "2026-12-27T14:55:44Z",
  "kapak": {
+  "alt": "Mert'in devir notunda ne yazıyordu?",
   "id": "86b32714abb1e7abb493668567e20a26",
-  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2027-01-24-devir-notu.jpg",
-  "alt": "Mert'in devir notunda ne yazıyordu?"
+  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2027-01-24-devir-notu.jpg"
  },
- "durum": "onaylandi",
- "not": "",
+ "medya": [
+  {
+   "alt": "3D animasyon: Sabah devrinde yorgun Mert devir notunu bırakır. Zeynep 'Damar yolu yine yok, değil mi?' diye sorar. Notta '4'ün damar yolu çalışıyor. Bakımı da yapıldı. –Mert' yazar; Zeynep konfetiler arasında 'Mert… ben şu an ağlayacağım' der.",
+   "id": "e31af53b147f2f54679768298388312d",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/vardiya-devri-3-3d-a.mp4",
+   "tip": "video"
+  }
+ ],
  "metricool": [
   {
    "uuid": "1779725360185888301"
   }
  ],
- "begeni": null,
- "begeniT": null,
- "gecmis": [
-  {
-   "t": "2026-12-26T23:20:00Z",
-   "olay": "üretildi",
-   "not": "Pazar penceresi, 3D (r14), ElevenLabs ~94 kredi; bilgi: damar yolunun çalışır teslim edilmemesi"
-  },
-  {
-   "t": "2026-12-26T23:20:00Z",
-   "olay": "sıraya alındı",
-   "not": ""
-  }
- ],
- "guncelleme": "2026-12-26T23:20:00Z"
+ "not": "",
+ "saat": "10:00",
+ "seri": "reels-my1bga7k",
+ "tarih": "2027-01-24",
+ "tur": "REEL"
 }
