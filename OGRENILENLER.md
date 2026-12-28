@@ -62,7 +62,7 @@ Nasıl çalışır:
 
 ### 11. Karakterler: Ela, Burak, Zeynep, Mert; üretim Kling AI ile
 - Tarih: 21 Aralık 2026 · Kullanıcı kararı: "İçerikleri hazırlarken Kling AI kullan … içeriklerde bu karakterleri kullan"
-- Kural: Yeni her içerikte karakter olarak yalnızca karakterler/KARAKTERLER.md'deki dört karakter kullanılır (Kling element id'leriyle, `<<<id>>>`). Eski Defne/Can/Selin çizimleri yeni içerikte kullanılmaz. Görsel ve video Kling AI ile üretilir (görsel: image_to_image + elements; video: image_to_video kling-video-v3_0 / v3_0_omni + elements). Tarz, referans sayfalarındaki 3B animasyon çizgi film tarzıdır; bu içeriklerde kural 3'teki flat zorunluluğu uygulanmaz (marka şeridi, yazı katmanı ve diğer kurallar geçerli). Bu karakterler yapay zekâ ile üretildiği için kural 6 uygulanır: açıklamaya yapay zekâ cümlesi + ai:true. Her karakter kişiliğine ve hikâyedeki rolüne uygun sahnede kullanılır.
+- Kural: Yeni her içerikte karakter olarak yalnızca karakterler/KARAKTERLER.md'deki karakterler kullanılır (28 Aralık'tan beri 8 kişi, kural 31) (Kling element id'leriyle, `<<<id>>>`). Eski Defne/Can/Selin çizimleri yeni içerikte kullanılmaz. Görsel ve video Kling AI ile üretilir (görsel: image_to_image + elements; video: image_to_video kling-video-v3_0 / v3_0_omni + elements). Tarz, referans sayfalarındaki 3B animasyon çizgi film tarzıdır; bu içeriklerde kural 3'teki flat zorunluluğu uygulanmaz (marka şeridi, yazı katmanı ve diğer kurallar geçerli). Bu karakterler yapay zekâ ile üretildiği için kural 6 uygulanır: açıklamaya yapay zekâ cümlesi + ai:true. Her karakter kişiliğine ve hikâyedeki rolüne uygun sahnede kullanılır.
 - Ses: Kling videoları SESSİZ üretilir (native audio kapalı); seslendirme ElevenLabs ile eklenir (ücretsiz hak, Reels başına ~150 karakter). Kling ücretsiz kredi hesabı: sessiz 720p ≈ 6 kredi/sn.
 - Kredi: Önce query_membership_and_credits. Kling kredisi 0 ise üretim yapılmaz; slot için senaryo ve Kling istemi hazırlanıp takvime "revize" durumunda, notu "Kling kredisi yok, istem hazır" olarak eklenir (otomatik onaylanmaz) ve raporda belirtilir. Kredi varsa her üretimin tahmini maliyeti kural 8'e göre önce kullanıcıya bildirilip onay alınır.
 - Güncelleme (24 Aralık 2026): Reels'ler Kling kredisi beklemez, `tools/sahne3d` ile 3D üretilir (kural 15). Gönderi, karusel ve Story'de karakterlerin hazır saydam görselleri (`karakterler/kesim`) kullanılır; Kling yalnızca kredi varsa ve kullanıcı maliyeti onaylarsa (kural 8).
@@ -138,7 +138,7 @@ Nasıl çalışır:
 
 ### 24. Hemşireler birbirine "hocam" demez, ismiyle seslenir
 - Tarih: 24 Aralık 2026 · Revize notu (Sorumlunun Masası, 2 Ocak): "Hocam demez hemşireler birbirine isimleri ile seslenir"
-- Kural: Konuşma balonu, seslendirme, açıklama ve mesajlaşma ekranlarında hemşireler birbirine Ela, Burak, Zeynep, Mert diye seslenir; "hocam" kullanılmaz. Adı olmayan sorumlu hemşireye "abla" (erkekse "abi") diye seslenilir; yeni ad uydurulmaz.
+- Kural: Konuşma balonu, seslendirme, açıklama ve mesajlaşma ekranlarında hemşireler birbirine Ela, Burak, Zeynep, Mert diye seslenir; "hocam" kullanılmaz. Sorumlu hemşire Merve'dir, ona "Merve abla" denir (kural 31); başka yeni ad uydurulmaz.
 - Güncelleme (27 Aralık 2026) · İçerik: 15 Ocak karuseli (İstekler geldi) · Kullanıcının notu: "Hocam değil sorumluya genelde abla yada abi diyoruz" · Uygulama: "hocam" yerine "abla" (-r2 dosyaları).
 
 ### 25. Bilgi kutusu: mesleği tanı, içerik nokta atışı olsun
@@ -174,3 +174,8 @@ Nasıl çalışır:
 - Tarih: 28 Aralık 2026 · İçerik: 47.094 TL karuseli ve Mevzuat Molası (6 saat) · Kullanıcının notları: "Bunu bugün paylaş" / "Haftaya bir güne planla"
 - Kural: Gündem içeriği hazırlandığı gün, o günün ana saatinde (10:00; geçtiyse en yakın iyi saatte) paylaşılır. Aynı gün aynı konuda iki içerik çıkmaz; planlı olan ertesi haftanın kendi serisine ait boş yerine taşınır.
 - Taşınan içerikte "bir ay önce", "dün" gibi eskiyen ifade kalmaz. Taşınan mevzuat ya da bilgi içeriği yayından önceki son çalışma penceresinde 3 kaynaktan yeniden doğrulanır, "son kontrol" tarihi güncellenir. Şu an bekleyen: `2026-12-28-1000` (8 Ocak 10:00).
+
+### 31. Servis 8 kişi; her içeriğe yalnızca uygun karakterler girer
+- Tarih: 28 Aralık 2026 · Kullanıcı kararı: "Yeni karakterler getirdim, toplam servis 8 kişilik artık" · "Kesinlikle koyma, içeriğe uygun karakter ve kişileri koy, sadece 1 kişi ise 1 kişi"
+- Kural: Karakterler Ela, Burak, Zeynep, Mert, Deniz, Alp, Selin ve sorumlu hemşire Merve'dir (karakterler/KARAKTERLER.md). Her içeriğe yalnızca hikâyenin gerektirdiği karakterler konur; tek kişilik hikâye tek karakterle anlatılır, kalabalık ya da tanıtım için karakter eklenmez. Sorumlu hemşire artık adsız değil: ekip ona "Merve abla" der (kural 24'ü günceller).
+- Uygulama: Yeni dört karakterin saydam kesimleri, ağız ayarı ve sesi hazırlanana kadar onları gerektiren içerik sıraya alınmaz. Sıradaki hazır içerikler değiştirilmez.
