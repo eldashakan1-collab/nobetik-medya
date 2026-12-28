@@ -152,6 +152,7 @@ Nasıl çalışır:
 - Kullanıcının notu: "Mutlu sonla bitmesin hep gelecek birisini bulamaya bilir"
 - Uygulama: 27 Aralık, Burak da gelemiyor; 06:24'te "Gelecek kimse yok. Bugün eksiğiz." (reels/sorumlunun-masasi-3-3d-r2.mp4, kaynak tools/sahne3d/r13).
 - Kural: Serviste yaşanan sorunlar (eleman yetersizliği, son dakika raporu, boş kalan nöbet) her içerikte sihirli biçimde çözülmez. Gerçekte çoğu zaman kimse bulunamaz; senaryolar bu gerçeği saklamaz. Sonlar dönüşümlü olur: bazen sıcak/mizahi, bazen gerçekçi ve buruk ("bugün eksiğiz"). Buruk sonda suçlama ya da kurum eleştirisi yapılmaz; dayanışma ve tanıdıklık duygusu verilir. Aynı hafta iki "her şey yoluna girdi" sonu kullanılmaz.
+- Güncelleme (28 Aralık 2026) · Bilgi kutusu: "çözdüğümüz sorunları da sorun olduğunu göstersin … liste yapmanın zorlukları ince ince işlenmeli … hep mutlu sonla bitmemeli çünkü bizim uygulamayı kullanmıyor olarak işliyoruz" · Kural: Hikâyelerdeki karakterler Nöbetik'i kullanmaz; Nöbetik'in çözdüğü dertler (liste yapmak, ay ortasında değişen liste, rapor, istekler, değişimler) hikâyede gerçek bir dert olarak, ayrıntısıyla gösterilir ve hikâyenin içinde uygulamayla çözülmez. Ürün yalnızca gönderi/karusel açıklamasındaki yumuşak yönlendirmede geçer.
 
 ### 27. Konuşurken ağız, söylenen harfe göre hareket eder
 - Tarih: 27 Aralık 2026 · İçerik: bütün 3D Reels'ler · Kullanıcının notu: "Konuşmalardaki ağız hareketleri çok gerçekçi durmuyor"
