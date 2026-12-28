@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T18:01:00Z",
+ "guncelleme": "2026-12-28T05:36:00Z",
  "liste": [
   {
    "baslik": "1. \"Gündüz/gece dengesi\" diye bir özellik YOK",
@@ -145,6 +145,11 @@
    "baslik": "29. Mesleki bilgi içeriği kılavuza dayanır, tedavi önermez",
    "metin": "Cep Notu içerikleri 3 bağımsız kaynaktan doğrulanır; en az ikisi kılavuz, resmî sağlık kurumu, uzmanlık derneği ya da hakemli yayındır. İlaç dozu ve tedavi önerisi verilmez, kaynaklar farklı rakam veriyorsa rakam yazılmaz. “Kurumunun protokolü ve hekim istemi esastır” notu bulunur.",
    "tarih": "27 Aralık 2026"
+  },
+  {
+   "baslik": "30. Gündem içeriği öne geçer, aynı konudaki planlı içerik haftaya kayar",
+   "metin": "Gündem içeriği aynı gün ana saatte paylaşılır. Aynı gün aynı konuda iki içerik çıkmaz; planlı olan ertesi haftanın boş yerine taşınır, eskiyen ifadeleri düzeltilir ve yayından önce yeniden doğrulanır.",
+   "tarih": "28 Aralık 2026"
   }
  ]
 }

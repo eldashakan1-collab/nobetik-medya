@@ -168,3 +168,8 @@ Nasıl çalışır:
 - Tarih: 27 Aralık 2026 · İçerik: Cep Notu serisi · Kullanıcının kararı: "Bu mantıkta bir tane de hemşirelikle ilgili bilgi içeren içerik içeren sistem kur"
 - Kural: Her bilgi 3 bağımsız kaynaktan doğrulanır; en az ikisi kılavuz, resmî sağlık kurumu, uzmanlık derneği ya da hakemli yayındır. Doz ve tedavi önerisi verilmez; kaynaklar farklı rakam veriyorsa rakam yazılmaz. "Kurumunun protokolü ve hekim istemi esastır" notu bulunur.
 - Uygulama: OTOMASYON.md "Cep Notu", havuz veri/bilgi-havuzu.json.
+
+### 30. Gündem içeriği öne geçer, aynı konudaki planlı içerik haftaya kayar
+- Tarih: 28 Aralık 2026 · İçerik: 47.094 TL karuseli ve Mevzuat Molası (6 saat) · Kullanıcının notları: "Bunu bugün paylaş" / "Haftaya bir güne planla"
+- Kural: Gündem içeriği hazırlandığı gün, o günün ana saatinde (10:00; geçtiyse en yakın iyi saatte) paylaşılır. Aynı gün aynı konuda iki içerik çıkmaz; planlı olan ertesi haftanın kendi serisine ait boş yerine taşınır.
+- Taşınan içerikte "bir ay önce", "dün" gibi eskiyen ifade kalmaz. Taşınan mevzuat ya da bilgi içeriği yayından önceki son çalışma penceresinde 3 kaynaktan yeniden doğrulanır, "son kontrol" tarihi güncellenir. Şu an bekleyen: `2026-12-28-1000` (8 Ocak 10:00).
