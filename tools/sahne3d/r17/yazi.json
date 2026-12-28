@@ -1,0 +1,6 @@
+[{"ad":"i1","balon":["Açılacak damar yolları"],"renk":"#3A2A00","zemin":"#FDE68A","kuyruk":"yok","en":620,"isik":0.2,"egim":[-6,4,0]},
+{"ad":"i2","balon":["Eksik pansumanlar"],"renk":"#3A2A00","zemin":"#FDE68A","kuyruk":"yok","en":540,"isik":0.2,"egim":[-6,-4,0]},
+{"ad":"i3","balon":["Bomboş tedavi arabası"],"renk":"#3A2A00","zemin":"#FDE68A","kuyruk":"yok","en":620,"isik":0.2,"egim":[-6,4,0]},
+{"ad":"i4","balon":["Yatışı yapılmamış dosya"],"renk":"#3A2A00","zemin":"#FDE68A","kuyruk":"yok","en":640,"isik":0.2,"egim":[-6,-4,0]},
+{"ad":"b2","balon":["Mert!","Hani bir şey yoktu?!"],"renk":"#B91C1C","kuyruk":"orta","en":600},
+{"ad":"ofke","balon":["!!"],"renk":"#FFFFFF","zemin":"#DC2626","kuyruk":"yok","en":170,"isik":0.3,"egim":[-8,6,0]}]

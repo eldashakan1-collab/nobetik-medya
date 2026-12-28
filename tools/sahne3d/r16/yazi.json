@@ -1,0 +1,8 @@
+[{"ad":"h1","satir":[["Herkese yardım eder…",0.9,"#FFFFFF","#1E3A8A"]],"en":940,"isik":0.3},
+{"ad":"h2","satir":[["PEKİ YA ONA?",1.0,"#FBBF24","#8A3B00"]],"en":900,"kal":0.16,"isik":0.3},
+{"ad":"r1","balon":["Burak, 5 numarayı","çevirmeme yardım","eder misin?"],"renk":"#7A1633","kuyruk":"sag","en":560},
+{"ad":"r2","balon":["Burak, damar yolunu","açamadım…"],"renk":"#0C4A45","kuyruk":"sol","en":560},
+{"ad":"r3","balon":["Burak, şu dozu bir","kontrol eder misin?"],"renk":"#1E3A8A","kuyruk":"sag","en":560},
+{"ad":"yarim","balon":["Kendi işleri","hep yarım kalır."],"renk":"#FFFFFF","zemin":"#1E3A8A","kuyruk":"yok","en":560,"isik":0.25},
+{"ad":"not","balon":["Dosyaların bende.","Otur biraz. –Ela"],"renk":"#3A2A00","zemin":"#FDE68A","kuyruk":"yok","en":540,"isik":0.2,"egim":[-8,6,4]},
+{"ad":"k1","satir":[["Bu gece sana",0.86,"#FFFFFF","#1E3A8A"],["kim yardım",0.96,"#FBBF24","#8A3B00"],["etti?",1.0,"#FBBF24","#8A3B00"]],"en":900,"isik":0.3}]

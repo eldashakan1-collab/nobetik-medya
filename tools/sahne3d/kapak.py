@@ -77,6 +77,11 @@ def m():
     kontur(im,yukle('burak-ifade3',1650,470,2000,rot=-3),13,'#93C5FD')
     q=Sprite('e2/cay2.png').katman(880,1760,.95,kok=(.5,.93)); golge(im,q,0,14,14,.6); bas(im,q)
     yaz(im,'sc',540,262); yaz(im,'m1',540,385,1.0,-2); yaz(im,'m2',540,590,1.0,-2); return im
+def q():                                  # 17 Ocak (revize 28 Aralik): herkese yardim eder, peki ya ona?
+    im=isin('#2563EB','#0B1430',cy=1120)
+    kontur(im,yukle('burak-ifade3',1650,470,2000,rot=-3),13,'#93C5FD')
+    for j,(n,r) in enumerate((('dosya1',-8),('dosya2',6),('dosya3',-3))): k=Sprite('e2/'+n+'.png').katman(860,1790-j*70,.62,rot=r); golge(im,k,0,14,14,.6); bas(im,k)
+    yaz(im,'sc',540,262); yaz(im,'m3',540,385,1.0,-2); yaz(im,'m4',540,590,1.0,-2); return im
 def n():
     im=isin('#3B82F6','#1E3A8A',cy=1150)
     kontur(im,yukle('zeynep-ifade2',1250,520,2160,rot=-4),13)

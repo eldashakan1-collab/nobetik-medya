@@ -179,3 +179,18 @@ Nasıl çalışır:
 - Tarih: 28 Aralık 2026 · Kullanıcı kararı: "Yeni karakterler getirdim, toplam servis 8 kişilik artık" · "Kesinlikle koyma, içeriğe uygun karakter ve kişileri koy, sadece 1 kişi ise 1 kişi"
 - Kural: Karakterler Ela, Burak, Zeynep, Mert, Deniz, Alp, Selin ve sorumlu hemşire Merve'dir (karakterler/KARAKTERLER.md). Her içeriğe yalnızca hikâyenin gerektirdiği karakterler konur; tek kişilik hikâye tek karakterle anlatılır, kalabalık ya da tanıtım için karakter eklenmez. Sorumlu hemşire artık adsız değil: ekip ona "Merve abla" der (kural 24'ü günceller).
 - Uygulama: Yeni dört karakterin saydam kesimleri, ağız ayarı ve sesi hazırlanana kadar onları gerektiren içerik sıraya alınmaz. Sıradaki hazır içerikler değiştirilmez.
+
+### 32. Serviste "mola" değil "dinlenme" denir
+- Tarih: 28 Aralık 2026 · İçerik: 6 Ocak Reels (Hemşire Sözlüğü) · Kullanıcının notu: "Mola değil dinlenme olsun … son hep birlikte mavi kod 3 numara arrest oldu diye diyerek birisi gelsin ve koşarak herkes odaya gitsin"
+- Uygulama: 28 Aralık, kelime "dinlenme"; Burak "Beş dakika dinleneyim" der, serum ve telefonla bölünür, sonda Ela "Mavi kod! 3 numara arrest!" der, herkes koşar (reels/hemsire-sozlugu-2-3d-r2.mp4, kaynak tools/sahne3d/r15).
+- Kural: Hemşirelerin ara vermesi "mola" diye değil "dinlenme" diye anlatılır. Servis hikâyeleri gerçek acil durumla (mavi kod gibi) kesilebilir; o an mizah durur, ekip birlikte koşar. Acil an alay konusu yapılmaz.
+
+### 33. Yardım, hemşirelik işleri üzerinden gösterilir
+- Tarih: 28 Aralık 2026 · İçerik: 17 Ocak Reels (Kimse Görmeden) · Kullanıcının notu: "Burak herkese çay getirir değil herkese yardım eder olsun (hemşirelik işleri anlamında) en son bir kişi yardım eder"
+- Uygulama: 28 Aralık, Burak hastayı çevirmeye, damar yolu açmaya ve doz kontrolüne yardım eder; kendi dosyaları yarım kalır; sonda Ela dosyalarını alır: "Dosyaların bende. Otur biraz." (reels/kimse-gormeden-2-3d-r2.mp4, kaynak r16, yeni kapak).
+- Kural: Karakterlerin iyiliği ve dayanışması çay getirmek gibi servis dışı işlerle değil, mesleğin kendi işleriyle anlatılır (hasta çevirmek, damar yolu, doz kontrolü, dosya, pansuman). Yardım edenin kendi işinin yarım kalması gerçek bir derttir; karşılığında ona da biri yardım eder.
+
+### 34. Devirde kalan işler gerçek iş listesiyle gösterilir
+- Tarih: 28 Aralık 2026 · İçerik: 20 Ocak Reels (Hemşire Sözlüğü: bir şey yok) · Kullanıcının notu: "Çoktan damaryolu, eksik pansuman, tedavi arabası boş, yatış yapılmayan hasta dosyası bunlar üst üste gelsin ve karakter yığının altında kalsın en son teslim verene sinirlensin"
+- Uygulama: 28 Aralık, açılacak damar yolları, eksik pansumanlar, bomboş tedavi arabası ve yatışı yapılmamış dosya Zeynep'in üstüne yığılır, Zeynep altında kalır, sonda "Mert! Hani bir şey yoktu?!" der (reels/hemsire-sozlugu-4-3d-r2.mp4, kaynak r17).
+- Kural: Devirden kalan iş anlatılırken genel "yatış, ilaç, konsültasyon" yerine servisin gerçek eksikleri kullanılır: açılmamış damar yolu, yapılmamış pansuman, eksik tedavi arabası, yatışı yapılmamış dosya. Teslim alan, teslim verene kızabilir; kızgınlık kişisel hakarete dönmez, tanıdık bir servis anı olarak kalır.
