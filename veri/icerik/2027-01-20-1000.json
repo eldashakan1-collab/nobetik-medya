@@ -1,5 +1,5 @@
 {
- "aciklama": "\"Devirde bir şey yok\" dedi… Bunu devirde hep \"bir şey yok\" diyen arkadaşına gönder. 😅\n\nbir şey yok (deyim)\n1. Sözlükte: her şey yolunda.\n2. Serviste: henüz bakılmadı. 📂\n\n3 yeni yatış, sayılmamış ilaçlar, bir de konsültasyon. Saat daha 07:30.\n\nSenin devrindeki \"bir şey yok\" neler çıkardı? Yoruma yaz. 👇\n\nHemşire Sözlüğü 📚\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #hemşiresözlüğü #nöbetdevri #nöbetik",
+ "aciklama": "\"Devirde bir şey yok\" dedi… Bunu devirde hep \"bir şey yok\" diyen arkadaşına gönder. 😅\n\nbir şey yok (deyim)\n1. Sözlükte: her şey yolunda.\n2. Serviste: henüz bakılmadı. 📂\n\nAçılacak damar yolları, eksik pansumanlar, bomboş bir tedavi arabası, bir de yatışı yapılmamış hasta dosyası. Saat daha 07:30.\n\nSenin devrindeki \"bir şey yok\" neler çıkardı? Yoruma yaz. 👇\n\nHemşire Sözlüğü 📚\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #hemşiresözlüğü #nöbetdevri #nöbetik",
  "ai": true,
  "baslik": "Hemşire Sözlüğü: “Bir şey yok” dedi… sonra bunlar çıktı",
  "begeni": null,
@@ -17,12 +17,27 @@
    "t": "2026-12-24T18:40:30Z"
   },
   {
-   "t": "2026-12-27T14:55:44Z",
+   "not": "Konuşma sahnelerinde ağız hareketleri söylenen harfe göre yenilendi. Metin, ses ve gün aynı.",
    "olay": "revize edildi",
-   "not": "Konuşma sahnelerinde ağız hareketleri söylenen harfe göre yenilendi. Metin, ses ve gün aynı."
+   "t": "2026-12-27T14:55:44Z"
+  },
+  {
+   "not": "Çoktan damaryolu,eksik pansuman ,tedavi arabası boş ,yatış yapılmayan hasta dosyası bunlar üst üste gelsin ve  karekter yığının altında kalsın en son teslim verene sinirlensin",
+   "olay": "revize",
+   "t": "2026-12-28T07:59:48.291Z"
+  },
+  {
+   "not": "Açılacak damar yolları, eksik pansumanlar, bomboş tedavi arabası ve yatışı yapılmamış dosya Zeynep'in üstüne yığılır; altında kalır, sonda “Mert! Hani bir şey yoktu?!” diye kızar. Yeni ses (~90 kredi) ve video, kapak aynı. Kural 34.",
+   "olay": "revize uygulandı",
+   "t": "2026-12-28T08:25:00Z"
+  },
+  {
+   "not": "",
+   "olay": "sıraya alındı",
+   "t": "2026-12-28T08:25:00Z"
   }
  ],
- "guncelleme": "2026-12-27T14:55:44Z",
+ "guncelleme": "2026-12-28T08:25:00Z",
  "kapak": {
   "alt": "“Bir şey yok” dedi… sonra bunlar çıktı!",
   "id": "b0ae7be953e499d0fda426afe0412d7a",
@@ -30,9 +45,9 @@
  },
  "medya": [
   {
-   "alt": "3D animasyon: Sabah 07:30 devrinde Mert \"Devirde bir şey yok, kolay gelsin!\" der. Zeynep'in masasına sırayla üç yeni yatış dosyası, sayılmamış ilaç kolisi ve bir konsültasyon panosu düşer; Zeynep yorulur ve \"Bir şey yok muydu?\" der. Sözlük sayfası: bir şey yok, serviste henüz bakılmadı.",
-   "id": "28a419fdc8e27bbeef45f9ef7ec8f225",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/hemsire-sozlugu-4-3d-a.mp4",
+   "alt": "3D animasyon: Sabah 07:30 devrinde Mert \"Devirde bir şey yok, kolay gelsin!\" der. Zeynep'in üstüne sırayla serum torbaları, gazlı bez paketleri, bomboş bir tedavi arabası ve hasta dosyaları yığılır; Zeynep yığının altında kalır, sonra çıkıp \"Mert! Hani bir şey yoktu?!\" diye kızar. Sözlük sayfası: bir şey yok, serviste henüz bakılmadı.",
+   "id": "a98649ec4983815fa90950df9c1f552b",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/hemsire-sozlugu-4-3d-r2.mp4",
    "tip": "video"
   }
  ],

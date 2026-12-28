@@ -1,7 +1,7 @@
 {
- "aciklama": "Sözlük bu kelimede yanılıyor. 📖\n\nmola (isim)\n1. Sözlükte: işe verilen kısa ara.\n2. Serviste: oturduğun an çalan zil. 🔔\n\nBurak “Beş dakika molaya çıkıyorum” dedi. Serum bitti, telefon çaldı, doktor geldi. Çayı da soğudu. ☕\n\nBunu molası hep yarım kalan nöbet arkadaşına gönder. 😄\nSenin son molan kaç dakika sürdü? Yoruma yaz. 👇\n\nHemşire Sözlüğü 📚\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #hemşiresözlüğü #nöbet #nöbetik",
+ "aciklama": "Sözlük bu kelimede yanılıyor. 📖\n\ndinlenme (isim)\n1. Sözlükte: yorgunluğu almak için durmak.\n2. Serviste: oturduğun an biten şey. 🔔\n\nBurak “Beş dakika dinleneyim” dedi. Serum bitti, telefon çaldı… sonra mavi kod. Herkes 3 numaraya koştu. 🏃\n\nBunu dinlenmesi hep yarım kalan nöbet arkadaşına gönder. 💙\nSenin son dinlenmen kaç dakika sürdü? Yoruma yaz. 👇\n\nHemşire Sözlüğü 📚\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #hemşiresözlüğü #nöbet #nöbetik",
  "ai": true,
- "baslik": "Hemşire Sözlüğü: Sözlük bu kelimede yanılıyor (mola)",
+ "baslik": "Hemşire Sözlüğü: Sözlük bu kelimede yanılıyor (dinlenme)",
  "begeni": null,
  "begeniT": null,
  "durum": "onaylandi",
@@ -17,12 +17,27 @@
    "t": "2026-12-24T17:27:00Z"
   },
   {
-   "t": "2026-12-27T14:55:44Z",
+   "not": "Konuşma sahnelerinde ağız hareketleri söylenen harfe göre yenilendi. Metin, ses ve gün aynı.",
    "olay": "revize edildi",
-   "not": "Konuşma sahnelerinde ağız hareketleri söylenen harfe göre yenilendi. Metin, ses ve gün aynı."
+   "t": "2026-12-27T14:55:44Z"
+  },
+  {
+   "not": "Mola değil dinlenme olsun alan sakin 5 dakika dinleneyim diye başlasın en aradaki telefon serum bitti vs olsun son hep birlikte mavi kod 3 numara arrest oldu diye diyerek birisi gelsin ve  koşarak herkes odaya gitsin",
+   "olay": "revize",
+   "t": "2026-12-28T07:54:39.822Z"
+  },
+  {
+   "not": "Mola yerine dinlenme; Burak “Beş dakika dinleneyim” der, serum ve telefonla bölünür, sonda Ela “Mavi kod! 3 numara arrest!” der, herkes koşar. Yeni ses ve video (ElevenLabs ~95 kredi), kapak aynı. Kural 32.",
+   "olay": "revize uygulandı",
+   "t": "2026-12-28T08:25:00Z"
+  },
+  {
+   "not": "",
+   "olay": "sıraya alındı",
+   "t": "2026-12-28T08:25:00Z"
   }
  ],
- "guncelleme": "2026-12-27T14:55:44Z",
+ "guncelleme": "2026-12-28T08:25:00Z",
  "kapak": {
   "alt": "Sözlük bu kelimede yanılıyor!",
   "id": "cf04bd8367c8419b42e2c4bb286bfa84",
@@ -30,9 +45,9 @@
  },
  "medya": [
   {
-   "alt": "3D animasyon: Gece desko başında yorgun Burak “Beş dakika molaya çıkıyorum” deyip oturur. Her oturuşunda zil çalar: Zeynep serum için, Mert telefon için, Ela doktor için seslenir; Burak her seferinde kalkar ve biraz daha yorulur, çayı soğur. Sözlük sayfası: mola, serviste oturduğun an çalan zil.",
-   "id": "e8f844a4e3dbe581c7582076441c30c5",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/hemsire-sozlugu-2-3d-a.mp4",
+   "alt": "3D animasyon: Gece desko başında yorgun Burak “Beş dakika dinleneyim” deyip oturur. Zeynep serum, Mert telefon için seslenir; Burak her seferinde kalkar. Sonra Ela koşarak gelir: “Mavi kod! 3 numara arrest!” Herkes odaya koşar. Sözlük sayfası: dinlenme, serviste oturduğun an biten şey.",
+   "id": "bb8bea28391f252ee24e113d1e612dd3",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/hemsire-sozlugu-2-3d-r2.mp4",
    "tip": "video"
   }
  ],
