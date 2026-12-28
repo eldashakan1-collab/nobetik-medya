@@ -1,55 +1,66 @@
 {
- "tarih": "2026-12-28",
- "saat": "12:30",
- "tur": "POST",
- "baslik": "47.094 TL nöbet ödemesi kaç saat eder? (gündem)",
  "aciklama": "47.094 TL nöbet ödemesi kaç saat eder? 🧮 Gündemde rakam var, saat yok. Biz saati hesapladık.\n\nCevap: normal mesainin üstüne en az 183 saat. O da yoğun bakım, acil gibi artırımlı bir birimdeyse ve nöbetlerin hepsi geceyse. Diğer servislerde 274 ile 301 saat arası.\n\nKasım'ın normal mesaisi 168 saat. Toplamı en az 351 saat, yani 24 saatlik yaklaşık 15 tam gün. 🏥\n\nKendi hesabın için 3 adım ve saat ücretleri karelerde. Bordro günü lazım olur, kaydet. 📌\n\nBunu \"hemşireler çok kazanıyor\" diyen birine gönder. 💙\nSenin en yoğun ayın kaç saatti? Yoruma yaz. 👇\n\nHesap: gösterge 100 × katsayı 1,575512, yükseköğrenimli kadrolu hemşire, damga vergisi düşülmüş. Paylaşılan ödemenin gerçek saatini bilmiyoruz. Dayanak: 657 sayılı Kanun ek madde 33, 8. Dönem Toplu Sözleşme, Hazine ve Maliye Bakanlığı genelgesi (3 Temmuz 2026). Son kontrol: 28 Aralık 2026. Hukuki danışmanlık değildir.\n\n#hemşire #hemşirelik #nöbet #nöbetücreti #nöbetik",
- "medya": [
+ "baslik": "47.094 TL nöbet ödemesi kaç saat eder? (gündem)",
+ "durum": "onaylandi",
+ "gecmis": [
   {
-   "id": "128cb18ccb5b6add5ca4d6fe0b17e1bb",
-   "tip": "image",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-28-47bin-1-s.png",
-   "alt": "Kapak: Bu nöbet parası kaç saat eder? 47.094 TL"
+   "not": "Bunu bugün paylaş",
+   "olay": "revize",
+   "t": "2026-12-28T05:34:15.908Z"
   },
   {
-   "id": "c8475bdace171897439737ff36136c6d",
-   "tip": "image",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-28-47bin-2-s.png",
-   "alt": "Cevap: mesainin üstüne en az 183 saat"
-  },
-  {
-   "id": "a72fe264d1b660dc84d5894c7f816388",
-   "tip": "image",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-28-47bin-3-s.png",
-   "alt": "168 + 183 = 351 saat, yaklaşık 15 tam gün"
-  },
-  {
-   "id": "8fefee22e85f630ddf87ed190edb153f",
-   "tip": "image",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-28-47bin-4-s.png",
-   "alt": "Kendi hesabını 3 adımda yap"
-  },
-  {
-   "id": "f6d862dc9080a186e1ceef1ea2d5a182",
-   "tip": "image",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-28-47bin-5-s.png",
-   "alt": "Net saat ücretleri tablosu"
-  },
-  {
-   "id": "adf5ddbe08223700bdd4f6ab6d1a90cb",
-   "tip": "image",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-28-47bin-6-s.png",
-   "alt": "Gönder, dayanaklar ve son kontrol tarihi"
+   "olay": "düzeltildi",
+   "t": "2026-12-28T05:38:00Z",
+   "not": "Bugün 10:00’a alındı"
   }
  ],
- "durum": "bekliyor",
- "not": "",
- "seri": "mevzuat-molasi",
- "gecmis": [],
+ "guncelleme": "2026-12-28T05:38:00Z",
+ "medya": [
+  {
+   "alt": "Kapak: Bu nöbet parası kaç saat eder? 47.094 TL",
+   "id": "128cb18ccb5b6add5ca4d6fe0b17e1bb",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-28-47bin-1-s.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Cevap: mesainin üstüne en az 183 saat",
+   "id": "c8475bdace171897439737ff36136c6d",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-28-47bin-2-s.png",
+   "tip": "image"
+  },
+  {
+   "alt": "168 + 183 = 351 saat, yaklaşık 15 tam gün",
+   "id": "a72fe264d1b660dc84d5894c7f816388",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-28-47bin-3-s.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Kendi hesabını 3 adımda yap",
+   "id": "8fefee22e85f630ddf87ed190edb153f",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-28-47bin-4-s.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Net saat ücretleri tablosu",
+   "id": "f6d862dc9080a186e1ceef1ea2d5a182",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-28-47bin-5-s.png",
+   "tip": "image"
+  },
+  {
+   "alt": "Gönder, dayanaklar ve son kontrol tarihi",
+   "id": "adf5ddbe08223700bdd4f6ab6d1a90cb",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/gorseller/2026-12-28-47bin-6-s.png",
+   "tip": "image"
+  }
+ ],
  "metricool": [
   {
    "uuid": "-3909276052390719697"
   }
  ],
- "guncelleme": "2026-12-28T05:31:28Z"
+ "not": "",
+ "saat": "10:00",
+ "seri": "mevzuat-molasi",
+ "tarih": "2026-12-28",
+ "tur": "POST"
 }
