@@ -172,6 +172,26 @@
    "uyari": "Resmî görüş bulunmadan PAYLAŞILMAZ.",
    "son_kontrol": "2026-12-27",
    "icerik": ""
+  },
+  {
+   "id": "nobet-hesabi",
+   "konu": "Nöbet ücreti hesabı (47.094 TL gündemi)",
+   "dayanak": "657 sayılı Kanun ek madde 33; 8. Dönem Toplu Sözleşme; HMB genelgesi 3 Temmuz 2026",
+   "ozet": "Gösterge 90+10=100 × 1,575512; gece %10, artırımlı birim %50, bayram %25. Net 156,36 TL/saat.",
+   "kapsam": "Yükseköğrenimli kadrolu hemşire",
+   "kanca": "Bu nöbet parası kaç saat eder?",
+   "yururluk": "2026-07-01",
+   "kaynaklar": [
+    "https://www.lexpera.com.tr/karsilastirmasi/devlet-memurlari-kanunu-657/267/267/0/ek-madde-33",
+    "https://www.hepsen.org.tr/haberler/hizmet-kollarina-yonelik-mali-ve-sosyal-haklara-iliskin-2026-ve-2027-yillarini-kapsayan-8-donem-toplu-sozlesme-1926",
+    "https://www.alomaliye.com/memur-maas-katsayisi/",
+    "https://www.saglikpersonelihaber.net/temmuz-2026-saatlik-nobet-ucretleri-saglik-personeli-yeni-nobet-ucretleri-aciklandi"
+   ],
+   "puan": 94,
+   "durum": "paylasildi",
+   "uyari": "Ocak 2027'de katsayı değişir, rakamları yeniden hesapla. Bazı siteler göstergeyi hâlâ 90 alıyor.",
+   "son_kontrol": "2026-12-28",
+   "icerik": "2026-12-28-1230"
   }
  ]
 }
