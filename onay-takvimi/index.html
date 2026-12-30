@@ -872,7 +872,7 @@ async function ilhamYaz(yama){const r=db.collection("ayarlar").doc("ilham"),v=Ob
 function renderIlham(){const im=JSON.stringify([ilListe(),ilNot()]),box=$("ilhamKutu");if(im===ilhamImza)return;ilhamImza=im;box.textContent="";
   if(ilListe().length){box.append(el("h3","","Eklediğin profiller"));const ol=el("ol","kural-lst");
     ilListe().slice().reverse().forEach(p=>{bilgiSatir(ol,p.hesap,p.neden||"",p.durum==="incelendi"?"İncelendi":p.durum==="acilamadi"?"Claude bu profile ulaşamadı":"Claude çalışma saatinde inceleyecek",()=>ilhamYaz({liste:ilListe().filter(x=>x.id!==p.id)}));
-      const a=el("a","","Instagram'da aç");a.href="https://www.instagram.com/"+encodeURIComponent(String(p.hesap||"").replace(/^@/,""))+"/";a.target="_blank";a.rel="noopener";const d=ol.lastChild.firstChild;d.insertBefore(a,d.lastChild)});box.append(ol)}
+      const a=el("a","","Instagram'da aç");a.href="https://www.instagram.com/"+encodeURIComponent(String(p.hesap||"").replace(/^@/,""))+"/";a.target="_blank";a.rel="noopener";a.style.marginRight="16px";const d=ol.lastChild.firstChild;d.insertBefore(a,d.lastChild)});box.append(ol)}
   if(ilNot().length){box.append(el("h3","","Bunlardan aldığım ilham"));const ol=el("ol","kural-lst");
     ilNot().forEach(n=>bilgiSatir(ol,n.metin||"","",((n.kanit||[]).join(", ")||"Yanlışsa sil")+" · Silersen bir daha yazılmaz.",()=>ilhamYaz({notlar:ilNot().filter(x=>x.metin!==n.metin),silinen:((ilhamDoc&&ilhamDoc.silinen)||[]).concat([n.metin||""]).slice(-40)})));box.append(ol)}}
 async function ilhamEkle(){const ta=$("yeniIlham"),nd=$("ilhamNeden"),m=$("ilhamMsg"),b=$("ilhamEkle"),ham=ta.value.split(/[\s,;]+/).filter(Boolean);
