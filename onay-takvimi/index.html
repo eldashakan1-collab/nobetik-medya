@@ -289,7 +289,7 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
 /* firma alanları: kullanıcının firma panelindeki ölçüler (yazı 16px kalır ki iPhone dokununca yakınlaştırmasın; zoom ile küçülür) */
 .ayar-sol{gap:7px}.ayar-kutu .ayar-iki .ayar-sol label,.ayar-kutu .ayar-iki .mbas{font-size:12px;font-weight:600;line-height:1.25;gap:3px}.ayar-kutu .ayar-iki .ayar-sol input{zoom:.8;font:500 16px/1.2 Inter,sans-serif;letter-spacing:-.01em;height:34px;min-height:0;padding:3px 9px;border-radius:11px;min-width:0;box-sizing:border-box}
 .ayar-sag{gap:3px}.maskot-on{min-height:0;padding:4px}.maskot-on img{max-height:212px}
-.ayar-dug{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0}.ayar-dug .chip{padding:6px 2px;font-size:13px;letter-spacing:-.01em;line-height:1.2;border-radius:14px;min-height:54px}
+.ayar-dug{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:6px 0}.ayar-dug .chip{padding:6px 2px;font-size:13px;letter-spacing:-.01em;line-height:1.2;border-radius:14px;min-height:54px}
 .ayar-bolum{display:grid;gap:12px}
 </style>
 <div class="ayar-arka" id="ayarPanel" hidden><div class="ayar-kutu" id="ayarKutu" role="dialog" aria-modal="true" aria-labelledby="ayarBaslik" tabindex="-1">
@@ -305,7 +305,7 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
     <div class="ayar-sag"><span class="mbas">Maskot</span><button class="maskot-on" id="mUst" type="button" aria-label="Maskot: değiştir ya da kaldır" aria-expanded="false"><img id="mUstImg" alt="" hidden><span id="mUstYok">+ Maskot</span></button>
       <div class="mdug" id="mUstDug" hidden><button class="btn" id="mUstDegis" type="button">Değiştir</button><button class="btn" id="mUstKaldir" type="button">Kaldır</button><span class="msg" id="mUstMsg" role="status"></span></div></div>
   </div>
-  <div class="ayar-dug"><button class="chip" type="button" data-bolum="renk" aria-expanded="false" aria-controls="ab-renk">Marka renkleri</button><button class="chip" type="button" data-bolum="saat" aria-expanded="false" aria-controls="ab-saat">Çalışma saatleri</button><button class="chip" type="button" data-bolum="kural" aria-expanded="false" aria-controls="ab-kural">Kurallar</button><button class="chip" type="button" data-bolum="bilgi" aria-expanded="false" aria-controls="ab-bilgi">Bilgi</button></div>
+  <div class="ayar-dug"><button class="chip" type="button" data-bolum="renk" aria-expanded="false" aria-controls="ab-renk">Marka renkleri</button><button class="chip" type="button" data-bolum="saat" aria-expanded="false" aria-controls="ab-saat">Çalışma saatleri</button><button class="chip" type="button" data-bolum="kural" aria-expanded="false" aria-controls="ab-kural">Kurallar</button><button class="chip" type="button" data-bolum="bilgi" aria-expanded="false" aria-controls="ab-bilgi">Bilgi</button><button class="chip" type="button" data-bolum="ilham" aria-expanded="false" aria-controls="ab-ilham">İlham</button></div>
   <section class="ayar-bolum" id="ab-renk" hidden>
     <h3>Marka renkleri</h3>
     <div class="kucuk">Yeni içerikler bu renklerle hazırlanır. Renge dokunup değiştirebilir ya da kodunu yazabilirsin.</div>
@@ -338,6 +338,17 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
     <textarea id="yeniBilgi" class="pen-kural bilgi-ta" maxlength="4000"></textarea>
     <div class="actions"><button class="btn" id="bilgiEkle" type="button">Bilgi ekle</button><span class="msg" id="bilgiMsg" role="status"></span></div>
     <div id="bilgiKutu"></div>
+  </section>
+  <section class="ayar-bolum" id="ab-ilham" hidden>
+    <h3>İlham profilleri</h3>
+    <div class="kucuk">Tarzını beğendiğin Instagram profillerini ekle. Claude bunlardan yalnızca ilham alır; metin, görsel, video ya da fikir kopyalamaz.</div>
+    <label for="yeniIlham">Profil adı ya da bağlantısı</label>
+    <textarea id="yeniIlham" class="pen-kural" maxlength="1500" placeholder="@profil" autocapitalize="none" autocorrect="off" spellcheck="false"></textarea>
+    <div class="kucuk">Birden fazla profili virgülle ya da alt alta yaz.</div>
+    <label for="ilhamNeden">Neyini beğeniyorsun? (isteğe bağlı)</label>
+    <textarea id="ilhamNeden" class="pen-kural" maxlength="500"></textarea>
+    <div class="actions"><button class="btn" id="ilhamEkle" type="button">Profil ekle</button><span class="msg" id="ilhamMsg" role="status"></span></div>
+    <div id="ilhamKutu"></div>
   </section>
   <input type="file" id="mDosya" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
 </div></div>
@@ -821,7 +832,7 @@ async function ayarKaydet(){
   const ok=await ayarIs;ayarIs=null;if(!ok)return false;
   if(v!==ayarSurum)return ayarKaydet(); // kaydederken yeni değişiklik geldiyse onu da yaz
   ayarKirli=false;const t=new Date();cfgMsg("Kaydedildi · "+pad(t.getHours())+":"+pad(t.getMinutes()));ozetCiz();renderAllSeri();return true}
-$("cfgKaydet").onclick=()=>{renkHemen();if($("yeniBilgi").value.trim())bilgiEkle();ayarKaydet()};
+$("cfgKaydet").onclick=()=>{renkHemen();if($("yeniBilgi").value.trim())bilgiEkle();if($("yeniIlham").value.trim())ilhamEkle();ayarKaydet()};
 ["cfgNot","cfgBas","cfgFirma","cfgTel","cfgInsta","cfgWeb"].forEach(id=>$(id).addEventListener("input",kirli));
 function renderRules(){const box=$("cfgRules");box.textContent="";if(!rules.length){box.textContent="Henüz kural yok.";return}
   const ol=el("ol","kural-lst");
@@ -853,6 +864,27 @@ async function bilgiEkle(){const ta=$("yeniBilgi"),t=ta.value.trim(),m=$("bilgiM
   try{await bilgiYaz({liste:y});if(ta.value.trim()===t)ta.value="";boyla(ta);m.textContent="Eklendi. Claude saat başı okuyacak."}
   catch(e){m.textContent="Eklenemedi: "+errText(e)}finally{b.disabled=false}}
 $("bilgiEkle").onclick=bilgiEkle;$("yeniBilgi").addEventListener("input",()=>{$("bilgiMsg").textContent="";boyla($("yeniBilgi"))});
+// --- İlham: kullanıcının tarzını beğendiği Instagram profilleri (ayarlar/ilham); yalnızca ilham, kopya yok ---
+let ilhamDoc=null,ilhamImza="";
+const ilListe=()=>ilhamDoc&&Array.isArray(ilhamDoc.liste)?ilhamDoc.liste:[],ilNot=()=>ilhamDoc&&Array.isArray(ilhamDoc.notlar)?ilhamDoc.notlar:[];
+async function ilhamYaz(yama){const r=db.collection("ayarlar").doc("ilham"),v=Object.assign({},yama,{guncelleme:nowIso()});
+  if(ilhamDoc)await r.update(v);else await r.set(Object.assign({liste:[],notlar:[],silinen:[]},v));ilhamDoc=Object.assign({liste:[],notlar:[],silinen:[]},ilhamDoc,v);renderIlham()}
+function renderIlham(){const im=JSON.stringify([ilListe(),ilNot()]),box=$("ilhamKutu");if(im===ilhamImza)return;ilhamImza=im;box.textContent="";
+  if(ilListe().length){box.append(el("h3","","Eklediğin profiller"));const ol=el("ol","kural-lst");
+    ilListe().slice().reverse().forEach(p=>{bilgiSatir(ol,p.hesap,p.neden||"",p.durum==="incelendi"?"İncelendi":p.durum==="acilamadi"?"Claude bu profile ulaşamadı":"Claude çalışma saatinde inceleyecek",()=>ilhamYaz({liste:ilListe().filter(x=>x.id!==p.id)}));
+      const a=el("a","","Instagram'da aç");a.href="https://www.instagram.com/"+encodeURIComponent(String(p.hesap||"").replace(/^@/,""))+"/";a.target="_blank";a.rel="noopener";const d=ol.lastChild.firstChild;d.insertBefore(a,d.lastChild)});box.append(ol)}
+  if(ilNot().length){box.append(el("h3","","Bunlardan aldığım ilham"));const ol=el("ol","kural-lst");
+    ilNot().forEach(n=>bilgiSatir(ol,n.metin||"","",((n.kanit||[]).join(", ")||"Yanlışsa sil")+" · Silersen bir daha yazılmaz.",()=>ilhamYaz({notlar:ilNot().filter(x=>x.metin!==n.metin),silinen:((ilhamDoc&&ilhamDoc.silinen)||[]).concat([n.metin||""]).slice(-40)})));box.append(ol)}}
+async function ilhamEkle(){const ta=$("yeniIlham"),nd=$("ilhamNeden"),m=$("ilhamMsg"),b=$("ilhamEkle"),ham=ta.value.split(/[\s,;]+/).filter(Boolean);
+  if(!ham.length){m.textContent="Önce profil adını yaz.";return}if(!db){m.textContent="Bağlantı yok.";return}if(b.disabled)return;
+  const var_=new Set(ilListe().map(p=>p.hesap)),kotu=[],yeni=[];let tekrar=0;
+  ham.forEach((h,i)=>{const k=instaDuz(h).toLowerCase();if(!/^@[a-z0-9._]{1,30}$/.test(k)||/^@(p|reel|reels|stories|explore)$/.test(k)){kotu.push(h);return}if(var_.has(k)){tekrar++;return}var_.add(k);yeni.push({id:"i"+Date.now().toString(36)+i,hesap:k,neden:nd.value.trim(),t:nowIso(),durum:"yeni"})});
+  if(kotu.length){m.textContent="Eklenmedi, profil adı hatalı: "+kotu.slice(0,3).join(", ");return}if(!yeni.length){m.textContent=tekrar>1?"Bu profiller zaten ekli.":"Bu profil zaten ekli.";return}
+  if(ilListe().length+yeni.length>30){m.textContent="En fazla 30 profil eklenebilir. Önce birkaçını sil.";return}
+  b.disabled=true;m.textContent="Ekleniyor…";
+  try{await ilhamYaz({liste:ilListe().concat(yeni)});ta.value="";nd.value="";boyla(ta);boyla(nd);m.textContent=(yeni.length>1?yeni.length+" profil eklendi.":"Eklendi.")+" Claude çalışma saatinde inceleyecek."}
+  catch(e){m.textContent="Eklenemedi: "+errText(e)}finally{b.disabled=false}}
+$("ilhamEkle").onclick=ilhamEkle;["yeniIlham","ilhamNeden"].forEach(i=>$(i).addEventListener("input",()=>{$("ilhamMsg").textContent="";boyla($(i))}));
 // --- Marka: renkler, logo, maskot ---
 const RGRUP=[["ana","Ana marka rengi (Primary)","Markanın kimliğini temsil eder. Logo ve tasarımlarda öne çıkar."],["ikincil","İkincil renk (Secondary)","Ana rengi tamamlar ve tasarıma uyum sağlar."],["yardimci","Yardımcı renk (Accent)","Dikkat çekmek ve önemli detayları vurgulamak için kullanılır."],["arkaplan","Arka plan rengi (Background)","Instagram gönderilerinin zemininde kullanılır."],["notr","Nötr renk (Neutral)","Yazılar, çizgiler ve sade tasarımlar için kullanılır."]];
 let marka=null,markaKirli=false,markaTm=null,markaSira=Promise.resolve(true);
@@ -1109,11 +1141,11 @@ let sonImza="";
 use("db").then(d=>{
   db=d;
   if(!d){clearTimeout(timer);hata("Takvime erişilemedi (oturum açık değil).");return}
-  d.collection("ayarlar").onSnapshot(snap=>{const b=belgeler(snap),sy=b.find(x=>x._id==="sistem"),kr=b.find(x=>x._id==="kurallar"),bg=b.find(x=>x._id==="begeni"),is=b.find(x=>x._id==="istek"),sn=b.find(x=>x._id==="bilgi"),mk=b.find(x=>x._id==="marka");
+  d.collection("ayarlar").onSnapshot(snap=>{const b=belgeler(snap),sy=b.find(x=>x._id==="sistem"),kr=b.find(x=>x._id==="kurallar"),bg=b.find(x=>x._id==="begeni"),is=b.find(x=>x._id==="istek"),sn=b.find(x=>x._id==="bilgi"),il=b.find(x=>x._id==="ilham"),mk=b.find(x=>x._id==="marka");
     if(mk&&!markaKirli){const yeni=JSON.stringify([mk.renkler,mk.logolar,mk.maskotlar])!==JSON.stringify(marka&&[marka.renkler,marka.logolar,marka.maskotlar]);if(yeni){marka=JSON.parse(JSON.stringify(mk));ustLogo();if(ayarAcik()&&!$("mRenk").contains(document.activeElement))markaCiz()}}
     let yeniPen=false;if(sy&&!ayarKirli&&!ayarIs&&!(ayarAcik()&&$("ayarKutu").contains(document.activeElement)&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))){const p=penNorm(sy.pencereler);if(p&&JSON.stringify(p)!==JSON.stringify(pens)){pens=p;yeniPen=true}genelNot=sy.not||"";baslangic=sy.baslangic||"";senkron=sy.senkron||"";firma=typeof sy.firma==="string"?sy.firma:"Nöbetik";telefon=sy.telefon||"";insta=typeof sy.instagram==="string"?sy.instagram:"@nobetik";web=typeof sy.web==="string"?sy.web:"nobetik.com";firmaYaz();yeniPen=true}
     if(JSON.stringify(is||null)!==JSON.stringify(istek)){istek=is||null;ozetCiz()}
-    if(kr)rules=Array.isArray(kr.liste)?kr.liste:[];if(bg)begeniDoc=bg;if(sn){bilgiDoc=sn;renderBilgi()}
+    if(kr)rules=Array.isArray(kr.liste)?kr.liste:[];if(bg)begeniDoc=bg;if(sn){bilgiDoc=sn;renderBilgi()}if(il){ilhamDoc=il;renderIlham()}
     if(ayarAcik()){if(yeniPen)renderWin();renderRules()}if(gorunum==="begeniler")begeniCiz()},()=>{});
   d.collection("seri").onSnapshot(snap=>{seriler=belgeler(snap);renderAllSeri();render()},()=>{});
   d.collection("icerik").onSnapshot(snap=>{

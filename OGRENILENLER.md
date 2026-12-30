@@ -194,3 +194,8 @@ Nasıl çalışır:
 - Tarih: 28 Aralık 2026 · İçerik: 20 Ocak Reels (Hemşire Sözlüğü: bir şey yok) · Kullanıcının notu: "Çoktan damaryolu, eksik pansuman, tedavi arabası boş, yatış yapılmayan hasta dosyası bunlar üst üste gelsin ve karakter yığının altında kalsın en son teslim verene sinirlensin"
 - Uygulama: 28 Aralık, açılacak damar yolları, eksik pansumanlar, bomboş tedavi arabası ve yatışı yapılmamış dosya Zeynep'in üstüne yığılır, Zeynep altında kalır, sonda "Mert! Hani bir şey yoktu?!" der (reels/hemsire-sozlugu-4-3d-r2.mp4, kaynak r17).
 - Kural: Devirden kalan iş anlatılırken genel "yatış, ilaç, konsültasyon" yerine servisin gerçek eksikleri kullanılır: açılmamış damar yolu, yapılmamış pansuman, eksik tedavi arabası, yatışı yapılmamış dosya. Teslim alan, teslim verene kızabilir; kızgınlık kişisel hakarete dönmez, tanıdık bir servis anı olarak kalır.
+
+### 35. İlham profillerinden yalnızca ilham alınır, kopya kesinlikle yok
+- Tarih: 30 Aralık 2026 · Panel: Ayarlar → İlham · Kullanıcının kararı: "Burdan kesinlikle kopyalamasın sadece ilham alsın"
+- Kural: `ayarlar/ilham`daki profillerden yalnızca genel ilkeler öğrenilir (konu alanı, kanca türü, tempo, düzen mantığı, ton). Cümle, başlık, açıklama, görsel, video, ses, karakter, çekim sırası ya da özgün bir fikir/format alınmaz; çeviri ve "biraz değiştirilmiş" hâli de kopyadır. Profilin medyası indirilip kullanılmaz, profil adı içerikte geçmez.
+- Kopya testi: içerik ile kaynak gönderi yan yana konduğunda "bundan alınmış" denebiliyorsa içerik baştan yazılır. Bir içerik tek bir gönderiye dayanmaz; en az iki farklı ilke ile kendi bilgimiz (kural 25) birleştirilir.

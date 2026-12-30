@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-28T05:36:00Z",
+ "guncelleme": "2026-12-30T19:15:00Z",
  "liste": [
   {
    "baslik": "1. \"Gündüz/gece dengesi\" diye bir özellik YOK",
@@ -53,7 +53,7 @@
   },
   {
    "baslik": "11. Karakterler: Ela, Burak, Zeynep, Mert; üretim Kling AI ile",
-   "metin": "Yeni her içerikte karakter olarak yalnızca bu dört karakter kullanılır (Kling'de kayıtlı). Eski Defne/Can/Selin çizimleri yeni içerikte kullanılmaz. Görsel ve video Kling AI ile üretilir; tarz referans sayfalarındaki 3B animasyon çizgi film tarzıdır, bu içeriklerde flat zorunluluğu uygulanmaz (marka şeridi, yazı katmanı ve diğer kurallar geçerli). Kural 6 uygulanır: yapay zekâ cümlesi + ai:true. Her karakter kişiliğine ve hikâyedeki rolüne uygun sahnede kullanılır. Reels’ler Kling kredisi beklemez, 3D atölyesiyle üretilir (kural 15). Gönderi, karusel ve Story’de karakterlerin hazır görselleri kullanılır; Kling yalnızca kredi varsa ve maliyeti sen onaylarsan devreye girer.",
+   "metin": "Yeni her içerikte karakter olarak yalnızca servisin karakterleri kullanılır (28 Aralık'tan beri 8 kişi, kural 31). Eski Defne/Can/Selin çizimleri yeni içerikte kullanılmaz. Görsel ve video Kling AI ile üretilir; tarz referans sayfalarındaki 3B animasyon çizgi film tarzıdır, bu içeriklerde flat zorunluluğu uygulanmaz (marka şeridi, yazı katmanı ve diğer kurallar geçerli). Kural 6 uygulanır: yapay zekâ cümlesi + ai:true. Her karakter kişiliğine ve hikâyedeki rolüne uygun sahnede kullanılır. Reels’ler Kling kredisi beklemez, 3D atölyesiyle üretilir (kural 15). Gönderi, karusel ve Story’de karakterlerin hazır görselleri kullanılır; Kling yalnızca kredi varsa ve maliyeti sen onaylarsan devreye girer.",
    "tarih": "21 Aralık 2026"
   },
   {
@@ -118,7 +118,7 @@
   },
   {
    "baslik": "24. Hemşireler birbirine \"hocam\" demez; sorumluya \"abla/abi\" denir",
-   "metin": "Balon, seslendirme, açıklama ve mesajlarda hemşireler birbirine isimleriyle seslenir: Ela, Burak, Zeynep, Mert. Adı olmayan sorumlu hemşireye \"abla\" (erkekse \"abi\") denir; yeni ad uydurulmaz.",
+   "metin": "Balon, seslendirme, açıklama ve mesajlarda hemşireler birbirine isimleriyle seslenir. Sorumlu hemşire Merve'dir, ona \"Merve abla\" denir; başka yeni ad uydurulmaz.",
    "tarih": "27 Aralık 2026"
   },
   {
@@ -128,7 +128,7 @@
   },
   {
    "baslik": "26. Her hikâye mutlu sonla bitmez",
-   "metin": "Eleman yetersizliği, son dakika raporu gibi dertler her içerikte sihirli biçimde çözülmez; bazen kimse bulunamaz. Sonlar dönüşümlüdür: bazen sıcak ve mizahi, bazen buruk ve gerçekçi. Buruk sonda suçlama yoktur, dayanışma dili vardır.",
+   "metin": "Eleman yetersizliği, son dakika raporu gibi dertler her içerikte sihirli biçimde çözülmez; bazen kimse bulunamaz. Sonlar dönüşümlüdür: bazen sıcak ve mizahi, bazen buruk ve gerçekçi. Buruk sonda suçlama yoktur, dayanışma dili vardır. Hikâyelerdeki karakterler Nöbetik'i kullanmaz: liste yapmanın zorluğu (ay ortasında değişen liste, rapor, istekler, değişimler) hikâyede gerçek bir dert olarak ayrıntısıyla gösterilir, uygulamayla çözülmez.",
    "tarih": "27 Aralık 2026"
   },
   {
@@ -150,6 +150,31 @@
    "baslik": "30. Gündem içeriği öne geçer, aynı konudaki planlı içerik haftaya kayar",
    "metin": "Gündem içeriği aynı gün ana saatte paylaşılır. Aynı gün aynı konuda iki içerik çıkmaz; planlı olan ertesi haftanın boş yerine taşınır, eskiyen ifadeleri düzeltilir ve yayından önce yeniden doğrulanır.",
    "tarih": "28 Aralık 2026"
+  },
+  {
+   "baslik": "31. Servis 8 kişi; her içeriğe yalnızca uygun karakterler girer",
+   "metin": "Karakterler: Ela, Burak, Zeynep, Mert, Deniz, Alp, Selin ve sorumlu hemşire Merve. Her içeriğe yalnızca hikâyenin gerektirdiği karakterler konur; tek kişilik hikâye tek karakterle anlatılır, kalabalık için karakter eklenmez. Yeni dört karakterin kesim görselleri ve sesleri hazır olana kadar onları gerektiren içerik sıraya alınmaz; sıradaki hazır içerikler değişmez.",
+   "tarih": "28 Aralık 2026"
+  },
+  {
+   "baslik": "32. Serviste \"mola\" değil \"dinlenme\" denir",
+   "metin": "Hemşirelerin ara vermesi \"mola\" diye değil \"dinlenme\" diye anlatılır. Servis hikâyeleri gerçek acil durumla (mavi kod gibi) kesilebilir; o an mizah durur, ekip birlikte koşar. Acil an alay konusu yapılmaz.",
+   "tarih": "28 Aralık 2026"
+  },
+  {
+   "baslik": "33. Yardım, hemşirelik işleri üzerinden gösterilir",
+   "metin": "Karakterlerin iyiliği çay getirmek gibi servis dışı işlerle değil, mesleğin kendi işleriyle anlatılır: hasta çevirmek, damar yolu, doz kontrolü, dosya, pansuman. Yardım edenin kendi işi yarım kalır; ona da biri yardım eder.",
+   "tarih": "28 Aralık 2026"
+  },
+  {
+   "baslik": "34. Devirde kalan işler gerçek iş listesiyle gösterilir",
+   "metin": "Devirden kalan iş anlatılırken servisin gerçek eksikleri kullanılır: açılmamış damar yolu, yapılmamış pansuman, eksik tedavi arabası, yatışı yapılmamış dosya. Teslim alan, teslim verene kızabilir; kızgınlık hakarete dönmez.",
+   "tarih": "28 Aralık 2026"
+  },
+  {
+   "baslik": "35. İlham profillerinden yalnızca ilham alınır, kopya kesinlikle yok",
+   "metin": "Ayarlar → İlham’daki profillerden yalnızca genel ilkeler öğrenilir. Cümle, başlık, görsel, video, ses ya da özgün fikir alınmaz; biraz değiştirilmiş hâli de kopyadır. Kaynağıyla yan yana konunca “bundan alınmış” denebilecek içerik baştan yazılır.",
+   "tarih": "30 Aralık 2026"
   }
  ]
 }

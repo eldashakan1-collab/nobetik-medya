@@ -161,3 +161,9 @@ Kullanıcı: "Bu mantıkta bir tane de hemşirelikle ilgili bilgi içeren içeri
 - "You have reached your Metricool account limit" hatasında kullanıcıya video ya da görsel, kapak ve açıklama verilir; kullanıcı kendisi paylaşır. İçerik kullanıcıya sorulmadan ileri tarihe ikinci kez planlanmaz.
 - Kullanıcı "paylaştım" deyince kayıt `yayinlandi`, tarih o gün olur; Metricool kimliği kayıttan çıkarılır. Instagram bağlantısı rakamlar gelince (IGRE06/IGPO06, metin eşleşmesi) `link` alanına yazılır.
 - Metricool'da kalan taslak (30 Ara Reels'i, uuid -6477689827786341063, 27 Ocak) ASLA yayına alınmaz; zaten paylaşıldı.
+
+## İlham profilleri (30 Aralık 2026, kullanıcı kararı)
+- Panel: Ayarlar → **İlham**. `ayarlar/ilham` = {`liste` [{`id`, `hesap` "@ad", `neden`, `t`, `durum` "yeni"|"incelendi"|"acilamadi"}], `notlar` [{`metin`, `kanit` [hesap], `t`}], `silinen` [metin], `guncelleme`}. Belge yoksa adımı geç.
+- Yalnızca çalışma penceresinde, üretimden önce: "yeni" profilleri incele. Önce `neden` alanı ve ücretsiz yollar (WebSearch/WebFetch). vidIQ `vidiq_ig_profile_reels` profil başına 5 kredidir: kullanıcı onayı (kural 8) yoksa ÇAĞIRMA. Hiçbir bilgiye ulaşılamazsa durum "acilamadi"; görmediğin profil hakkında not uydurma.
+- Notlar: en fazla 12 kısa, genel ilke ("İlk karede tek soru sorar" gibi). Gönderinin cümlesi ya da özgün fikri nota yazılmaz. `silinen`deki not bir daha yazılmaz; dayanağı listeden silinen not çıkarılır. update + ifVersion; `silinen` ve öteki alanlar korunur.
+- Üretimde: OGRENILENLER kural 35 (kopya testi). Marka, karakter, doğrulanmış iddia ve beğeni notları ilhamdan önce gelir.
