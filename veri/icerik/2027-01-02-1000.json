@@ -4,7 +4,7 @@
  "baslik": "Hemşire Sözlüğü: Bu kelime 40 dakika sürüyor (yeni seri)",
  "begeni": null,
  "begeniT": null,
- "durum": "onaylandi",
+ "durum": "yayinlandi",
  "gecmis": [
   {
    "not": "",
@@ -37,17 +37,47 @@
    "t": "2026-12-24T12:38:17Z"
   },
   {
-   "t": "2026-12-27T14:55:44Z",
+   "not": "9/10 (eski hâli)",
    "olay": "puan",
-   "not": "9/10 (eski hâli)"
+   "t": "2026-12-27T14:55:44Z"
   },
   {
-   "t": "2026-12-27T14:55:44Z",
+   "not": "Konuşma sahnelerinde ağız hareketleri söylenen harfe göre yenilendi. Metin, ses ve gün aynı.",
    "olay": "revize edildi",
-   "not": "Konuşma sahnelerinde ağız hareketleri söylenen harfe göre yenilendi. Metin, ses ve gün aynı."
+   "t": "2026-12-27T14:55:44Z"
+  },
+  {
+   "not": "Metricool: hesap limiti doldu (You have reached your Metricool account limit).",
+   "olay": "yayınlanamadı",
+   "t": "2026-12-30T08:03:00Z"
+  },
+  {
+   "not": "2026-12-30",
+   "olay": "yeniden planlandı",
+   "t": "2026-12-30T08:03:00Z"
+  },
+  {
+   "not": "Kullanıcı isteğiyle bugün 11:10'a alındı",
+   "olay": "sıraya alındı",
+   "t": "2026-12-30T08:06:00Z"
+  },
+  {
+   "not": "Metricool: hesap limiti doldu (2. deneme, 30 Ara 11:10).",
+   "olay": "yayınlanamadı",
+   "t": "2026-12-30T09:05:00Z"
+  },
+  {
+   "not": "2026-12-30 11:10 → 2027-01-27 10:00; \"Yeni seri\" ifadesi uymadığı için revize, Metricool'da taslak",
+   "olay": "yeniden planlandı",
+   "t": "2026-12-30T09:05:00Z"
+  },
+  {
+   "olay": "yayınlandı",
+   "t": "2026-12-30T15:07:00Z",
+   "not": "Metricool limiti dolu olduğu için kullanıcı Instagram’dan kendisi paylaştı (saat, haber verdiği andır)"
   }
  ],
- "guncelleme": "2026-12-27T14:55:44Z",
+ "guncelleme": "2026-12-30T15:07:00Z",
  "kapak": {
   "alt": "Hemşireye bunu söyleme!",
   "id": "517e369fe169c8632bb0614b02d60c48",
@@ -61,13 +91,9 @@
    "tip": "video"
   }
  ],
- "metricool": [
-  {
-   "uuid": "-6477689827786341063"
-  }
- ],
+ "metricool": [],
  "not": "",
- "saat": "10:00",
+ "saat": "18:07",
  "seri": "hemsire-sozlugu",
  "tarih": "2026-12-30",
  "tur": "REEL"

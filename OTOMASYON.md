@@ -156,3 +156,8 @@ Kullanıcı: "Bu mantıkta bir tane de hemşirelikle ilgili bilgi içeren içeri
 - **Yasak**: ilaç dozu, tedavi ya da teşhis önerisi, "bunu mutlaka yap" dili, hasta görüntüsü, meslektaşı hatalı gösterme. Son karede ve açıklamada: "Genel bilgidir; kurumunun protokolü ve hekim istemi esastır."
 - **Biçim**: 1. kare tahmin sorusu (A/B/C ya da doğru mu yanlış mı), 2. cevap, sonra kaydedilecek kısa kontrol listesi, son kare gönder + "harfini yaz" + kaynak + son kontrol tarihi. Biçim haftadan haftaya değişir.
 - Örnek: tasarim/onay/2026-12-31-cepnotu-tansiyon.html
+
+## Metricool limiti dolunca elle paylaşım (30 Aralık 2026)
+- "You have reached your Metricool account limit" hatasında kullanıcıya video ya da görsel, kapak ve açıklama verilir; kullanıcı kendisi paylaşır. İçerik kullanıcıya sorulmadan ileri tarihe ikinci kez planlanmaz.
+- Kullanıcı "paylaştım" deyince kayıt `yayinlandi`, tarih o gün olur; Metricool kimliği kayıttan çıkarılır. Instagram bağlantısı rakamlar gelince (IGRE06/IGPO06, metin eşleşmesi) `link` alanına yazılır.
+- Metricool'da kalan taslak (30 Ara Reels'i, uuid -6477689827786341063, 27 Ocak) ASLA yayına alınmaz; zaten paylaşıldı.
