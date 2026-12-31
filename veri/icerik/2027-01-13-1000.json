@@ -1,5 +1,5 @@
 {
- "aciklama": "\"Hemen geliyorum\" kaç dakika sürer? Bunu \"hemen\" deyip 24 dakika sonra gelen nöbet arkadaşına gönder. 😄\n\nhemen (zarf)\n1. Sözlükte: beklemeden, şimdi.\n2. Serviste: sıradaki üç işten sonra. ⏱️\n\n03:17'de zil çaldı. Sonra ilaç, telefon, doktor… Ela 03:41'de geldi.\n\nSenin \"hemen\"in kaç dakika sürüyor? Yoruma yaz. 👇\n\nHemşire Sözlüğü 📚\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #hemşiresözlüğü #nöbet #nöbetik",
+ "aciklama": "\"Hemen geliyorum\" kaç dakika sürer? Bunu çaya \"hemen\" deyip 24 dakika sonra hâlâ gelmeyen nöbet arkadaşına gönder. 😄\n\nhemen (zarf)\n1. Sözlükte: beklemeden, şimdi.\n2. Serviste: sıradaki üç işten sonra. ⏱️\n\n03:17'de Zeynep çaya çağırdı. Sonra ilaç, telefon, doktor… 03:41'de telefon yine çaldı: “Ela… hemen demiştin.” ☕\n\nSenin \"hemen\"in kaç dakika sürüyor? Yoruma yaz. 👇\n\nHemşire Sözlüğü 📚\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #hemşiresözlüğü #nöbet #nöbetik",
  "ai": true,
  "baslik": "Hemşire Sözlüğü: “Hemen geliyorum” kaç dakika? (hemen)",
  "begeni": null,
@@ -17,12 +17,22 @@
    "t": "2026-12-24T18:27:30Z"
   },
   {
-   "t": "2026-12-27T14:55:44Z",
+   "not": "Konuşma sahnelerinde ağız hareketleri söylenen harfe göre yenilendi. Metin, ses ve gün aynı.",
    "olay": "revize edildi",
-   "not": "Konuşma sahnelerinde ağız hareketleri söylenen harfe göre yenilendi. Metin, ses ve gün aynı."
+   "t": "2026-12-27T14:55:44Z"
+  },
+  {
+   "not": "İlk olarak bir arkadaşı telefondan çaya çağırsın hemen geliyorum desin sonra arka arkaya işler gelsin obalara hemen demesin tamam desin en son arkadaşı arasın hemen demiştin desin sitemli bir şekilde",
+   "olay": "revize",
+   "t": "2026-12-31T03:57:16.073Z"
+  },
+  {
+   "t": "2026-12-31T05:07:18Z",
+   "olay": "revize edildi",
+   "not": "Zeynep telefonla çaya çağırıyor, Ela yalnız ona “Hemen geliyorum” diyor; işlere “Tamam”. Sonda Zeynep sitemle arıyor: “Ela… hemen demiştin.”"
   }
  ],
- "guncelleme": "2026-12-27T14:55:44Z",
+ "guncelleme": "2026-12-31T05:07:18Z",
  "kapak": {
   "alt": "“Hemen geliyorum” kaç dakika sürer?",
   "id": "c7f3b342af75a36a5473e00f104d13e4",
@@ -30,9 +40,9 @@
  },
  "medya": [
   {
-   "alt": "3D animasyon: Gece 03:17'de zil çalar, Ela \"Hemen geliyorum!\" der. Zeynep ilaç, Mert telefon, Burak doktor için seslenir; Ela her seferinde \"Hemen!\" der ve saat ilerledikçe yorulur. 03:41'de \"Geldim!\" der. Sözlük sayfası: hemen, serviste sıradaki üç işten sonra.",
-   "id": "3f4602291f36199759d33fbda4bf5daa",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/hemsire-sozlugu-3-3d-a.mp4",
+   "alt": "3D animasyon: Gece 03:17'de Zeynep telefonla Ela'yı çaya çağırır, Ela “Hemen geliyorum!” der. Arka arkaya ilaç, telefon ve doktor işi gelir; Ela her birine “Tamam” der ve yorulur. 03:41'de Zeynep yeniden arar, sitemle “Ela… hemen demiştin” der. Sözlük sayfası: hemen, serviste sıradaki üç işten sonra.",
+   "id": "2181ee97299e372cdf4825be81fde386",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/hemsire-sozlugu-3-3d-r2.mp4",
    "tip": "video"
   }
  ],

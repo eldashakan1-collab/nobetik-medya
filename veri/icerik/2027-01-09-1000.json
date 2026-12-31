@@ -1,5 +1,5 @@
 {
- "aciklama": "Bu 4 hemşire bir şey saklıyor. Işıklar sönünce görünüyor. 💙\n\nHerkes Burak’a yaslanır. Onun kime yaslandığını kimse sormaz.\n\nBunu nöbette hep gülen, ama hiç anlatmayan arkadaşına gönder. Yanına da şunu yaz: “Sen nasılsın?”\n\nServisinde herkesin yaslandığı kişi kim? Yorumda etiketle. 👇\n\nYeni seri: Kimse Görmeden\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #nöbet #nöbetarkadaşı #kimsegörmeden",
+ "aciklama": "Bu 4 hemşire bir şey saklıyor. Işıklar sönünce görünüyor. 💙\n\nZeynep’in masada soğuyan çayı.\nMert’in nöbet bitince yazdığı notlar.\nBurak’ın o gün ilk kez oturuşu.\nEla’nın çıkmadan önce her odaya yeniden bakışı.\n\nBunu emeğini gördüğün nöbet arkadaşına gönder. Yanına da şunu yaz: “Emeğini görüyorum.”\n\nSenin serviste kimsenin görmediği işin ne? Yoruma yaz. 👇\n\nYeni seri: Kimse Görmeden\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #nöbet #nöbetarkadaşı #kimsegörmeden",
  "ai": true,
  "baslik": "Kimse Görmeden: Bu 4 hemşire bir şey saklıyor (yeni seri)",
  "begeni": 7,
@@ -32,17 +32,32 @@
    "t": "2026-12-24T10:43:08Z"
   },
   {
-   "t": "2026-12-24T12:38:17Z",
+   "not": "2027-01-09",
    "olay": "kapak ve açıklama yenilendi, yeni sıklığa göre öne alındı",
-   "not": "2027-01-09"
+   "t": "2026-12-24T12:38:17Z"
+  },
+  {
+   "not": "Bunu kişisel hayat yerine iş hayatı hemşirelikle ilgili olabilir taze iyi",
+   "olay": "revize",
+   "t": "2026-12-31T03:53:06.493Z"
+  },
+  {
+   "t": "2026-12-31T05:07:18Z",
+   "olay": "revize edildi",
+   "not": "Sırlar kişisel hayattan iş hayatına çevrildi: soğuyan çay, nöbet sonu notları, ilk kez oturmak, odalara son bakış. Kapanış “Emeğini görüyorum.”"
   }
  ],
- "guncelleme": "2026-12-24T12:38:17Z",
+ "guncelleme": "2026-12-31T05:07:18Z",
+ "kapak": {
+  "alt": "Gülüyor… ama bir şey saklıyor",
+  "id": "166b9692effc993698cc354b9fce291d",
+  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2027-01-03-guluyor-ama.jpg"
+ },
  "medya": [
   {
-   "alt": "3D animasyon: Ela, Burak, Zeynep ve Mert birbirine kaçamak bakar; başlık “Bu 4 hemşire bir şey saklıyor.” Işıklar sönünce kimsenin görmediği anlar görünür: Zeynep’in çekmecesindeki çocuk resmi, Mert’in sessizliği, Burak’ın yalnızlığı, Ela’nın koridorda duruşu. Kapanış: Bugün nöbet arkadaşına bir sor: Sen nasılsın?",
-   "id": "3d2f68c1cab732e6a202e364ca9c2dfc",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/kimse-gormeden-1-3d.mp4",
+   "alt": "3D animasyon: Ela, Burak, Zeynep ve Mert birbirine kaçamak bakar; başlık “Bu 4 hemşire bir şey saklıyor.” Işıklar sönünce işin görünmeyen yanı çıkar: Zeynep’in soğuyan çayı, Mert’in nöbet sonunda yazdığı notlar, Burak’ın o gün ilk kez oturması, Ela’nın çıkmadan önce odalara yeniden bakması. Kapanış: Bugün nöbet arkadaşına bir söyle: Emeğini görüyorum.",
+   "id": "50d3d3c1cbba9280c3ef3b313f1e9d03",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/kimse-gormeden-1-3d-r2.mp4",
    "tip": "video"
   }
  ],
@@ -55,11 +70,5 @@
  "saat": "10:00",
  "seri": "kimse-gormeden",
  "tarih": "2027-01-03",
- "tur": "REEL",
- "sabit": false,
- "kapak": {
-  "id": "166b9692effc993698cc354b9fce291d",
-  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2027-01-03-guluyor-ama.jpg",
-  "alt": "Gülüyor… ama bir şey saklıyor"
- }
+ "tur": "REEL"
 }

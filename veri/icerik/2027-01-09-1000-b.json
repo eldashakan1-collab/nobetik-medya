@@ -1,5 +1,5 @@
 {
- "aciklama": "06:10'da telefon titredi. Bunu sabah telefonu hiç susmayan sorumluna gönder. 📱\n\nZeynep'in ateşi 39, gelemiyor. Sorumlu sırayla arıyor:\nMert gece nöbetinden yeni çıkmış. 😴\nEla gelir ama öğlen çıkması lazım. ⏰\nBurak şehir dışında. 📵\n\n06:24. Gelebilecek kimse yok. Bugün bir kişi eksik çalışılacak. 💙\n\nSenin sabah telefonun kaçta çaldı? Saati yoruma yaz. 👇\n\nSorumlunun Masası 🗂️\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #sorumluhemşire #nöbetlistesi #nöbet #nöbetik",
+ "aciklama": "06:10'da telefon titredi. Bunu sabah telefonu hiç susmayan sorumluna gönder. 📱\n\nZeynep'in ateşi 39, gelemiyor. Sorumlu sırayla arıyor:\nMert gece nöbetinden yeni çıkmış. 😴\nEla gelir ama öğlen çıkması lazım. ⏰\nBurak şehir dışında. 📵\n\n06:24. Gelebilecek kimse yok. Bugün bir kişi eksik çalışılacak.\n\nPeki bu durum kimin suçu? Yoruma yaz. 👇\n\nSorumlunun Masası 🗂️\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #sorumluhemşire #nöbetlistesi #nöbet #nöbetik",
  "ai": true,
  "baslik": "Sorumlunun Masası: 06:10'da telefon titredi",
  "begeni": null,
@@ -32,12 +32,22 @@
    "t": "2026-12-26T23:16:30Z"
   },
   {
-   "t": "2026-12-27T14:55:44Z",
+   "not": "Konuşma sahnelerinde ağız hareketleri söylenen harfe göre yenilendi. Metin, ses ve gün aynı.",
    "olay": "revize edildi",
-   "not": "Konuşma sahnelerinde ağız hareketleri söylenen harfe göre yenilendi. Metin, ses ve gün aynı."
+   "t": "2026-12-27T14:55:44Z"
+  },
+  {
+   "not": "En son şu soruyu sorsun peki bu durum kimin suçu",
+   "olay": "revize",
+   "t": "2026-12-31T03:54:47.112Z"
+  },
+  {
+   "t": "2026-12-31T05:07:18Z",
+   "olay": "revize edildi",
+   "not": "Kapanış sorusu “Peki bu durum kimin suçu?” oldu (ses, yazı, açıklama)."
   }
  ],
- "guncelleme": "2026-12-27T14:55:44Z",
+ "guncelleme": "2026-12-31T05:07:18Z",
  "kapak": {
   "alt": "06:10'da gelen mesaj…",
   "id": "b90d85cffe5d6e38d644dfa0845a779a",
@@ -45,9 +55,9 @@
  },
  "medya": [
   {
-   "alt": "3D animasyon: Sabah 06:10'da masadaki telefon titrer; Zeynep ateşi olduğu için gelemeyeceğini yazar. Sorumlu sırayla arar: yorgun Mert gece nöbetinden yeni çıkmıştır, Ela öğlen çıkması gerektiğini söyler, Burak şehir dışındadır. Saat 06:24: gelebilecek kimse yoktur, servis bugün bir kişi eksik çalışacaktır.",
-   "id": "7860a19c513f8e6795ce64565611ff04",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/sorumlunun-masasi-3-3d-r2-a.mp4",
+   "alt": "3D animasyon: Sabah 06:10'da masadaki telefon titrer; Zeynep ateşi olduğu için gelemeyeceğini yazar. Mert gece nöbetinden yeni çıkmıştır, Ela öğlen çıkması gerektiğini söyler, Burak şehir dışındadır. Saat 06:24: servis bir kişi eksik çalışacaktır. Kapanış sorusu: Peki bu durum kimin suçu?",
+   "id": "07dd73b46ac85b63154769655cd15156",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/sorumlunun-masasi-3-3d-r3.mp4",
    "tip": "video"
   }
  ],
