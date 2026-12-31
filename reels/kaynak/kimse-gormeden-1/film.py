@@ -89,11 +89,11 @@ class Sahne:
         return ustune(im,s.k.ciz(t,s.o,s.x0,s.y0,z=1.0+.055*eio(u),cx=cx,cy=cy))
 B2=Sahne('burak-oturan','burak',1.30,-190,300,(.62,.44,.33),(700,420,760,760,.34,1.30),(.92,.70,.58),(740,330,620,720,.40,1.45),(10,230),(690,430),420,980,.55,faz=.4)
 E1=Sahne('ela-arka','ela',1.72,-4,110,(.66,.47,.35),(316,330,420,640,.30,1.45),(.90,.68,.56),(316,250,300,620,.38,1.35),(6,150),(316,240),260,760,.5,faz=1.)
-RS=premul(kazanc(oku(BU+'resim.png'),(.88,.80,.78),doy=.92))
+CAY=F3.Sprite(next(p for p in(BU+'../../../tools/sahne3d/e2/','/home/claude/b3d/e2/') if os.path.isdir(p))+'cay2.png')     # 31 Aralik: sir is hayatindan, masada soguyan cay
 def resim(im,t):
     u=(t-7.28)/.62
     if u<=0: return im
-    e=eo(u); r=6+16*(1-e)+.8*math.sin(t*1.5); y=858+90*(1-e)+4*math.sin(t*1.1); return ustune(im,yerlestir(RS,.47,634+520*(1-e),y,rot=r,piv=(450,450)))
+    e=eo(u); k=CAY.katman(850+420*(1-e),1190,.80,kok=(.5,.93)); k=(k[0],k[1],cv2.convertScaleAbs(k[2],alpha=1.)); k[2][...,:3]=cv2.multiply(k[2][...,:3],np.full_like(k[2][...,:3],(205,180,165)),scale=1/255); F3.golge(im,k,14,16,18,.5); return F3.bas(im,k)
 # ---------- izgara
 HB={'zeynep':(0,0,812),'mert':(540,0,812),'burak':(0,1112,808),'ela':(540,1112,808)}
 PG={'zeynep':(.505,-62,226),'mert':(.505,-46,226),'burak':(.49,-14,22),'ela':(.49,-70,26)}
@@ -147,23 +147,23 @@ def logo(im,a):
     if a<=0: return im
     d=cv2.convertScaleAbs(LK,alpha=min(a,1)); h,w=d.shape[:2]; x=(W-w)//2; y=1112-h//2; r=im[y:y+h,x:x+w]; im[y:y+h,x:x+w]=cv2.add(cv2.multiply(r,cv2.merge([255-d[...,3]]*3),scale=1/255),d[...,:3]); return im
 TZ=[Toz(17,i) for i in range(5)]
-C=[0,3.95,6.55,10.20,12.62,15.90,17.86,20.82,23.36,25.52,27.05,SON]
+C=[0,3.95,6.55,10.20,12.62,15.92,17.86,20.82,23.36,25.52,27.05,SON]
 def kare(i):
     t=i/FPS; s=max(k for k in range(len(C)-1) if t>=C[k]-1e-6); a,b=C[s],C[s+1]; u=(t-a)/(b-a); f=int(round((t-a)*FPS))
     if s==0: im=izgara(t,True); im=Yz['baslik'].ciz(im); v=min(1,max(0,(t-2.2)/.3)); im=F3.pop(SB['seri'],im,t+1,540,250,.94); im=F3.pop(SB['h1'],im,t+.30,540,888-34*F3.eio(v),.90); im=F3.pop(SB['h2'],im,t-.62,540,1034-52*F3.eio(v),1.0,faz=1); im=F3.pop(SB['h3'],im,t-2.30,540,1092,.94,faz=2)
     elif s==1:
         gul=max(0,math.sin((t-4.2)*2*math.pi*3.6))*4.2*eio((t-4.3)/.3)*eio((6.3-t)/.5); im=A['zeynep'].ciz(t,u,(4.75,),sarsi=gul); im=poz(im,yanis(f)); im=yaz_a(im,'z1a',t,4.12); im=yaz_b(im,'z1b',t,5.46)
-    elif s==2: im=resim(PK(Z2.ciz(t,u,TZ[0])),t); im=poz(im,sonus(f)); im=yaz_a(im,'z2a',t,6.78); im=yaz_b(im,'z2b',t,8.94)
+    elif s==2: im=resim(PK(Z2.ciz(t,u,TZ[0])),t); im=poz(im,sonus(f)); im=yaz_a(im,'z2a',t,6.80); im=yaz_b(im,'z2b',t,8.62)
     elif s==3: im=A['mert'].ciz(t,u,(10.75,12.2)); im=poz(im,yanis(f)); im=yaz_a(im,'m1a',t,10.42); im=yaz_b(im,'m1b',t,11.46)
-    elif s==4: im=PK(M2.ciz(t,u,TZ[1])); im=poz(im,sonus(f)); im=yaz_a(im,'m2a',t,12.88); im=yaz_b(im,'m2b',t,14.72)
+    elif s==4: im=PK(M2.ciz(t,u,TZ[1])); im=poz(im,sonus(f)); im=yaz_a(im,'m2a',t,12.78); im=yaz_b(im,'m2b',t,14.80)
     elif s==5: im=A['burak'].ciz(t,u,(16.95,)); im=poz(im,yanis(f)); im=yaz_a(im,'b1a',t,16.10); im=yaz_b(im,'b1b',t,16.60)
-    elif s==6: im=PK(B2.ciz(t,u,toz=TZ[2])); im=poz(im,sonus(f)); im=yaz_a(im,'b2a',t,18.06); im=yaz_b(im,'b2b',t,19.68)
+    elif s==6: im=PK(B2.ciz(t,u,toz=TZ[2])); im=poz(im,sonus(f)); im=yaz_a(im,'b2a',t,18.00); im=yaz_b(im,'b2b',t,19.78)
     elif s==7: im=A['ela'].ciz(t,u,(21.45,23.0)); im=poz(im,yanis(f)); im=yaz_a(im,'e1a',t,21.06); im=yaz_b(im,'e1b',t,22.38)
     elif s==8: im=PK(E1.ciz(t,u,cx=540,cy=620,toz=TZ[3])); im=poz(im,sonus(f)); im=yaz_a(im,'e2a',t,23.58)
-    elif s==9: im=PK(E2.ciz(t,u,TZ[4])); im=Yz['e2a'].ciz(im); im=yaz_b(im,'e2b',t,25.62)
+    elif s==9: im=PK(E2.ciz(t,u,TZ[4])); im=Yz['e2a'].ciz(im); im=yaz_b(im,'e2b',t,26.22)
     else:
         im=izgara(t,False)
-        if t<29.72: im=Yz['sor'].ciz(im); im=yaz_b(im,'sor2',t,28.98)
+        if t<29.72: im=Yz['sor'].ciz(im); im=yaz_b(im,'sor2',t,28.62)
         else: im=Yz['son'].ciz(im); im=yaz_a(im,'son2',t,30.75); im=logo(im,eo((t-31.1)/.35))
     return gren(im,i)
 if __name__=='__main__':
