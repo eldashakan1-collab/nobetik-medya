@@ -6,27 +6,37 @@
  "aciklama": "Bu ışık parmağında ne arıyor? 🔴\n\nCevap: oksijen. 👇\n\n🔴 Kırmızı ışığı oksijensiz kan daha çok tutar.\n🟣 Kızılötesi ışığı oksijenli kan daha çok tutar.\n📟 Cihaz ikisini karşılaştırır, ekranda oksijen yüzdesini gösterir.\n💓 Damar her atımda genişler; nabzı da buradan sayar.\n\nHer nöbette defalarca takıyorsun, bir de içeriden gör. Nöbet arkadaşına gönder. 💙\n\n“Parmağını oynatma” cümlesini bir nöbette kaç kez söylüyorsun? Yoruma yaz. 👇\n\nÇizim temsilîdir. Görseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #oksimetre #sağlık #nöbetik",
  "medya": [
   {
-   "id": "bu-isik-3d",
+   "id": "cd8fd86727b94c751bfd32f3877b9917",
    "tip": "video",
    "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/bu-isik-ne-ariyor-3d.mp4",
    "alt": "Parmağa takılan oksimetrenin içi: kırmızı ve kızılötesi ışık parmaktan geçiyor, damardaki kan hücreleri ışığı tutuyor, ekranda yüzde 98 yazıyor."
   }
  ],
- "durum": "bekliyor",
+ "durum": "onaylandi",
  "not": "",
  "seri": "",
  "gecmis": [
   {
-   "t": "2026-12-31T06:00:00Z",
+   "t": "2026-12-31T04:40:00Z",
    "olay": "üretildi",
    "not": "İlham bölümündeki isteğin üzerine: konuşmasız, ses efektli, “içeride ne oluyor” tarzı. Bilgi üç kaynaktan doğrulandı: Memorial, IEEE, Hackaday."
+  },
+  {
+   "t": "2026-12-31T04:46:00Z",
+   "olay": "sıraya alındı",
+   "not": ""
   }
  ],
- "metricool": [],
- "guncelleme": "2026-12-31T04:46:14Z",
+ "metricool": [
+  {
+   "id": "495522022",
+   "uuid": "7318172463780808210"
+  }
+ ],
+ "guncelleme": "2026-12-31T04:47:00Z",
  "ai": true,
  "kapak": {
-  "id": "",
+  "id": "40ab025a7383a6a0d99b1562324c82b5",
   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2027-01-07-bu-isik.jpg",
   "alt": "Bu ışık parmağında ne arıyor?"
  }
