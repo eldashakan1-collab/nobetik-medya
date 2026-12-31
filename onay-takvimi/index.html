@@ -157,9 +157,10 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
     <div class="ozet" data-ozet></div>
     <p class="hata" id="fresh" role="status" hidden></p>
     <div class="filters ikili" role="group" aria-label="Hangi içerikler?"><button class="chip" id="fSira" type="button" aria-pressed="true">Sıradakiler</button><button class="chip" id="fPay" type="button" aria-pressed="false">Paylaşılanlar</button></div>
+    <div id="revKutu" class="rev-k"></div>
     <div id="planNot" class="pnot" role="status" hidden></div>
     <div id="list"><div class="empty">İçerikler yükleniyor…</div></div>
-    <p class="howto">İçerikler sırası gelince saatinde kendiliğinden paylaşılır. Revize iste: içerik sıradan çıkar; Claude çalışma saatlerinde düzeltir ve yeniden sıraya alır. Yayınlanana kadar her içerik için revize isteyebilirsin. Beğeni çubuğu: 0 ile 10 arası puan ver; Claude yeni içerikleri puanlarına göre hazırlar.</p>
+    <p class="howto">İçerikler sırası gelince saatinde kendiliğinden paylaşılır. Revize iste: içerik sıradan çıkar; Claude çalışma saatlerinde düzeltir ve yeniden sıraya alır. Beklemek istemezsen Revizeleri yap düğmesine bas, hemen başlar. Yayınlanana kadar her içerik için revize isteyebilirsin. Beğeni çubuğu: 0 ile 10 arası puan ver; Claude yeni içerikleri puanlarına göre hazırlar.</p>
   </section>
 
 <style>
@@ -273,6 +274,7 @@ select{font-weight:700;font-size:14px;border-radius:12px;border:1px solid var(--
 .kact select,.tek select{margin-bottom:4px}
 @media(max-width:480px){.tabs:not(.alt){flex-wrap:nowrap;gap:5px}.tabs:not(.alt) .tab{flex:1 1 auto;padding:10px 5px;font-size:13.5px;white-space:nowrap}.donem{flex-wrap:nowrap}.donem .chip{flex:1 1 auto;padding:9px 2px;white-space:nowrap}}
 #pRapor,#pRaporAy,#pRaporYil,#pYenile{background:linear-gradient(180deg,var(--y1),var(--y2));color:#fff}
+.rev-k{display:grid;gap:8px;margin:10px 0 6px}.rev-k .btn{width:100%;min-height:48px;font-size:15.5px}.rev-k .yen-msg{margin-top:0}
 .ikili{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}.ikili .chip{font-size:15.5px;min-height:48px}
 .pnot{border:1px solid var(--line);border-left:5px solid #C2410C;border-radius:12px;padding:10px 14px;font-size:14px;margin:8px 0;line-height:1.45}
 .kapk{position:relative}.kapk::after{content:attr(data-et);position:absolute;left:8px;top:8px;background:#0B1430cc;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;pointer-events:none}
@@ -421,7 +423,7 @@ async function revise(it,note,btn,msg){
       for(let i=0;i<ids.length;i++){const {info}=infoFor(it,it.tur==="STORY"?i:0,true);await mcp.callTool(SERVER,"updateScheduledPost",{id:ids[i].id,uuid:ids[i].uuid,blogId:BRAND,info:JSON.stringify(info)})}
     }
     await save(it,{durum:"revize",not:note});
-    const p=sonrakiPencere();msg.textContent="Revize notun kaydedildi."+(p?" Claude sıradaki çalışmada ("+p+") düzeltir.":"");bildir("Revize notun kaydedildi");
+    const p=sonrakiPencere();msg.textContent="Revize notun kaydedildi."+(p?" Claude sıradaki çalışmada ("+p+") düzeltir.":"")+" Hemen istersen yukarıdaki Revizeleri yap düğmesine bas.";bildir("Revize notun kaydedildi");
   }catch(e){btn.disabled=false;msg.textContent="Kaydedilemedi: "+errText(e)+"."}
 }
 
@@ -566,6 +568,7 @@ function hazirlanacak(b){const h=el("div","hzr");h.append(el("b","",b.saat+" · 
 const icSec=v=>{payGor=v;$("list").style.minHeight="";render();if(v&&!perf)perfYukle()};
 $("fSira").onclick=()=>icSec(false);$("fPay").onclick=()=>icSec(true);
 function renderIc(){
+  revCiz();
   const today=iso(new Date());
   let list=items.slice().sort((a,b)=>(a.tarih+a.saat).localeCompare(b.tarih+b.saat));
   const rev=list.filter(p=>p.durum==="revize").length;$("cOk").textContent=list.filter(p=>p.durum==="onaylandi"||p.durum==="bekliyor").length;$("cRev").textContent=rev;$("cRevK").hidden=!rev;const sonIc=list.filter(p=>p.durum==="onaylandi"||p.durum==="bekliyor").pop();$("cSonK").hidden=!sonIc;if(sonIc)$("cSon").textContent=sonIc.tarih.slice(8,10)+"."+sonIc.tarih.slice(5,7);
@@ -630,6 +633,25 @@ async function uretBaslat(s){
 async function uretDur(){
   try{await db.collection("ayarlar").doc("istek").update({durum:"iptal",guncelleme:nowIso()});istek=Object.assign({},istek,{durum:"iptal"});uret.msg="Durduruldu. Claude yeni içeriğe başlamaz; hazır olanlar sırada kalır."}
   catch(e){uret.msg="Durdurulamadı: "+errText(e)}ozetCiz()}
+
+// ===== Revizeleri yap: ayarlar/revizeis belgesine yazılır ve revize görevi o anda başlatılır =====
+const REV_GOREV="trig_01XRdybitHiTGjrdhYEy8Thi",REV_SUNUCU="Claude Code Remote";
+const revIs={is:false,msg:""};let revDoc=null;
+const revSay=()=>{const b=new Date(),su=iso(b)+pad(b.getHours())+":"+pad(b.getMinutes());return items.filter(p=>p.durum==="revize"&&p.tarih+p.saat>su).length};
+const revAcik=()=>{if(!revDoc)return false;const g=Date.now()-new Date(revDoc.guncelleme||revDoc.t||0).getTime();return revDoc.durum==="bekliyor"?g<20*6e4:revDoc.durum==="calisiyor"&&g<3*36e5};
+function revCiz(){const k=$("revKutu");k.textContent="";const n=revSay(),a=revAcik();
+  const b=dug("btn",revIs.is?"Başlatılıyor…":a?"Revizeler yapılıyor…":n?"Revizeleri yap ("+n+")":"Bekleyen revize yok",revBaslat);b.disabled=revIs.is||a||!n;k.append(b);
+  let m=revIs.msg;if(a)m=revDoc.durum==="bekliyor"?"Başlatıldı. Claude birkaç dakika içinde işe koyulur; paneli kapatabilirsin.":"Claude çalışıyor: "+(revDoc.biten||0)+"/"+(revDoc.toplam||n)+" hazır. Reels revizesi daha uzun sürer; paneli kapatabilirsin.";
+  else if(!m&&revDoc&&revDoc.ozet&&Date.now()-new Date(revDoc.guncelleme||0).getTime()<12*36e5)m=revDoc.ozet;
+  if(m){const d=el("div","yen-msg",m);d.setAttribute("role","status");k.append(d)}}
+async function revBaslat(){
+  const n=revSay();if(revIs.is||revAcik()||!n)return;if(!db){revIs.msg="Panel verileri henüz gelmedi; biraz sonra yeniden dene.";revCiz();return}
+  revIs.is=true;revIs.msg="";revCiz();const r=db.collection("ayarlar").doc("revizeis"),yaz=v=>revDoc?r.update(v):r.set(v);let yazildi=false;
+  try{if(!mcp)mcp=await use("mcp");if(!mcp)throw{message:"görev bağlantısı yok"};
+    const t=nowIso(),v={durum:"bekliyor",t,toplam:n,biten:0,ozet:"",guncelleme:t};await yaz(v);revDoc=Object.assign({},revDoc,v);yazildi=true;
+    await mcp.callTool(REV_SUNUCU,"fire_trigger",{trigger_id:REV_GOREV});bildir("Revizeler başlatıldı")}
+  catch(e){revIs.msg="Başlatılamadı: "+errText(e)+". Tekrar dene.";if(yazildi){const v={durum:"hata",ozet:"",guncelleme:nowIso()};revDoc=Object.assign({},revDoc,v);try{await r.update(v)}catch(x){}}}
+  revIs.is=false;revCiz()}
 
 // ===== Takvimi hemen yenile (seri/sıklık değişince ve üretim istenince kendiliğinden) =====
 const yenile={is:false,tekrar:false,z:null,msg:""};
@@ -1141,7 +1163,8 @@ let sonImza="";
 use("db").then(d=>{
   db=d;
   if(!d){clearTimeout(timer);hata("Takvime erişilemedi (oturum açık değil).");return}
-  d.collection("ayarlar").onSnapshot(snap=>{const b=belgeler(snap),sy=b.find(x=>x._id==="sistem"),kr=b.find(x=>x._id==="kurallar"),bg=b.find(x=>x._id==="begeni"),is=b.find(x=>x._id==="istek"),sn=b.find(x=>x._id==="bilgi"),il=b.find(x=>x._id==="ilham"),mk=b.find(x=>x._id==="marka");
+  d.collection("ayarlar").onSnapshot(snap=>{const b=belgeler(snap),sy=b.find(x=>x._id==="sistem"),kr=b.find(x=>x._id==="kurallar"),bg=b.find(x=>x._id==="begeni"),is=b.find(x=>x._id==="istek"),sn=b.find(x=>x._id==="bilgi"),il=b.find(x=>x._id==="ilham"),mk=b.find(x=>x._id==="marka"),rv=b.find(x=>x._id==="revizeis");
+    if(JSON.stringify(rv||null)!==JSON.stringify(revDoc)){revDoc=rv||null;revCiz()}
     if(mk&&!markaKirli){const yeni=JSON.stringify([mk.renkler,mk.logolar,mk.maskotlar])!==JSON.stringify(marka&&[marka.renkler,marka.logolar,marka.maskotlar]);if(yeni){marka=JSON.parse(JSON.stringify(mk));ustLogo();if(ayarAcik()&&!$("mRenk").contains(document.activeElement))markaCiz()}}
     let yeniPen=false;if(sy&&!ayarKirli&&!ayarIs&&!(ayarAcik()&&$("ayarKutu").contains(document.activeElement)&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))){const p=penNorm(sy.pencereler);if(p&&JSON.stringify(p)!==JSON.stringify(pens)){pens=p;yeniPen=true}genelNot=sy.not||"";baslangic=sy.baslangic||"";senkron=sy.senkron||"";firma=typeof sy.firma==="string"?sy.firma:"Nöbetik";telefon=sy.telefon||"";insta=typeof sy.instagram==="string"?sy.instagram:"@nobetik";web=typeof sy.web==="string"?sy.web:"nobetik.com";firmaYaz();yeniPen=true}
     if(JSON.stringify(is||null)!==JSON.stringify(istek)){istek=is||null;ozetCiz()}

@@ -167,3 +167,8 @@ Kullanıcı: "Bu mantıkta bir tane de hemşirelikle ilgili bilgi içeren içeri
 - Yalnızca çalışma penceresinde, üretimden önce: "yeni" profilleri incele. Önce `neden` alanı ve ücretsiz yollar (WebSearch/WebFetch). vidIQ `vidiq_ig_profile_reels` profil başına 5 kredidir: kullanıcı onayı (kural 8) yoksa ÇAĞIRMA. Hiçbir bilgiye ulaşılamazsa durum "acilamadi"; görmediğin profil hakkında not uydurma.
 - Notlar: en fazla 12 kısa, genel ilke ("İlk karede tek soru sorar" gibi). Gönderinin cümlesi ya da özgün fikri nota yazılmaz. `silinen`deki not bir daha yazılmaz; dayanağı listeden silinen not çıkarılır. update + ifVersion; `silinen` ve öteki alanlar korunur.
 - Üretimde: OGRENILENLER kural 35 (kopya testi). Marka, karakter, doğrulanmış iddia ve beğeni notları ilhamdan önce gelir.
+
+## Revizeleri yap düğmesi (31 Aralık 2026, kullanıcı kararı)
+- Panel, İçerikler: Sıradakiler/Paylaşılanlar düğmelerinin altında **Revizeleri yap (N)**. Basınca `ayarlar/revizeis` = {durum "bekliyor", t, toplam, biten, ozet, guncelleme} yazılır ve "Nöbetik revizeleri yap (panel düğmesi)" görevi (trig_01XRdybitHiTGjrdhYEy8Thi, saati yok) o anda başlatılır. Çalışma saati sınırı bu düğmeye uygulanmaz.
+- Görev `durum`u "calisiyor" → "bitti"/"hata"/"mesgul" yapar, `biten`i artırır, `ozet`e tek cümle yazar. Çalışırken `guncelleme` her adımda yenilenir (3 saat yenilenmezse panel düğmeyi yeniden açar).
+- Saatlik görev revizeleri eskisi gibi çalışma saatlerinde de yapar; `sistem.kilit` iki işin çakışmasını önler.
