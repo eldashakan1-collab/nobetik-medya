@@ -22,6 +22,7 @@ Blender dosyaları `/home/claude/bl/bin/python` ile, film ve ses dosyaları norm
 - Hazır görseller: `p1` `p2` `p3` mekânlar, `e1` `e2` eşyalar (saydam). Hepsi .webp; `oku('x.png')` .png yoksa .webp dosyasını açar, yani film dosyalarında adlar .png kalır.
 - `r1` Yılbaşı gönüllüsü, `r2` Bakıvermek, `r3` Tek seferde: tam örnekler (plan.py zamanlar, film.py, ses.py, yazi.json, yazi/). Yeni film en yakın örnek `r4`, `r5`… olarak kopyalanıp yazılır; klasörler yan yana kalmalı (`../p2/`, `../e2/`, `../ses/h/`).
 - `r15` Dinlenme (6 Ocak, mavi kodla biten), `r16` Burak herkese yardım eder (17 Ocak), `r17` Bir şey yok (20 Ocak, yığılan işler): 28 Aralık revizeleri. `r17/esya15.py` yeni eşyalar: boş tedavi arabası, serum torbası, gazlı bez paketi (`r17/e/`). Herkesin koştuğu sahne: r15 `kosanlar`, mavi kod ışığı `alarm`.
+- `r18` Listeyi astım (2 Ocak, sorumlu dert yanıyor; `e/pano0–5` üstü çizilen liste, `GIT` herkesin birer birer gitmesi), `r19` Dinlenme son hâli (6 Ocak; "Hasta düştü!" için `zeynep-ifade2` şaşkın yüz, `uzat` ile gövdeli): 31 Aralık revizeleri. Acil ya da üzücü replikte gülen "ana" görseli yerine uygun ifade kullanılır.
 - `r9.py` 9 Ocak Kimse Görmeden videosunun 3D yazıları (`json` listeyi yazar, `yerles` tam kareye oturtur); o videonun filmi `reels/kaynak/kimse-gormeden-1/`.
 - `st/story.py` Reels kapağından Story duyuru karesi üretir (kapak karesi + "Cumartesi 10:00, Reels’te" etiketi + küçük logo).
 - `ses/h/` bitmiş replikler (wav), `ses/kes.py` ElevenLabs kaydını cümlelere böler.

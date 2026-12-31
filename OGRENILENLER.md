@@ -199,3 +199,9 @@ Nasıl çalışır:
 - Tarih: 30 Aralık 2026 · Panel: Ayarlar → İlham · Kullanıcının kararı: "Burdan kesinlikle kopyalamasın sadece ilham alsın"
 - Kural: `ayarlar/ilham`daki profillerden yalnızca genel ilkeler öğrenilir (konu alanı, kanca türü, tempo, düzen mantığı, ton). Cümle, başlık, açıklama, görsel, video, ses, karakter, çekim sırası ya da özgün bir fikir/format alınmaz; çeviri ve "biraz değiştirilmiş" hâli de kopyadır. Profilin medyası indirilip kullanılmaz, profil adı içerikte geçmez.
 - Kopya testi: içerik ile kaynak gönderi yan yana konduğunda "bundan alınmış" denebiliyorsa içerik baştan yazılır. Bir içerik tek bir gönderiye dayanmaz; en az iki farklı ilke ile kendi bilgimiz (kural 25) birleştirilir.
+- Güncelleme (31 Aralık 2026) · İçerik: 6 Ocak Reels · Kullanıcının notu: "Burak … 'servis rahat, beş dakika dinleneyim' desin. Arrestten önce hasta düştü desin bir kişi de. Telefon seni istiyor yerine telefondan seni istiyorlar desin" · Kural (32'ye ek): Dinlenme sahnesi "Servis rahat" sözüyle açılır, işler büyüyerek gelir (serum, telefon, hasta düştü, mavi kod). "Telefon seni istiyor" denmez, "Telefondan seni istiyorlar" denir. Acil haberi veren karakter gülümsemez.
+
+### 36. Liste asılır asılmaz gelen değişim, sorumlunun derdidir
+- Tarih: 31 Aralık 2026 · İçerik: 2 Ocak Reels (Listeyi astım) · Kullanıcının notu: "Sorumlu burada listenin hemen değişmesinden dert yansın"
+- Uygulama: 31 Aralık, "liste aynı kaldı" ve konfeti kaldırıldı; anlatıcı sorumlu "Üç gece uğraştım o listeye. Daha bandı kurumadan değişti! Şimdi hepsi baştan." der, listenin üstü çizilir, herkes gider, sorumlu listeyle kalır (reels/sorumlunun-masasi-2-3d-r3.mp4, kaynak r18).
+- Kural: Sorumlunun Masası'nda değişim istekleri tatlıya bağlanmaz; emeğin boşa gitmesi ve işin baştan başlaması sorumlunun ağzından söylenir. İsteyen arkadaşlar suçlanmaz, mizah tanıdıklıktan gelir. Çözüm olarak uygulama gösterilmez (kural 26).

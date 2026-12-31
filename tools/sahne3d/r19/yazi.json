@@ -1,0 +1,5 @@
+[{"ad":"b1","balon":["Beş dakika","dinleneyim."],"renk":"#141F45","kuyruk":"orta","en":560},
+{"ad":"b4","balon":["Mavi kod!","3 numara arrest!"],"renk":"#1E3A8A","kuyruk":"sag","en":620},
+{"ad":"kod","balon":["MAVİ KOD"],"renk":"#FFFFFF","zemin":"#2563EB","kuyruk":"yok","en":380,"isik":0.3,"egim":[-6,4,0]},
+{"ad":"m0","satir":[["Dinlenme: 0 dk",1.0,"#FFFFFF","#1E3A8A"]],"en":620,"isik":0.3},
+{"ad":"k1","satir":[["Senin son dinlenmen",0.82,"#FFFFFF","#1E3A8A"],["kaç dakika",0.96,"#FBBF24","#8A3B00"],["sürdü?",1.0,"#FBBF24","#8A3B00"]],"en":920,"isik":0.3}]
