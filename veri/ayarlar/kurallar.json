@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-30T19:15:00Z",
+ "guncelleme": "2026-12-31T03:42:00Z",
  "liste": [
   {
    "baslik": "1. \"Gündüz/gece dengesi\" diye bir özellik YOK",
@@ -158,7 +158,7 @@
   },
   {
    "baslik": "32. Serviste \"mola\" değil \"dinlenme\" denir",
-   "metin": "Hemşirelerin ara vermesi \"mola\" diye değil \"dinlenme\" diye anlatılır. Servis hikâyeleri gerçek acil durumla (mavi kod gibi) kesilebilir; o an mizah durur, ekip birlikte koşar. Acil an alay konusu yapılmaz.",
+   "metin": "Hemşirelerin ara vermesi \"mola\" diye değil \"dinlenme\" diye anlatılır. Servis hikâyeleri gerçek acil durumla (mavi kod gibi) kesilebilir; o an mizah durur, ekip birlikte koşar. Acil an alay konusu yapılmaz. Sahne “Servis rahat” sözüyle açılır, işler büyüyerek gelir. “Telefon seni istiyor” yerine “Telefondan seni istiyorlar” denir; acil haberi veren karakter gülümsemez.",
    "tarih": "28 Aralık 2026"
   },
   {
@@ -175,6 +175,11 @@
    "baslik": "35. İlham profillerinden yalnızca ilham alınır, kopya kesinlikle yok",
    "metin": "Ayarlar → İlham’daki profillerden yalnızca genel ilkeler öğrenilir. Cümle, başlık, görsel, video, ses ya da özgün fikir alınmaz; biraz değiştirilmiş hâli de kopyadır. Kaynağıyla yan yana konunca “bundan alınmış” denebilecek içerik baştan yazılır.",
    "tarih": "30 Aralık 2026"
+  },
+  {
+   "baslik": "36. Liste asılır asılmaz gelen değişim, sorumlunun derdidir",
+   "metin": "Sorumlunun Masası’nda değişim istekleri tatlıya bağlanmaz; emeğin boşa gitmesi ve işin baştan başlaması sorumlunun ağzından söylenir. İsteyen arkadaşlar suçlanmaz, çözüm olarak uygulama gösterilmez.",
+   "tarih": "31 Aralık 2026"
   }
  ]
 }

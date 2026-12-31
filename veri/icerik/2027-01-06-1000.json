@@ -1,5 +1,5 @@
 {
- "aciklama": "Sözlük bu kelimede yanılıyor. 📖\n\ndinlenme (isim)\n1. Sözlükte: yorgunluğu almak için durmak.\n2. Serviste: oturduğun an biten şey. 🔔\n\nBurak “Beş dakika dinleneyim” dedi. Serum bitti, telefon çaldı… sonra mavi kod. Herkes 3 numaraya koştu. 🏃\n\nBunu dinlenmesi hep yarım kalan nöbet arkadaşına gönder. 💙\nSenin son dinlenmen kaç dakika sürdü? Yoruma yaz. 👇\n\nHemşire Sözlüğü 📚\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #hemşiresözlüğü #nöbet #nöbetik",
+ "aciklama": "Sözlük bu kelimede yanılıyor. 📖\n\ndinlenme (isim)\n1. Sözlükte: yorgunluğu almak için durmak.\n2. Serviste: oturduğun an biten şey. 🔔\n\nBurak “Servis rahat, beş dakika dinleneyim” dedi. Serum bitti, telefon çaldı, hasta düştü… sonra mavi kod. Herkes 3 numaraya koştu. 🏃\n\nBunu dinlenmesi hep yarım kalan nöbet arkadaşına gönder. 💙\nSenin son dinlenmen kaç dakika sürdü? Yoruma yaz. 👇\n\nHemşire Sözlüğü 📚\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #hemşiresözlüğü #nöbet #nöbetik",
  "ai": true,
  "baslik": "Hemşire Sözlüğü: Sözlük bu kelimede yanılıyor (dinlenme)",
  "begeni": null,
@@ -35,9 +35,24 @@
    "not": "",
    "olay": "sıraya alındı",
    "t": "2026-12-28T08:25:00Z"
+  },
+  {
+   "not": "Burak beş dakika dinleneyim değil ‘servis rahat,beş dakika dinleneyim’ desin. Ayrıca arrestten önce hasta düştü desin bir kişide \n\nTelefon seni istiyor yerine de telefondan seni istiyorlar desin",
+   "olay": "revize",
+   "t": "2026-12-28T08:37:14.812Z"
+  },
+  {
+   "olay": "revize uygulandı",
+   "t": "2026-12-31T03:42:00Z",
+   "not": "“Servis rahat, beş dakika dinleneyim”, “Telefondan seni istiyorlar”, arrestten önce “Hasta düştü!” eklendi. Kural 32 güncellendi."
+  },
+  {
+   "olay": "sıraya alındı",
+   "t": "2026-12-31T03:42:00Z",
+   "not": ""
   }
  ],
- "guncelleme": "2026-12-28T08:25:00Z",
+ "guncelleme": "2026-12-31T03:42:00Z",
  "kapak": {
   "alt": "Sözlük bu kelimede yanılıyor!",
   "id": "cf04bd8367c8419b42e2c4bb286bfa84",
@@ -45,10 +60,10 @@
  },
  "medya": [
   {
-   "alt": "3D animasyon: Gece desko başında yorgun Burak “Beş dakika dinleneyim” deyip oturur. Zeynep serum, Mert telefon için seslenir; Burak her seferinde kalkar. Sonra Ela koşarak gelir: “Mavi kod! 3 numara arrest!” Herkes odaya koşar. Sözlük sayfası: dinlenme, serviste oturduğun an biten şey.",
-   "id": "bb8bea28391f252ee24e113d1e612dd3",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/hemsire-sozlugu-2-3d-r2.mp4",
-   "tip": "video"
+   "id": "b230cc8d8fa477b8ed7a0f2d9675bef9",
+   "tip": "video",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/hemsire-sozlugu-2-3d-r3.mp4",
+   "alt": "3D animasyon: Burak “Servis rahat, beş dakika dinleneyim” deyip oturur. Zeynep serum, Mert telefon için seslenir, Zeynep “Hasta düştü!” der, Ela “Mavi kod! 3 numara arrest!” diye gelir ve herkes koşar."
   }
  ],
  "metricool": [

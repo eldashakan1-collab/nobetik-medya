@@ -1,5 +1,5 @@
 {
- "aciklama": "Ocak listesini astım. 3 saniye sürdü. ⏱️\n\n“Zeynep, değişelim mi?” Sonra bir kişi daha. Sonra iki kişi daha. Dört değişim isteği, iki değişim… ve liste aynı kaldı. 😅\n\nBunu listeyi asar asmaz kapıda biten nöbet arkadaşına gönder. 💙\nSenin listende ilk soru kaç saniyede geldi? Yoruma yaz. 👇\n\nSorumlunun Masası 🗂️\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#sorumluhemşire #hemşire #nöbetlistesi #hemşirelik #nöbet",
+ "aciklama": "Ocak listesini astım. 3 saniye sürdü. ⏱️\n\n“Zeynep, değişelim mi?” Sonra bir kişi daha. Sonra iki kişi daha. Üç gece uğraştığım liste, bandı kurumadan değişti. Şimdi hepsi baştan. 😮‍💨\n\nBunu listeyi asar asmaz kapıda biten nöbet arkadaşına gönder. 💙\nSenin listende ilk soru kaç saniyede geldi? Yoruma yaz. 👇\n\nSorumlunun Masası 🗂️\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#sorumluhemşire #hemşire #nöbetlistesi #hemşirelik #nöbet",
  "ai": true,
  "baslik": "Sorumlunun Masası: Listeyi astım, 3 saniye sürdü",
  "begeni": null,
@@ -32,12 +32,27 @@
    "t": "2026-12-24T16:53:35Z"
   },
   {
-   "t": "2026-12-27T14:55:44Z",
+   "not": "Konuşma sahnelerinde ağız hareketleri söylenen harfe göre yenilendi. Metin, ses ve gün aynı.",
    "olay": "revize edildi",
-   "not": "Konuşma sahnelerinde ağız hareketleri söylenen harfe göre yenilendi. Metin, ses ve gün aynı."
+   "t": "2026-12-27T14:55:44Z"
+  },
+  {
+   "not": "Sorunlu burda listenin hemen değişmesinden dert yansın",
+   "olay": "revize",
+   "t": "2026-12-30T21:35:02.106Z"
+  },
+  {
+   "olay": "revize uygulandı",
+   "t": "2026-12-31T03:42:00Z",
+   "not": "Sorumlu dert yanıyor: “Üç gece uğraştım o listeye. Daha bandı kurumadan değişti! Şimdi hepsi baştan.” Konfeti ve “liste aynı” kalktı. Kural 36."
+  },
+  {
+   "olay": "sıraya alındı",
+   "t": "2026-12-31T03:42:00Z",
+   "not": ""
   }
  ],
- "guncelleme": "2026-12-27T14:55:44Z",
+ "guncelleme": "2026-12-31T03:42:00Z",
  "kapak": {
   "alt": "Listeyi astım. 3 saniye sürdü!",
   "id": "020d666240b21e250ba957a10c706bcc",
@@ -45,10 +60,10 @@
  },
  "medya": [
   {
-   "alt": "3D animasyon: Sorumlu hemşire Ocak listesini asar. Üç saniye sonra Mert gelir: “Zeynep, değişelim mi?” Ardından Zeynep, Ela ve Burak da gelir. Mert Zeynep’le, Ela Burak’la değişir; liste aynı kalır.",
-   "id": "bfefd1e1167e9da72a0a4ca44afc943f",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/sorumlunun-masasi-2-3d-r2-a.mp4",
-   "tip": "video"
+   "id": "3493ef94eaa7d7dc76773abe560ad652",
+   "tip": "video",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/sorumlunun-masasi-2-3d-r3.mp4",
+   "alt": "3D animasyon: Sorumlu hemşire Ocak listesini asar. Üç saniye sonra Mert, Zeynep, Ela ve Burak değişim ister. İki değişimden sonra listenin üstü kırmızıyla çizilir, herkes gider; sorumlu “Şimdi hepsi baştan” der."
   }
  ],
  "metricool": [
