@@ -1,43 +1,65 @@
 {
- "tarih": "2027-01-07",
- "saat": "10:00",
- "tur": "REEL",
- "baslik": "Bu ışık parmağında ne arıyor?",
  "aciklama": "Bu ışık parmağında ne arıyor? 🔴\n\nCevap: oksijen. 👇\n\n🔴 Kırmızı ışığı oksijensiz kan daha çok tutar.\n🟣 Kızılötesi ışığı oksijenli kan daha çok tutar.\n📟 Cihaz ikisini karşılaştırır, ekranda oksijen yüzdesini gösterir.\n💓 Damar her atımda genişler; nabzı da buradan sayar.\n\nHer nöbette defalarca takıyorsun, bir de içeriden gör. Nöbet arkadaşına gönder. 💙\n\n“Parmağını oynatma” cümlesini bir nöbette kaç kez söylüyorsun? Yoruma yaz. 👇\n\nÇizim temsilîdir. Görseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#hemşire #hemşirelik #oksimetre #sağlık #nöbetik",
- "medya": [
-  {
-   "id": "cd8fd86727b94c751bfd32f3877b9917",
-   "tip": "video",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/bu-isik-ne-ariyor-3d.mp4",
-   "alt": "Parmağa takılan oksimetrenin içi: kırmızı ve kızılötesi ışık parmaktan geçiyor, damardaki kan hücreleri ışığı tutuyor, ekranda yüzde 98 yazıyor."
-  }
- ],
+ "ai": true,
+ "baslik": "Bu ışık parmağında ne arıyor?",
+ "begeni": null,
+ "begeniT": null,
  "durum": "onaylandi",
- "not": "",
- "seri": "",
  "gecmis": [
   {
-   "t": "2026-12-31T04:40:00Z",
+   "not": "İlham bölümündeki isteğin üzerine: konuşmasız, ses efektli, “içeride ne oluyor” tarzı. Bilgi üç kaynaktan doğrulandı: Memorial, IEEE, Hackaday.",
    "olay": "üretildi",
-   "not": "İlham bölümündeki isteğin üzerine: konuşmasız, ses efektli, “içeride ne oluyor” tarzı. Bilgi üç kaynaktan doğrulandı: Memorial, IEEE, Hackaday."
+   "t": "2026-12-31T04:40:00Z"
   },
   {
-   "t": "2026-12-31T04:46:00Z",
+   "not": "",
    "olay": "sıraya alındı",
-   "not": ""
+   "t": "2026-12-31T04:46:00Z"
+  },
+  {
+   "not": "Biraz daha hızlandır çok az",
+   "olay": "revize",
+   "t": "2026-12-31T06:17:38.261Z"
+  },
+  {
+   "olay": "puan",
+   "not": "8/10 (eski hâli)",
+   "t": "2027-01-01T00:05:00Z"
+  },
+  {
+   "olay": "revize uygulandı",
+   "not": "Video ve ses %8 hızlandırıldı (17,2 → 16,0 sn). Kural 38.",
+   "t": "2027-01-01T00:05:00Z"
+  },
+  {
+   "olay": "sıraya alındı",
+   "not": "",
+   "t": "2027-01-01T00:05:00Z"
+  }
+ ],
+ "guncelleme": "2027-01-01T00:05:00Z",
+ "kapak": {
+  "alt": "Bu ışık parmağında ne arıyor?",
+  "id": "40ab025a7383a6a0d99b1562324c82b5",
+  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2027-01-07-bu-isik.jpg"
+ },
+ "medya": [
+  {
+   "alt": "Parmağa takılan oksimetrenin içi: kırmızı ve kızılötesi ışık parmaktan geçiyor, damardaki kan hücreleri ışığı tutuyor, ekranda yüzde 98 yazıyor.",
+   "id": "fd6276da85bc6535cfea2d051c829691",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/bu-isik-ne-ariyor-3d-v2.mp4",
+   "tip": "video"
   }
  ],
  "metricool": [
   {
-   "id": "495522022",
+   "id": "497037855",
    "uuid": "7318172463780808210"
   }
  ],
- "guncelleme": "2026-12-31T04:47:00Z",
- "ai": true,
- "kapak": {
-  "id": "40ab025a7383a6a0d99b1562324c82b5",
-  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2027-01-07-bu-isik.jpg",
-  "alt": "Bu ışık parmağında ne arıyor?"
- }
+ "not": "",
+ "saat": "10:00",
+ "seri": "",
+ "tarih": "2027-01-07",
+ "tur": "REEL"
 }
