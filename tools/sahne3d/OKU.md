@@ -25,6 +25,7 @@ Blender dosyaları `/home/claude/bl/bin/python` ile, film ve ses dosyaları norm
 - `r18` Listeyi astım (2 Ocak, sorumlu dert yanıyor; `e/pano0–5` üstü çizilen liste, `GIT` herkesin birer birer gitmesi), `r19` Dinlenme son hâli (6 Ocak; "Hasta düştü!" için `zeynep-ifade2` şaşkın yüz, `uzat` ile gövdeli): 31 Aralık revizeleri. Acil ya da üzücü replikte gülen "ana" görseli yerine uygun ifade kullanılır.
 - `r20` Bu ışık parmağında ne arıyor? (7 Ocak): konuşmasız "içeride ne oluyor" Reels örneği. `plaka.py` parmak, mandal, kesit, damar ve hücreleri çizer; `plan.py` hücre akışı ile ışık taneciklerini hesaplar, film ve ses aynı yerden okur; `ses.py` her harekete kendi sesini verir. Son kare ilk kareye bağlanır.
 - 31 Aralık 2. revizeleri: `r21` Listeyi astım (çekingen istekler, `YENI` bayrağı), `r22` 06:10 telefonu (son soru “Peki bu durum kimin suçu?”), `r23` Hemen (yuvarlak arama balonu `arama`, telefon, sorumlu kare dışından seslenir). Kimse Görmeden 1. bölüm iş hayatına çevrildi: `reels/kaynak/kimse-gormeden-1/` (`yeni-*.wav`), yazılar `r9.py`.
+- `r24` Dopamin kurgusu (2 Ocak, 3 saniyelik sayaç), `r25` aynı kurgunun yayındaki hâli: hızlı akan `d00–d15` dakika sayacı, “15 DAKİKA!”.
 - `r9.py` 9 Ocak Kimse Görmeden videosunun 3D yazıları (`json` listeyi yazar, `yerles` tam kareye oturtur); o videonun filmi `reels/kaynak/kimse-gormeden-1/`.
 - `st/story.py` Reels kapağından Story duyuru karesi üretir (kapak karesi + "Cumartesi 10:00, Reels’te" etiketi + küçük logo).
 - `ses/h/` bitmiş replikler (wav), `ses/kes.py` ElevenLabs kaydını cümlelere böler.

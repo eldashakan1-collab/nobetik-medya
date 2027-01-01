@@ -1,0 +1,441 @@
+[
+ {
+  "ad": "seri",
+  "balon": [
+   "Sorumlunun Masası"
+  ],
+  "renk": "#FFFFFF",
+  "zemin": "#1E3A8A",
+  "kuyruk": "yok",
+  "en": 300,
+  "isik": 0.25,
+  "egim": [
+   -4,
+   0,
+   0
+  ]
+ },
+ {
+  "ad": "b1",
+  "balon": [
+   "Zeynep… şey…",
+   "değişelim mi?"
+  ],
+  "renk": "#0C4A45",
+  "kuyruk": "sol",
+  "en": 540
+ },
+ {
+  "ad": "b2",
+  "balon": [
+   "Şey… ben de",
+   "değişebilir miyim?"
+  ],
+  "renk": "#7A1633",
+  "kuyruk": "sol",
+  "en": 600
+ },
+ {
+  "ad": "b3",
+  "balon": [
+   "Bir de… ben."
+  ],
+  "renk": "#1E3A8A",
+  "kuyruk": "sag",
+  "en": 420
+ },
+ {
+  "ad": "b4",
+  "balon": [
+   "Ayıp olmazsa… benim",
+   "de bir isteğim var."
+  ],
+  "renk": "#141F45",
+  "kuyruk": "sag",
+  "en": 640
+ },
+ {
+  "ad": "k2",
+  "balon": [
+   "Süreyi yoruma yaz"
+  ],
+  "renk": "#FFFFFF",
+  "zemin": "#1E3A8A",
+  "kuyruk": "yok",
+  "en": 580,
+  "isik": 0.25,
+  "egim": [
+   -4,
+   0,
+   0
+  ]
+ },
+ {
+  "ad": "ok",
+  "balon": [
+   "Değiş!"
+  ],
+  "renk": "#3A2A00",
+  "zemin": "#FBBF24",
+  "kuyruk": "yok",
+  "en": 300,
+  "isik": 0.25,
+  "egim": [
+   -6,
+   4,
+   0
+  ]
+ },
+ {
+  "ad": "r1",
+  "satir": [
+   [
+    "Bu liste bozulursa",
+    0.9,
+    "#FFFFFF",
+    "#1E3A8A"
+   ]
+  ],
+  "en": 900,
+  "isik": 0.3
+ },
+ {
+  "ad": "r2",
+  "satir": [
+   [
+    "3 GECEM ÇÖPE!",
+    1.0,
+    "#FBBF24",
+    "#8A3B00"
+   ]
+  ],
+  "en": 960,
+  "isik": 0.3,
+  "kal": 0.18
+ },
+ {
+  "ad": "q1",
+  "satir": [
+   [
+    "Kaç dakika",
+    0.9,
+    "#FFFFFF",
+    "#1E3A8A"
+   ],
+   [
+    "dayanacak?",
+    1.0,
+    "#FBBF24",
+    "#8A3B00"
+   ]
+  ],
+  "en": 860,
+  "isik": 0.3,
+  "aralik": 0.95
+ },
+ {
+  "ad": "u3",
+  "satir": [
+   [
+    "15 DAKİKA!",
+    1.0,
+    "#F87171",
+    "#7F1D1D"
+   ]
+  ],
+  "en": 940,
+  "isik": 0.3,
+  "kal": 0.18
+ },
+ {
+  "ad": "i2",
+  "balon": [
+   "2. istek"
+  ],
+  "renk": "#3A2A00",
+  "zemin": "#FBBF24",
+  "kuyruk": "yok",
+  "en": 360,
+  "isik": 0.25
+ },
+ {
+  "ad": "i3",
+  "balon": [
+   "3. istek"
+  ],
+  "renk": "#3A2A00",
+  "zemin": "#FBBF24",
+  "kuyruk": "yok",
+  "en": 360,
+  "isik": 0.25
+ },
+ {
+  "ad": "i4",
+  "balon": [
+   "4. istek"
+  ],
+  "renk": "#3A2A00",
+  "zemin": "#FBBF24",
+  "kuyruk": "yok",
+  "en": 360,
+  "isik": 0.25
+ },
+ {
+  "ad": "n3",
+  "balon": [
+   "Daha bir gün bile olmadı!"
+  ],
+  "renk": "#3A2A00",
+  "zemin": "#FDE68A",
+  "kuyruk": "yok",
+  "en": 700,
+  "isik": 0.25
+ },
+ {
+  "ad": "bt",
+  "satir": [
+   [
+    "BİTTİ!",
+    1.0,
+    "#4ADE80",
+    "#14532D"
+   ]
+  ],
+  "en": 700,
+  "isik": 0.3,
+  "kal": 0.18
+ },
+ {
+  "ad": "vz",
+  "balon": [
+   "Şey…",
+   "ben vazgeçtim."
+  ],
+  "renk": "#0C4A45",
+  "kuyruk": "sol",
+  "en": 560
+ },
+ {
+  "ad": "hb",
+  "satir": [
+   [
+    "HEPSİ",
+    1.0,
+    "#FBBF24",
+    "#8A3B00"
+   ],
+   [
+    "BAŞTAN!",
+    1.0,
+    "#FBBF24",
+    "#8A3B00"
+   ]
+  ],
+  "en": 860,
+  "isik": 0.3,
+  "kal": 0.18,
+  "aralik": 0.95
+ },
+ {
+  "ad": "kp",
+  "satir": [
+   [
+    "Senin listen",
+    0.86,
+    "#FFFFFF",
+    "#1E3A8A"
+   ],
+   [
+    "kaç dakika",
+    1.0,
+    "#FBBF24",
+    "#8A3B00"
+   ],
+   [
+    "dayandı?",
+    1.0,
+    "#FBBF24",
+    "#8A3B00"
+   ]
+  ],
+  "en": 900,
+  "isik": 0.3,
+  "aralik": 0.95
+ },
+ {
+  "ad": "d00",
+  "balon": [
+   "0 dk"
+  ],
+  "renk": "#FFFFFF",
+  "zemin": "#0F172A",
+  "kuyruk": "yok",
+  "en": 330,
+  "isik": 0.25
+ },
+ {
+  "ad": "d01",
+  "balon": [
+   "1 dk"
+  ],
+  "renk": "#FFFFFF",
+  "zemin": "#0F172A",
+  "kuyruk": "yok",
+  "en": 330,
+  "isik": 0.25
+ },
+ {
+  "ad": "d02",
+  "balon": [
+   "2 dk"
+  ],
+  "renk": "#FFFFFF",
+  "zemin": "#0F172A",
+  "kuyruk": "yok",
+  "en": 330,
+  "isik": 0.25
+ },
+ {
+  "ad": "d03",
+  "balon": [
+   "3 dk"
+  ],
+  "renk": "#FFFFFF",
+  "zemin": "#0F172A",
+  "kuyruk": "yok",
+  "en": 330,
+  "isik": 0.25
+ },
+ {
+  "ad": "d04",
+  "balon": [
+   "4 dk"
+  ],
+  "renk": "#FFFFFF",
+  "zemin": "#0F172A",
+  "kuyruk": "yok",
+  "en": 330,
+  "isik": 0.25
+ },
+ {
+  "ad": "d05",
+  "balon": [
+   "5 dk"
+  ],
+  "renk": "#FFFFFF",
+  "zemin": "#0F172A",
+  "kuyruk": "yok",
+  "en": 330,
+  "isik": 0.25
+ },
+ {
+  "ad": "d06",
+  "balon": [
+   "6 dk"
+  ],
+  "renk": "#FFFFFF",
+  "zemin": "#0F172A",
+  "kuyruk": "yok",
+  "en": 330,
+  "isik": 0.25
+ },
+ {
+  "ad": "d07",
+  "balon": [
+   "7 dk"
+  ],
+  "renk": "#FFFFFF",
+  "zemin": "#0F172A",
+  "kuyruk": "yok",
+  "en": 330,
+  "isik": 0.25
+ },
+ {
+  "ad": "d08",
+  "balon": [
+   "8 dk"
+  ],
+  "renk": "#FFFFFF",
+  "zemin": "#0F172A",
+  "kuyruk": "yok",
+  "en": 330,
+  "isik": 0.25
+ },
+ {
+  "ad": "d09",
+  "balon": [
+   "9 dk"
+  ],
+  "renk": "#FFFFFF",
+  "zemin": "#0F172A",
+  "kuyruk": "yok",
+  "en": 330,
+  "isik": 0.25
+ },
+ {
+  "ad": "d10",
+  "balon": [
+   "10 dk"
+  ],
+  "renk": "#FFFFFF",
+  "zemin": "#0F172A",
+  "kuyruk": "yok",
+  "en": 330,
+  "isik": 0.25
+ },
+ {
+  "ad": "d11",
+  "balon": [
+   "11 dk"
+  ],
+  "renk": "#FFFFFF",
+  "zemin": "#0F172A",
+  "kuyruk": "yok",
+  "en": 330,
+  "isik": 0.25
+ },
+ {
+  "ad": "d12",
+  "balon": [
+   "12 dk"
+  ],
+  "renk": "#FFFFFF",
+  "zemin": "#0F172A",
+  "kuyruk": "yok",
+  "en": 330,
+  "isik": 0.25
+ },
+ {
+  "ad": "d13",
+  "balon": [
+   "13 dk"
+  ],
+  "renk": "#FFFFFF",
+  "zemin": "#0F172A",
+  "kuyruk": "yok",
+  "en": 330,
+  "isik": 0.25
+ },
+ {
+  "ad": "d14",
+  "balon": [
+   "14 dk"
+  ],
+  "renk": "#FFFFFF",
+  "zemin": "#0F172A",
+  "kuyruk": "yok",
+  "en": 330,
+  "isik": 0.25
+ },
+ {
+  "ad": "d15",
+  "balon": [
+   "15 dk"
+  ],
+  "renk": "#FFFFFF",
+  "zemin": "#DC2626",
+  "kuyruk": "yok",
+  "en": 330,
+  "isik": 0.25
+ }
+]
