@@ -210,3 +210,8 @@ Nasıl çalışır:
 - Tarih: 31 Aralık 2026 · İçerikler: 2, 3, 9, 13 Ocak Reels ve 26 Ocak gönderisi · Kullanıcının notları: "daha 1 gün bile olmadı desin, isteklerde bu kadar şevkle olmasın biraz çekinerek söyleyebilirler" · "Bunu kişisel hayat yerine iş hayatı hemşirelikle ilgili olabilir" · "En son şu soruyu sorsun peki bu durum kimin suçu" · "İlk olarak bir arkadaşı telefondan çaya çağırsın, hemen geliyorum desin, sonra arka arkaya işler gelsin, onlara hemen demesin tamam desin, en son arkadaşı arasın hemen demiştin desin sitemli bir şekilde" · "Herkesin izni var yerine boşluğu var olsun"
 - Kural: İstekler çekinerek söylenir (“Şey…”, “Ayıp olmazsa…”); hevesli ya da neşeli istenmez. Kimse Görmeden’de sırlar özel hayattan değil iş hayatından seçilir (soğuyan çay, nöbet sonu notu, odalara son bakış). “Hemen” sözü yalnız arkadaşa bir kez verilir, işlere “Tamam” denir. “İzin” yerine “boşluk/boş” yazılır. Zor biten hikâye “Peki bu durum kimin suçu?” diye sorabilir; videoda kimse suçlanmaz.
 - Düzeltme (kural 36'ya): "Daha bandı kurumadan değişti" yerine "Daha bir gün bile olmadı!" denir.
+
+### 38. Konuşmasız bilgi Reels'i biraz daha hızlı akar
+- Tarih: 1 Ocak 2027 · İçerik: 7 Ocak Reels (Bu ışık parmağında ne arıyor?) · Kullanıcının notu: "Biraz daha hızlandır çok az"
+- Uygulama: video ve ses %8 hızlandırıldı, 17,2 sn → 16,0 sn (reels/bu-isik-ne-ariyor-3d-v2.mp4); kapak aynı kaldı.
+- Kural: Konuşmasız, ses efektli "içeride ne oluyor" Reels'lerinde sahneler kısa tutulur, toplam süre 15–16 saniyeye yakın olur; her yazı yalnızca okunacak kadar ekranda kalır.
