@@ -215,3 +215,12 @@ Nasıl çalışır:
 - Tarih: 1 Ocak 2027 · İçerik: 7 Ocak Reels (Bu ışık parmağında ne arıyor?) · Kullanıcının notu: "Biraz daha hızlandır çok az"
 - Uygulama: video ve ses %8 hızlandırıldı, 17,2 sn → 16,0 sn (reels/bu-isik-ne-ariyor-3d-v2.mp4); kapak aynı kaldı.
 - Kural: Konuşmasız, ses efektli "içeride ne oluyor" Reels'lerinde sahneler kısa tutulur, toplam süre 15–16 saniyeye yakın olur; her yazı yalnızca okunacak kadar ekranda kalır.
+
+### 39. Dopamin kurgusu: her Reels risk, büyük soru, ters köşe ve yeniden kancayla kurulur
+- Tarih: 1 Ocak 2027 · İçerik: 2 Ocak Reels (Sorumlunun Masası) · Kullanıcının kararı: "Beğendim yenisi olsun … son attığım dopamini kurallara koy, öğrenme olarak kullan"
+- İlke: İnsan ödülden çok, sonucu belirsiz olana bakar. Sonuç baştan söylenmez.
+- Adım 1, tarama (üretimden önce senaryoda, sonra bitmiş videoda): sıkılma anları zaman koduyla 🔴 işaretlenir ve düzeltilmeden sıraya alınmaz. Bakılacaklar: ilk 3 saniye merak açıyor mu; boş ya da değişmeyen kadraj, tekdüze anlatım, gereksiz giriş, ölü sessizlik var mı; yeni merak açılmadan 8 saniye geçiyor mu; her 5–8 saniyede ritim değişiyor mu.
+- Adım 2, yapı: (1) Başa risk: kim, ne kaybedecek, ne kadar süre. (2) Hemen arkasından kapanmayan büyük soru ("Kaç saniye dayanacak?"). (3) Ortadan sonra ters köşe: izleyici A'yı beklerken B olur ("BİTTİ!" derken "ben vazgeçtim"). (4) Her 7–10 saniyede yeniden kanca: yeni küçük soru, sayı ya da görsel sürpriz.
+- Adım 3, zaman kodlu plan: her Reels'in kurgu planında vurgu yakınlaşması (1,00→1,15 civarı), kritik cümlede müzik kesimi (0,5–1 sn tam sessizlik; konuşmalı ters köşede cümle bitene kadar sürebilir) ve ekrana giren yazı/nesne anı saniyesiyle yazılır. Son soru başa bağlanır.
+- Sınırlar: Risk ve ters köşe gerçek servis hayatından gelir; uydurma rakam/iddia, hasta ya da acil durum üzerinden ucuz gerilim yok. Kural 26, 31, 36, 37, 38 geçerlidir. Konuşmasız kısa bilgi Reels'inde aynı sıra daha sade uygulanır. HyperFrames kodu yalnız istenirse üretilir.
+- Örnek: tools/sahne3d/r24 (plan.py, film.py), reels/sorumlunun-masasi-2-3d-r5.mp4.
