@@ -1,7 +1,7 @@
 {
- "aciklama": "Ocak listesini astım. 3 saniye sürdü. ⏱️\n\n“Zeynep… şey… değişelim mi?” Sonra bir kişi daha. Sonra iki kişi daha. Hepsi çekinerek sordu. Üç gece uğraştığım liste, daha bir gün bile olmadan değişti. Şimdi hepsi baştan. 😮‍💨\n\nBunu listeyi asar asmaz “şey…” diye yanaşan nöbet arkadaşına gönder. 💙\nSenin listende ilk soru kaç saniyede geldi? Yoruma yaz. 👇\n\nSorumlunun Masası 🗂️\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#sorumluhemşire #hemşire #nöbetlistesi #hemşirelik #nöbet",
+ "aciklama": "Bu liste bozulursa 3 gecem çöpe. Kaç saniye dayandı dersin? ⏱️\n\n“Zeynep… şey… değişelim mi?” Sonra bir istek daha. Sonra iki istek daha. Hepsini değiştirdim, tam “bitti” derken Mert yine konuştu. 😮‍💨\n\nBunu listeyi asar asmaz “şey…” diye yanaşan nöbet arkadaşına gönder. 💙\nSenin listen kaç saniye dayandı? Yoruma yaz. 👇\n\nSorumlunun Masası 🗂️\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#sorumluhemşire #hemşire #nöbetlistesi #hemşirelik #nöbet",
  "ai": true,
- "baslik": "Sorumlunun Masası: Listeyi astım, 3 saniye sürdü",
+ "baslik": "Sorumlunun Masası: Bu liste bozulursa 3 gecem çöpe",
  "begeni": null,
  "begeniT": null,
  "durum": "onaylandi",
@@ -60,19 +60,29 @@
    "t": "2026-12-31T05:07:18Z",
    "olay": "revize edildi",
    "not": "İstekler çekingen: “Şey… ben de değişebilir miyim?”, “Ayıp olmazsa…”. Sorumlu “Daha bir gün bile olmadı!” diyor."
+  },
+  {
+   "not": "7/10 (eski hâli)",
+   "olay": "puan",
+   "t": "2027-01-01T15:36:15Z"
+  },
+  {
+   "not": "Dopamin kurgusu: risk, sayaç, ters köşe (“ben vazgeçtim”), yeni kapak ve açıklama. Kullanıcı iki sürümden yenisini seçti. ElevenLabs 194 kredi. Kural 39.",
+   "olay": "revize edildi",
+   "t": "2027-01-01T15:36:15Z"
   }
  ],
- "guncelleme": "2026-12-31T05:07:18Z",
+ "guncelleme": "2027-01-01T15:36:15Z",
  "kapak": {
-  "alt": "Listeyi astım. 3 saniye sürdü!",
-  "id": "020d666240b21e250ba957a10c706bcc",
-  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2027-01-02-listeyi-astim.jpg"
+  "alt": "Bu liste bozulursa 3 gecem çöpe!",
+  "id": "089678ffbf067ef7ed2d24d810aaa492",
+  "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/kapaklar/2027-01-02-uc-gecem.jpg"
  },
  "medya": [
   {
-   "alt": "3D animasyon: Sorumlu hemşire Ocak listesini asar. Üç saniye sonra Mert, Zeynep, Ela ve Burak çekinerek değişim ister. İki değişimden sonra listenin üstü kırmızıyla çizilir; sorumlu “Üç gece uğraştım o listeye. Daha bir gün bile olmadı! Şimdi hepsi baştan” der.",
-   "id": "9f5b1eb2a3e3d53e45dd52371b2a9d8c",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/sorumlunun-masasi-2-3d-r4.mp4",
+   "alt": "3D animasyon: Sorumlu hemşire Ocak listesini gösterir, “Bu liste bozulursa üç gecem çöpe gider” der. Sayaç 3 saniyede durur: Mert, Zeynep, Ela ve Burak çekinerek değişim ister. Sorumlu hepsini değiştirir, tam bitti derken Mert “Şey… ben vazgeçtim” der. Listenin üstü çizilir: hepsi baştan.",
+   "id": "23455c44aa1333b598d161d59cbdebd6",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/sorumlunun-masasi-2-3d-r5.mp4",
    "tip": "video"
   }
  ],

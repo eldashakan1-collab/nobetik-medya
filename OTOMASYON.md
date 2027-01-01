@@ -172,3 +172,6 @@ Kullanıcı: "Bu mantıkta bir tane de hemşirelikle ilgili bilgi içeren içeri
 - Panel, İçerikler: Sıradakiler/Paylaşılanlar düğmelerinin altında **Revizeleri yap (N)**. Basınca `ayarlar/revizeis` = {durum "bekliyor", t, toplam, biten, ozet, guncelleme} yazılır ve "Nöbetik revizeleri yap (panel düğmesi)" görevi (trig_01XRdybitHiTGjrdhYEy8Thi, saati yok) o anda başlatılır. Çalışma saati sınırı bu düğmeye uygulanmaz.
 - Görev `durum`u "calisiyor" → "bitti"/"hata"/"mesgul" yapar, `biten`i artırır, `ozet`e tek cümle yazar. Çalışırken `guncelleme` her adımda yenilenir (3 saat yenilenmezse panel düğmeyi yeniden açar).
 - Saatlik görev revizeleri eskisi gibi çalışma saatlerinde de yapar; `sistem.kilit` iki işin çakışmasını önler.
+
+## Dopamin kurgusu (1 Ocak 2027, kullanıcı kararı)
+Yeni ya da revize edilen her Reels'te kural 39 uygulanır (OGRENILENLER.md): önce senaryo 🔴 taraması, sonra risk → büyük soru → ters köşe → yeniden kanca yapısı ve zaman kodlu plan; bitmiş video saniyede bir kareyle yeniden taranır. Sıradaki hazır videolar kullanıcı istemeden yeniden yapılmaz. Örnek: tools/sahne3d/r24.
