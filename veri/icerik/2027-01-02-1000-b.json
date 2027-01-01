@@ -1,5 +1,5 @@
 {
- "aciklama": "Bu liste bozulursa 3 gecem çöpe. Kaç saniye dayandı dersin? ⏱️\n\n“Zeynep… şey… değişelim mi?” Sonra bir istek daha. Sonra iki istek daha. Hepsini değiştirdim, tam “bitti” derken Mert yine konuştu. 😮‍💨\n\nBunu listeyi asar asmaz “şey…” diye yanaşan nöbet arkadaşına gönder. 💙\nSenin listen kaç saniye dayandı? Yoruma yaz. 👇\n\nSorumlunun Masası 🗂️\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#sorumluhemşire #hemşire #nöbetlistesi #hemşirelik #nöbet",
+ "aciklama": "Bu liste bozulursa 3 gecem çöpe. Kaç dakika dayandı dersin? ⏱️\n\n“Zeynep… şey… değişelim mi?” Sonra bir istek daha. Sonra iki istek daha. Hepsini değiştirdim, tam “bitti” derken Mert yine konuştu. 😮‍💨\n\nBunu listeyi asar asmaz “şey…” diye yanaşan nöbet arkadaşına gönder. 💙\nSenin listen kaç dakika dayandı? Yoruma yaz. 👇\n\nSorumlunun Masası 🗂️\n\nGörseller yapay zekâ ile hazırlanmış temsilî bir canlandırmadır.\n\n#sorumluhemşire #hemşire #nöbetlistesi #hemşirelik #nöbet",
  "ai": true,
  "baslik": "Sorumlunun Masası: Bu liste bozulursa 3 gecem çöpe",
  "begeni": null,
@@ -57,9 +57,9 @@
    "t": "2026-12-31T03:52:10.498Z"
   },
   {
-   "t": "2026-12-31T05:07:18Z",
+   "not": "İstekler çekingen: “Şey… ben de değişebilir miyim?”, “Ayıp olmazsa…”. Sorumlu “Daha bir gün bile olmadı!” diyor.",
    "olay": "revize edildi",
-   "not": "İstekler çekingen: “Şey… ben de değişebilir miyim?”, “Ayıp olmazsa…”. Sorumlu “Daha bir gün bile olmadı!” diyor."
+   "t": "2026-12-31T05:07:18Z"
   },
   {
    "not": "7/10 (eski hâli)",
@@ -70,9 +70,24 @@
    "not": "Dopamin kurgusu: risk, sayaç, ters köşe (“ben vazgeçtim”), yeni kapak ve açıklama. Kullanıcı iki sürümden yenisini seçti. ElevenLabs 194 kredi. Kural 39.",
    "olay": "revize edildi",
    "t": "2027-01-01T15:36:15Z"
+  },
+  {
+   "not": "3 saniye gerçekçi değil 15 dakika daha gerçekçi olur",
+   "olay": "revize",
+   "t": "2027-01-01T15:37:28.203Z"
+  },
+  {
+   "olay": "revize uygulandı",
+   "not": "Sayaç 3 saniye yerine hızlı akıp 15 dakikada duruyor; “Kaç dakika dayanacak?”, “15 DAKİKA!”, kapanış sorusu ve açıklama da dakika oldu. ElevenLabs 38 kredi. Kural 40.",
+   "t": "2027-01-01T15:45:48Z"
+  },
+  {
+   "olay": "sıraya alındı",
+   "not": "",
+   "t": "2027-01-01T15:45:48Z"
   }
  ],
- "guncelleme": "2027-01-01T15:36:15Z",
+ "guncelleme": "2027-01-01T15:45:48Z",
  "kapak": {
   "alt": "Bu liste bozulursa 3 gecem çöpe!",
   "id": "089678ffbf067ef7ed2d24d810aaa492",
@@ -80,9 +95,9 @@
  },
  "medya": [
   {
-   "alt": "3D animasyon: Sorumlu hemşire Ocak listesini gösterir, “Bu liste bozulursa üç gecem çöpe gider” der. Sayaç 3 saniyede durur: Mert, Zeynep, Ela ve Burak çekinerek değişim ister. Sorumlu hepsini değiştirir, tam bitti derken Mert “Şey… ben vazgeçtim” der. Listenin üstü çizilir: hepsi baştan.",
-   "id": "23455c44aa1333b598d161d59cbdebd6",
-   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/sorumlunun-masasi-2-3d-r5.mp4",
+   "alt": "3D animasyon: Sorumlu hemşire Ocak listesini gösterir, “Bu liste bozulursa üç gecem çöpe gider” der. Hızlı akan sayaç 15 dakikada durur: Mert, Zeynep, Ela ve Burak çekinerek değişim ister. Sorumlu hepsini değiştirir, tam bitti derken Mert “Şey… ben vazgeçtim” der. Listenin üstü çizilir: hepsi baştan.",
+   "id": "7080766cbe3cc3c363050fb48f5569d0",
+   "raw": "https://raw.githubusercontent.com/eldashakan1-collab/nobetik-medya/main/reels/sorumlunun-masasi-2-3d-r6.mp4",
    "tip": "video"
   }
  ],
